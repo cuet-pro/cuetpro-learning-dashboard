@@ -45,9 +45,10 @@
 .an-tabs button { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; padding: 9px 16px; border-radius: 9px; color: var(--text-muted); white-space: nowrap; transition: all .15s; background: none; }
 .an-tabs button.on { background: var(--surface); color: var(--text); box-shadow: 0 1px 4px rgba(14,27,48,.12); }
 
-/* iframe: borderless, auto-height via the resize message */
-.du-frame { position: relative; min-height: 640px; border-radius: 14px; overflow: hidden; }
-.du-frame iframe { display: block; width: 100%; height: 640px; min-height: 640px; border: 0; background: var(--bg); }
+/* iframe: borderless, sized to the visible viewport by fitFrame() in Explorer.jsx
+   (NOT to the tool's document height — that broke the tool's fixed overlays) */
+.du-frame { position: relative; height: 640px; min-height: 480px; border-radius: 14px; overflow: hidden; }
+.du-frame iframe { display: block; width: 100%; height: 100%; min-height: 0; border: 0; background: var(--bg); }
 
 .du-skeleton, .du-fail {
   position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column;
