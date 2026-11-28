@@ -1,7 +1,32 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Timer, RotateCcw, CheckCircle2, XCircle, ArrowRight, ArrowLeft, Trophy, Shuffle, Lightbulb } from 'lucide-react'
+import { fetchFlashcards } from '../lib/content'
 
 const LETTERS = 'ABCD'
+
+/* Notes topic → flashcard deck. The Study Kit decks live in the `flashcards`
+   table keyed by deck topic; the notes tree uses its own topic ids, so the
+   Practice tab maps one onto the other (topics with no deck simply get no
+   flashcard games). */
+const NOTES_DECK = {
+  'vocab-antonyms': 'antonyms',
+  'vocab-synonyms': 'synonyms',
+  'vocab-idioms': 'idioms',
+  'vocab-foreign-words': 'foreign-words',
+  'vocab-phrasal-verbs': 'phrasal-verbs',
+  'gr-sva': 'subject-verb-agreement',
+  'gr-tenses': 'tenses',
+  'gr-prepositions': 'prepositions',
+  'gr-pronouns': 'pronouns',
+  'gr-conjunctions': 'conjunctions',
+  'gr-voice': 'voice',
+  'gr-speech': 'direct-indirect-speech',
+  'gr-adj-adv': 'adjectives',
+  'gr-literary-devices': 'literary-devices',
+  'rc-factual': 'reading-comprehension',
+  'rc-literary': 'reading-comprehension',
+  'rc-narrative': 'reading-comprehension',
+}
 
 /* shuffle helper */
 function shuffled(arr) {
@@ -185,7 +210,7 @@ function WordSprint({ cards }) {
   }
   const w = words[i]
   const check = () => {
-    if (val.trim().toLowerCase() === String(w.back).toLowerCase()) setScore(s => s + 1)
+    if (val.trim().toLowerCase() === String(w.answer || w.back).toLowerCase()) setScore(s => s + 1)
     if (i < words.length - 1) { setI(i + 1); setVal('') } else setDone(true)
   }
   return (
@@ -200,7 +225,7 @@ function WordSprint({ cards }) {
 
 /* ── Hangman ── */
 function Hangman({ cards }) {
-  const words = useMemo(() => shuffled(cards.map(c => c.back).filter(w => /^[a-z ]+$/i.test(w))).slice(0, 1), [cards])
+  const words = useMemo(() => shuffled(cards.map(c => c.answer || c.back).filter(w => /^[a-z ]+$/i.test(w))).slice(0, 1), [cards])
   const word = (words[0] || 'sample').toLowerCase().replace(/[^a-z ]/g, '')
   const [guessed, setGuessed] = useState([])
   const [wrong, setWrong] = useState(0)
@@ -234,15 +259,40 @@ function Hangman({ cards }) {
 export default function PracticeTab({ data, topicId, topic }) {
   const [seg, setSeg] = useState('exam')
   const pyq = data?.pyqBank?.[topicId] || []
-  const flashcards = data?.flashcardsByTopic?.[topicId] || []
   const match = data?.matchByTopic?.[topicId] || []
+  const [deck, setDeck] = useState([])
   const [game, setGame] = useState('flashcards')
+
+  /* Flashcards come from the Study Kit deck for the matching topic (the notes
+     JSON never carried them — `flashcardsByTopic` was always undefined, so the
+     Flashcard / Word Sprint / Hangman games never appeared). */
+  useEffect(() => {
+    const deckTopic = NOTES_DECK[topicId]
+    if (!deckTopic) { setDeck([]); return }
+    let alive = true
+    fetchFlashcards(deckTopic, 200).then(({ data: rows }) => {
+      if (!alive || !rows) return
+      setDeck(rows.map(r => ({
+        id: r.id,
+        front: r.front,
+        back: r.back,
+        /* first line of the answer — what Word Sprint / Hangman grade against */
+        answer: String(r.back || '').split('\n')[0].trim(),
+      })))
+    })
+    return () => { alive = false }
+  }, [topicId])
+
+  const flashcards = deck
+  /* Word Sprint / Hangman grade a typed or guessed answer, so they only make
+     sense for short answers (a full paragraph can't be typed or guessed). */
+  const playable = flashcards.filter(c => c.answer && c.answer.split(/\s+/).length <= 4)
 
   const games = [
     { id: 'flashcards', label: 'Flashcards', has: flashcards.length > 0 },
     { id: 'matching', label: 'Matching', has: match.length > 0 },
-    { id: 'sprint', label: 'Word Sprint', has: flashcards.length > 0 },
-    { id: 'hangman', label: 'Hangman', has: flashcards.length > 0 },
+    { id: 'sprint', label: 'Word Sprint', has: playable.length > 0 },
+    { id: 'hangman', label: 'Hangman', has: playable.length > 0 },
   ]
 
   return (
@@ -263,8 +313,8 @@ export default function PracticeTab({ data, topicId, topic }) {
           </div>
           {game === 'flashcards' && <Flashcards cards={flashcards} />}
           {game === 'matching' && <Matching pairs={match} />}
-          {game === 'sprint' && <WordSprint cards={flashcards} />}
-          {game === 'hangman' && <Hangman cards={flashcards} />}
+          {game === 'sprint' && <WordSprint cards={playable} />}
+          {game === 'hangman' && <Hangman cards={playable} />}
         </div>
       )}
     </div>

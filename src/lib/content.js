@@ -81,19 +81,30 @@ export async function fetchFlashcards(topic = null, limit = 30) {
   return { data, error }
 }
 
-/* Flashcard decks (topics) — fixed order + display names, with live counts. */
+/* Flashcard decks (topics) — fixed order + display names, with live counts.
+   Mirrors the 20 decks of the CUET English Flashcards deck (549 cards):
+   source of truth is the `flashcards` table, this list only fixes the order
+   and the display names. */
 const FLASHCARD_TOPICS = [
   { topic: 'antonyms', name: 'Antonyms' },
   { topic: 'synonyms', name: 'Synonyms' },
   { topic: 'direct-indirect-speech', name: 'Direct & Indirect Speech' },
   { topic: 'voice', name: 'Voice (Active & Passive)' },
   { topic: 'tenses', name: 'Tenses' },
-  { topic: 'articles', name: 'Articles' },
   { topic: 'subject-verb-agreement', name: 'Subject–Verb Agreement' },
   { topic: 'prefixes', name: 'Prefixes' },
   { topic: 'suffixes', name: 'Suffixes' },
   { topic: 'root-words', name: 'Root Words' },
   { topic: 'syn-ant-guide', name: 'Synonyms & Antonyms Guide' },
+  { topic: 'prepositions', name: 'Prepositions' },
+  { topic: 'conjunctions', name: 'Conjunctions' },
+  { topic: 'pronouns', name: 'Pronouns' },
+  { topic: 'adjectives', name: 'Adjectives' },
+  { topic: 'verbs', name: 'Verbs' },
+  { topic: 'phrasal-verbs', name: 'Phrasal Verbs' },
+  { topic: 'idioms', name: 'Idioms' },
+  { topic: 'foreign-words', name: 'Foreign Words & Phrases' },
+  { topic: 'literary-devices', name: 'Literary Devices' },
   { topic: 'reading-comprehension', name: 'Reading Comprehension' },
 ]
 
@@ -110,7 +121,13 @@ export async function fetchFlashcardTopics(subject = null) {
     for (const r of cards || []) counts[r.topic] = (counts[r.topic] || 0) + 1
     return { data: topics.map(t => ({ topic: t.key, name: t.name, n: counts[t.key] || 0 })), error: null }
   }
-  const { data, error } = await supabase.from('flashcards').select('topic')
+  const { data: subj } = await supabase.from('subjects').select('id').eq('key', 'english').single()
+  /* PostgREST caps a select at 1000 rows, and the table also holds the GAT
+     decks — without the subject filter the English counts silently truncated
+     (decks after ~row 1000 showed 0 cards). */
+  let q = supabase.from('flashcards').select('topic')
+  if (subj) q = q.eq('subject_id', subj.id)
+  const { data, error } = await q
   if (error || !data) return { data: FLASHCARD_TOPICS, error }
   const counts = {}
   for (const r of data) counts[r.topic] = (counts[r.topic] || 0) + 1
