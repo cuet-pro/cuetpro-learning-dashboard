@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import {
   ExternalLink, Loader2, Compass, Table2, Building2, Trophy, ListChecks, ClipboardList, RefreshCw,
 } from 'lucide-react'
 import { useProfile, dreamCollegeShort } from '../lib/profile'
+import { getExplorerRoute } from '../lib/explorerRoute'
 import './explorer.css'
 
 /* The DU Admissions Explorer is a separate app (repo cuet-pro/Cuet-pro-du) at its
@@ -31,8 +32,17 @@ const STATS = [
 function initialTab() {
   try {
     const t = new URLSearchParams(window.location.search).get('tab')
-    return EXPLORER_TABS.some(x => x.id === t) ? t : 'cutoffs'
-  } catch { return 'cutoffs' }
+    if (EXPLORER_TABS.some(x => x.id === t)) return t
+  } catch { /* ignore */ }
+  /* Dashboard tiles (Widgets → Cutoffs / Eligibility) stash the target route in
+     explorerRoute.js before navigating. Without this the tile always landed on
+     the default Cutoffs tab, so "Eligibility" looked like a dead button. */
+  const pending = getExplorerRoute()
+  if (pending && pending !== '/') {
+    const hit = EXPLORER_TABS.find(x => pending.startsWith(x.route))
+    if (hit) return hit.id
+  }
+  return 'cutoffs'
 }
 
 function useDashboardTheme() {
@@ -53,7 +63,37 @@ export default function Explorer() {
   const [loaded, setLoaded] = useState(false)
   const [failed, setFailed] = useState(false)
   const frameRef = useRef(null)
+  const frameWrapRef = useRef(null)
   const theme = useDashboardTheme()
+
+  /* Size the frame to the VISIBLE viewport, never to the tool's full document
+     height. The tool renders its detail sheets as `position: fixed; inset: 0`
+     with the card bottom-aligned; when the frame was auto-grown to ~28,000px
+     (its whole document) those overlays opened ~14,000px below the fold, so
+     clicking a course or the eligibility card looked like a no-op. A
+     viewport-sized frame keeps fixed overlays inside the visible box and lets
+     the tool scroll in its own area. */
+  const fitFrame = useCallback(() => {
+    const wrap = frameWrapRef.current
+    if (!wrap) return
+    const top = Math.max(wrap.getBoundingClientRect().top, 0)
+    const avail = window.innerHeight - top - 18
+    /* never taller than the viewport itself, so the whole frame — and any
+       bottom-aligned overlay inside it — stays on screen */
+    const maxH = window.innerHeight - 90
+    wrap.style.height = Math.round(Math.min(Math.max(avail, 480), Math.max(maxH, 480))) + 'px'
+  }, [])
+
+  useEffect(() => {
+    fitFrame()
+    const t1 = setTimeout(fitFrame, 250)
+    const t2 = setTimeout(fitFrame, 800)
+    window.addEventListener('resize', fitFrame)
+    return () => {
+      clearTimeout(t1); clearTimeout(t2)
+      window.removeEventListener('resize', fitFrame)
+    }
+  }, [fitFrame, tab, loaded])
 
   const active = EXPLORER_TABS.find(t => t.id === tab) || EXPLORER_TABS[0]
   const src = DU_EXPLORER_URL + active.route.replace(/^\//, '') + '?embed=1'
@@ -78,15 +118,14 @@ export default function Explorer() {
   }
   useEffect(() => { if (loaded) sendContext() }, [theme, loaded, active.id, profile.stream, profile.dreamCollege, profile.targetScore])
 
-  /* listen: auto-height, ready, internal route change */
+  /* listen: ready, internal route change (the tool's auto-height `resize`
+     messages are deliberately ignored — see fitFrame above) */
   useEffect(() => {
     const onMsg = e => {
       if (e.origin !== DU_ORIGIN) return
       const d = e.data
       if (!d || typeof d !== 'object') return
-      if (d.type === 'resize' && typeof d.height === 'number') {
-        if (frameRef.current) frameRef.current.style.height = d.height + 'px'
-      } else if (d.type === 'ready') {
+      if (d.type === 'ready') {
         sendContext()
       } else if (d.type === 'CUET_DASHBOARD_ROUTE_CHANGE' && typeof d.path === 'string') {
         const t = EXPLORER_TABS.find(x => d.path.startsWith(x.route))
@@ -101,7 +140,7 @@ export default function Explorer() {
     setTab(id)
     setLoaded(false)
     setFailed(false)
-    if (frameRef.current) frameRef.current.style.height = ''
+    setTimeout(fitFrame, 60)
   }
 
   return (
@@ -143,7 +182,7 @@ export default function Explorer() {
         ))}
       </div>
 
-      <div className="du-frame">
+      <div className="du-frame" ref={frameWrapRef}>
         {!loaded && !failed && (
           <div className="du-skeleton">
             <Loader2 size={22} className="du-spin" />
