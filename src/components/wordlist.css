@@ -91,9 +91,14 @@
   color: var(--text-muted); white-space: nowrap;
 }
 .wlx-table thead th.c-num { width: 46px; }
-.wlx-table thead th.c-term { width: 130px; }
+.wlx-table thead th.c-term { width: 120px; }
 .wlx-table thead th.c-level { width: 80px; }
-.wlx-table thead th.c-action { width: 174px; }
+.wlx-table thead th.c-action { width: 168px; }
+/* prefix / suffix / root tables: pin the narrow columns so the Examples column
+   gets the rest of the width instead of an equal share it can't use */
+.wlx-table thead th.c-mean, .wlx-table thead th.c-meaning { width: 165px; }
+.wlx-table thead th.c-type { width: 92px; }
+.wlx-table thead th.c-origin { width: 74px; }
 
 .wlx-table tbody tr { transition: background .18s ease, box-shadow .18s ease; }
 .wlx-table tbody tr:nth-child(even) { background: color-mix(in srgb, var(--text) 2.5%, transparent); }
@@ -147,11 +152,17 @@
   border: 1px solid color-mix(in srgb, var(--secondary) 20%, transparent); white-space: nowrap;
 }
 
-/* examples (sample words) */
+/* examples (sample words) — every example must be visible: the cell wraps and
+   each word is its own chip instead of one truncated comma run */
 .wlx-examples {
-  color: var(--text-muted); font-size: 12px; max-width: 140px;
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  user-select: none; -webkit-user-drag: none;
+  color: var(--text-muted); font-size: 12px; max-width: none;
+  white-space: normal; overflow: visible; text-overflow: clip;
+  overflow-wrap: anywhere; line-height: 1.9;
+}
+.wlx-ex-word {
+  display: inline-block; padding: 1px 7px; margin: 0 4px 3px 0; border-radius: 6px;
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+  color: var(--text-secondary); font-size: 11.5px; line-height: 1.5; white-space: nowrap;
 }
 
 td.emph { font-weight: 600; color: var(--text); }
@@ -195,6 +206,21 @@ td.wlx-list { max-width: 160px; overflow-wrap: break-word; }
 .wlx-act.on { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
 
 .wlx-empty { font: 500 13px var(--font-body); color: var(--text-muted); text-align: center; padding: 22px 0; }
+
+/* ── saved view: topic filter chips + per-row topic tag ── */
+.wlx-bm-chips { margin-top: 4px; }
+.wlx-bm-chips button em {
+  font-style: normal; font-weight: 700; font-size: 11px; opacity: .75; margin-left: 5px;
+}
+.wlx-bm-list { display: flex; flex-direction: column; gap: 8px; }
+.wlx-bm-row .wlx-bm-cat {
+  flex: none; min-width: 84px; text-align: center;
+  padding: 3px 9px; border-radius: var(--r-full);
+  font: 700 10.5px var(--font-body); letter-spacing: .03em;
+  color: var(--secondary); background: var(--secondary-soft);
+  border: 1px solid color-mix(in srgb, var(--secondary) 20%, transparent);
+  white-space: nowrap;
+}
 
 /* ── loading + show-more ── */
 .wlx-loading { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 56px 0; color: var(--text-muted); font: 500 13.5px var(--font-body); }

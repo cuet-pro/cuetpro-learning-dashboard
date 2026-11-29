@@ -23,6 +23,21 @@ const WORD_CATEGORIES = [
 ]
 const FILTERS = ['All', 'Easy', 'Medium', 'Hard', 'PYQ']
 
+/* Raw `vocab_entries.category` → the label a student sees. `word` is the shared
+   synonyms/antonyms bank. Used by the Saved view so a bookmark list can be
+   filtered by topic instead of showing every saved word in one mixed pile. */
+const CAT_LABEL = {
+  word: 'Word',
+  idioms: 'Idioms',
+  spelling: 'Spelling',
+  'phrasal-verbs': 'Phrasal verbs',
+  'foreign-words': 'Foreign words',
+  'literary-devices': 'Literary devices',
+  prefix: 'Prefix',
+  suffix: 'Suffix',
+  root: 'Root words',
+}
+
 /* Column spec per topic: key → header label (term label is per-topic). */
 const COLS = {
   'synonyms': ['num', 'term', 'meaning', 'syn', 'ant', 'level', 'action'],
@@ -54,6 +69,7 @@ export default function WordListModal({ onClose, initialCategory }) {
   const [q, setQ] = useState('')
   const [filter, setFilter] = useState('All')
   const [showBm, setShowBm] = useState(false)
+  const [bmCat, setBmCat] = useState('all')
   const [visible, setVisible] = useState(200)
 
   useEffect(() => { fetchVocabEntries().then(({ data }) => setEntries(data || [])) }, [])
@@ -91,10 +107,17 @@ export default function WordListModal({ onClose, initialCategory }) {
 
   const shown = filtered.slice(0, visible)
 
-  /* ── My bookmarks ── */
+  /* ── My bookmarks — grouped and filterable by topic ── */
   if (showBm) {
     const bmIds = Object.keys(bookmarks.entry || {})
     const bmItems = bmIds.map(id => entries.find(e => e.id === id)).filter(Boolean)
+    const byCat = {}
+    for (const e of bmItems) (byCat[e.category] ||= []).push(e)
+    const cats = Object.keys(byCat).sort((a, b) => (CAT_LABEL[a] || a).localeCompare(CAT_LABEL[b] || b))
+    const list = (bmCat === 'all' ? bmItems : (byCat[bmCat] || []))
+      .slice()
+      .sort((a, b) => (CAT_LABEL[a.category] || a.category || '').localeCompare(CAT_LABEL[b.category] || b.category || '')
+        || (a.term || '').localeCompare(b.term || ''))
     return (
       <div className="wlx">
         <div className="wlx-head">
@@ -102,16 +125,34 @@ export default function WordListModal({ onClose, initialCategory }) {
           <button className="wlx-close" onClick={onClose} aria-label="Close"><X size={18} /></button>
         </div>
         <button className="wlx-back" onClick={() => setShowBm(false)}>← Back to words</button>
-        {bmItems.length === 0 ? (
+
+        {entries === null ? (
+          <div className="wlx-loading"><span className="wlx-spinner" /> Loading saved words…</div>
+        ) : bmItems.length === 0 ? (
           <p className="wlx-empty">Nothing saved yet — tap Save on any word to bookmark it.</p>
         ) : (
-          bmItems.map(e => (
-            <div key={e.id} className="wlx-bm-row">
-              <b>{e.term}</b>
-              <span>{e.category === 'spelling' ? (e.tip || '—') : (e.meaning || '—')}</span>
-              <button className="wlx-act on" onClick={() => toggleBm('entry', e.id)}><Bookmark size={15} /></button>
+          <>
+            <div className="wlx-chips wlx-bm-chips">
+              <button className={bmCat === 'all' ? 'on' : ''} onClick={() => setBmCat('all')}>
+                All <em>{bmItems.length}</em>
+              </button>
+              {cats.map(c => (
+                <button key={c} className={bmCat === c ? 'on' : ''} onClick={() => setBmCat(c)}>
+                  {CAT_LABEL[c] || c} <em>{byCat[c].length}</em>
+                </button>
+              ))}
             </div>
-          ))
+            <div className="wlx-bm-list">
+              {list.map(e => (
+                <div key={e.id} className="wlx-bm-row">
+                  <span className="wlx-bm-cat">{CAT_LABEL[e.category] || e.category}</span>
+                  <b>{e.term}</b>
+                  <span>{e.category === 'spelling' ? (e.tip || '—') : (e.meaning || '—')}</span>
+                  <button className="wlx-act on" onClick={() => toggleBm('entry', e.id)} aria-label="Remove bookmark"><Bookmark size={15} /></button>
+                </div>
+              ))}
+            </div>
+          </>
         )}
       </div>
     )
@@ -126,7 +167,9 @@ export default function WordListModal({ onClose, initialCategory }) {
 
       <div className="wlx-ctrl">
         <div className="wlx-search"><Search size={15} /><input placeholder="Search word, meaning, synonym or antonym…" value={q} onChange={e => setQ(e.target.value)} /></div>
-        <button className="wlx-bmlink" onClick={() => setShowBm(true)}><Bookmark size={14} /> Saved</button>
+        <button className="wlx-bmlink" onClick={() => setShowBm(true)}>
+          <Bookmark size={14} /> Saved{Object.keys(bookmarks.entry || {}).length ? ` (${Object.keys(bookmarks.entry).length})` : ''}
+        </button>
       </div>
 
       {(isSyn || isAnt) && (
@@ -214,8 +257,10 @@ function Cell({ k, e, i, isSyn, isAnt, learned, saved, onLearned, onSave }) {
     case 'origin': return <td className="wlx-origin-cell">{e.origin || '—'}</td>
     case 'examples':
       return (
-        <td className="wlx-examples" title={ex.join(', ')}>
-          {ex.length ? ex.join(', ') : '—'}
+        <td className="wlx-examples">
+          {ex.length
+            ? ex.map((w, j) => <span key={j} className="wlx-ex-word">{w}</span>)
+            : '—'}
         </td>
       )
     case 'action':
