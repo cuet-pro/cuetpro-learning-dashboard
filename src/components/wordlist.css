@@ -90,15 +90,19 @@
   font: 700 10.5px var(--font-body); letter-spacing: .07em; text-transform: uppercase;
   color: var(--text-muted); white-space: nowrap;
 }
-.wlx-table thead th.c-num { width: 46px; }
-.wlx-table thead th.c-term { width: 120px; }
-.wlx-table thead th.c-level { width: 80px; }
-.wlx-table thead th.c-action { width: 168px; }
+/* Column widths are percentages on purpose: with `table-layout: fixed` a set of
+   pixel widths that add up past the container squeezes the last flexible column
+   to 0 (the Examples column vanished in a 676px-wide modal). Percentages always
+   leave a share for the content columns. */
+.wlx-table thead th.c-num { width: 5%; }
+.wlx-table thead th.c-term { width: 13%; }
+.wlx-table thead th.c-level { width: 9%; }
+.wlx-table thead th.c-action { width: 19%; }
 /* prefix / suffix / root tables: pin the narrow columns so the Examples column
-   gets the rest of the width instead of an equal share it can't use */
-.wlx-table thead th.c-mean, .wlx-table thead th.c-meaning { width: 165px; }
-.wlx-table thead th.c-type { width: 92px; }
-.wlx-table thead th.c-origin { width: 74px; }
+   keeps the biggest share of what is left */
+.wlx-table thead th.c-mean, .wlx-table thead th.c-meaning { width: 18%; }
+.wlx-table thead th.c-type { width: 10%; }
+.wlx-table thead th.c-origin { width: 8%; }
 
 .wlx-table tbody tr { transition: background .18s ease, box-shadow .18s ease; }
 .wlx-table tbody tr:nth-child(even) { background: color-mix(in srgb, var(--text) 2.5%, transparent); }
