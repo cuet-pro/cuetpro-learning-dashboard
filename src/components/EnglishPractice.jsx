@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Timer, RotateCcw, CheckCircle2, XCircle, ArrowRight, ArrowLeft, Trophy, Shuffle, Lightbulb } from 'lucide-react'
 import { fetchFlashcards } from '../lib/content'
+import { RichText } from '../lib/richText'
 
 const LETTERS = 'ABCD'
 
@@ -133,8 +134,10 @@ function Flashcards({ cards }) {
   return (
     <div className="ep-game">
       <button className="ep-flip" onClick={() => setFlip(f => !f)}>
-        <span className="ep-flip-side">{flip ? 'Meaning' : 'Word'}</span>
-        <b>{flip ? (c.back || c.sub || '—') : c.front}</b>
+        <span className="ep-flip-side">{flip ? 'Answer' : 'Word'}</span>
+        {flip
+          ? <span className="ep-flip-a"><RichText text={c.back || c.sub || '—'} /></span>
+          : <b className="ep-flip-q"><RichText text={c.front} /></b>}
         {flip && c.sub && <em>{c.sub}</em>}
       </button>
       <div className="ep-flip-nav">

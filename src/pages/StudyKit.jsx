@@ -19,6 +19,7 @@ import GatCheatSheets from '../components/GatCheatSheets'
 import EnglishCheatSheets from '../components/EnglishCheatSheets'
 import WordListModal from '../components/WordListModal'
 import PyqResult from './PyqResult'
+import { RichText } from '../lib/richText'
 import './studykit.css'
 import './gat-cheat.css'
 
@@ -744,7 +745,7 @@ function FrontContent({ front }) {
       </div>
     )
   }
-  return <div className="q">{front}</div>
+  return <div className="q"><RichText text={front} /></div>
 }
 
 function FlashView({ record, subject }) {
@@ -857,7 +858,7 @@ function FlashView({ record, subject }) {
               <div className="fc-face fc-back">
                 <span className="tag">Answer</span>
                 {c.back && c.back.trim()
-                  ? <div className="a">{c.back}</div>
+                  ? <div className="a"><RichText text={c.back} /></div>
                   : <div className="a muted">This card is a rule to read and review — no separate answer.</div>}
                 <span className="hint">Tap to flip back</span>
               </div>

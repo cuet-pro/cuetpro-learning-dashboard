@@ -150,6 +150,9 @@
 .fc-back { background: var(--surface); border: 1px solid var(--border); transform: rotateY(180deg); align-items: flex-start; gap: 14px; }
 .fc-back .tag { color: var(--primary); background: var(--primary-soft); }
 .fc-back .a { flex: 1; min-height: 0; overflow-y: auto; width: 100%; font-size: 15.5px; line-height: 1.7; color: var(--text); white-space: pre-wrap; padding-right: 4px; }
+/* the answer line is stored as **answer** — bold and a step larger, the
+   explanation under it stays normal text so the two are easy to tell apart */
+.fc-back .a strong { display: block; font-size: 19px; font-weight: 800; line-height: 1.45; color: var(--text); margin-bottom: 7px; }
 .fc-back .a.muted { color: var(--text-muted); }
 .fc-back .hint { font-size: 11.5px; color: var(--text-muted); }
 
