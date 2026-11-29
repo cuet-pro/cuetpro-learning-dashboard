@@ -97,7 +97,7 @@
 .wlx-table thead th.c-num { width: 5%; }
 .wlx-table thead th.c-term { width: 13%; }
 .wlx-table thead th.c-level { width: 9%; }
-.wlx-table thead th.c-action { width: 168px; }
+.wlx-table thead th.c-action { width: 196px; }
 /* prefix / suffix / root tables: pin the narrow columns so the Examples column
    keeps the biggest share of what is left */
 .wlx-table thead th.c-mean, .wlx-table thead th.c-meaning { width: 18%; }
@@ -234,6 +234,14 @@ td.wlx-list { max-width: 160px; overflow-wrap: break-word; }
 .wlx-more:hover { background: var(--primary-soft); }
 
 /* ── responsive ── */
+/* tablet widths: the 7-column table can't hold a 196px action column, so give
+   it a little less room and let the two buttons stack instead of overflowing */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .wlx-table thead th.c-action { width: 168px; }
+  .wlx-actions { flex-wrap: wrap; row-gap: 5px; }
+  .wlx-table thead th.c-term { width: 12%; }
+  .wlx-table thead th.c-meaning { width: 16%; }
+}
 @media (max-width: 768px) {
   .wlx-table-card { border: none; background: none; box-shadow: none; }
   .wlx-table-wrap { max-height: none; overflow: visible; }
