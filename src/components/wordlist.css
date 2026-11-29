@@ -97,7 +97,7 @@
 .wlx-table thead th.c-num { width: 5%; }
 .wlx-table thead th.c-term { width: 13%; }
 .wlx-table thead th.c-level { width: 9%; }
-.wlx-table thead th.c-action { width: 19%; }
+.wlx-table thead th.c-action { width: 168px; }
 /* prefix / suffix / root tables: pin the narrow columns so the Examples column
    keeps the biggest share of what is left */
 .wlx-table thead th.c-mean, .wlx-table thead th.c-meaning { width: 18%; }
