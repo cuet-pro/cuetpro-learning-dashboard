@@ -14,6 +14,7 @@ import { useResult, clearResult } from '../lib/resultStore'
 import { addMistakes } from '../lib/mistakes'
 import { initGatCheat } from '../lib/gatCheat'
 import EnglishNotes from '../components/EnglishNotes'
+import GatFlashcards from '../components/GatFlashcards'
 import GatNotes from '../components/GatNotes'
 import GatCheatSheets from '../components/GatCheatSheets'
 import EnglishCheatSheets from '../components/EnglishCheatSheets'
@@ -231,7 +232,9 @@ export default function StudyKit({ onNavigate }) {
           <div className="sk-detail-body">
             {selected === 'notes' && <NotesView stream={stream} subject={subject} record={record} />}
             {selected === 'ncert' && <NcertView stream={stream} subject={subject} />}
-            {selected === 'flashcards' && <FlashView record={record} subject={subject} />}
+            {selected === 'flashcards' && (subject === 'General Test'
+              ? <GatFlashcards record={record} />
+              : <FlashView record={record} subject={subject} />)}
             {selected === 'quizzes' && <QuizView subject={subject} key={subject} />}
             {selected === 'pyqs' && <PyqView subject={subject} stream={stream} weakOnly={weakOnly} setWeakOnly={setWeakOnly} onNavigate={onNavigate} />}
             {selected === 'mocks' && <MockView examMode={examMode} setExamMode={setExamMode} subject={subject} />}
