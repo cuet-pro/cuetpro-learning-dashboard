@@ -3,10 +3,14 @@ import { createPortal } from 'react-dom'
 import {
   LayoutDashboard, GraduationCap, BarChart3, Compass, Settings, Coffee,
   Search, Sun, Moon, Bell, Menu, X, PanelLeftClose, PanelLeftOpen, ChevronDown,
-  User, Crown, HelpCircle, LogOut, CircleCheck, CircleAlert, Info,
+  User, Crown, HelpCircle, LogOut, CircleCheck, CircleAlert, Info, ShieldCheck,
 } from 'lucide-react'
 import { useProfile } from '../../lib/profile'
 import { signOut, exitGuest } from '../../lib/auth'
+import { useFeatureFlags } from '../../lib/featureFlags'
+import { useIsAdmin } from '../../lib/admin'
+import { openComingSoon } from '../../lib/comingSoon'
+import { ComingSoonBadge } from '../FeatureGate'
 import './shell.css'
 
 const NAV = [
@@ -15,6 +19,7 @@ const NAV = [
   { id: 'analysis', label: 'Analysis', icon: BarChart3 },
   { id: 'chill', label: 'Chill Zone', icon: Coffee },
   { id: 'explorer', label: 'DU Admissions Explorer', icon: Compass },
+  { id: 'admin', label: 'Admin panel', icon: ShieldCheck },
   { id: 'profile', label: 'Profile & Settings', icon: Settings },
 ]
 const PRIMARY_NAV = ['dashboard', 'studykit', 'analysis', 'profile', 'explorer']
@@ -32,6 +37,15 @@ function useTheme() {
 /* ── Sidebar ── */
 function Sidebar({ active, onNavigate, guest, rail, setRail, open, setOpen }) {
   const [profile] = useProfile()
+  const { flags } = useFeatureFlags()
+  const { admin } = useIsAdmin()
+  /* hidden features vanish from the nav; coming_soon stays visible but locked;
+     the Admin item only exists for allowlisted admins */
+  const items = NAV
+    .filter(n => n.id !== 'profile')
+    .filter(n => flags['page.' + n.id] !== 'hidden')
+    .filter(n => n.id !== 'admin' || admin)
+  const profileStatus = flags['page.profile'] || 'live'
   const initials = guest ? 'G' : (profile.name || 'CUET Pro').split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase()
   return (
     <>
@@ -42,22 +56,31 @@ function Sidebar({ active, onNavigate, guest, rail, setRail, open, setOpen }) {
           <span className="side-logo-name">CUET Pro</span>
         </div>
         <nav className="side-nav">
-          {NAV.filter(n => n.id !== 'profile').map(({ id, label, icon: Icon }) => (
-            <button
-              key={id}
-              className={'side-item' + (active === id ? ' active' : '')}
-              onClick={() => { onNavigate(id); setOpen(false) }}
-              title={label}
-            >
-              <Icon size={19} strokeWidth={1.8} className="s-ico" />
-              <span className="s-label">{label}</span>
-            </button>
-          ))}
+          {items.map(({ id, label, icon: Icon }) => {
+            const locked = flags['page.' + id] === 'coming_soon'
+            return (
+              <button
+                key={id}
+                className={'side-item' + (active === id ? ' active' : '') + (locked ? ' locked' : '')}
+                onClick={() => { if (locked) { openComingSoon(label); return } onNavigate(id); setOpen(false) }}
+                title={locked ? label + ' — coming soon' : label}
+                aria-disabled={locked}
+              >
+                <Icon size={19} strokeWidth={1.8} className="s-ico" />
+                <span className="s-label">{label}</span>
+                {locked && <ComingSoonBadge small />}
+              </button>
+            )
+          })}
         </nav>
         <div className="side-foot">
+          {profileStatus !== 'hidden' && (
           <button
             className={'side-user' + (active === 'profile' ? ' active' : '')}
-            onClick={() => { onNavigate('profile'); setOpen(false) }}
+            onClick={() => {
+              if (profileStatus === 'coming_soon') { openComingSoon('Profile & Settings'); return }
+              onNavigate('profile'); setOpen(false)
+            }}
             title="Profile & settings"
             aria-label="Open profile and settings"
           >
@@ -68,6 +91,7 @@ function Sidebar({ active, onNavigate, guest, rail, setRail, open, setOpen }) {
             </span>
             <Settings size={16} strokeWidth={1.9} className="side-user-gear" />
           </button>
+          )}
           <button
             className="side-collapse"
             onClick={() => setRail(!rail)}
@@ -156,13 +180,16 @@ function Topbar({ onNavigate, setMenuOpen, theme, setTheme, guest }) {
 
 /* ── Bottom nav (mobile) ── */
 function BottomNav({ active, onNavigate }) {
+  const { flags } = useFeatureFlags()
   return (
     <nav className="bottom-nav">
-      {PRIMARY_NAV.map(id => {
+      {PRIMARY_NAV.filter(id => flags['page.' + id] !== 'hidden').map(id => {
         const item = NAV.find(n => n.id === id)
         const Icon = item.icon
+        const locked = flags['page.' + id] === 'coming_soon'
         return (
-          <button key={id} className={'bn-item' + (active === id ? ' active' : '')} onClick={() => onNavigate(id)}>
+          <button key={id} className={'bn-item' + (active === id ? ' active' : '') + (locked ? ' locked' : '')}
+            onClick={() => { if (locked) { openComingSoon(item.label); return } onNavigate(id) }}>
             <span className="bn-ico"><Icon size={19} /></span>
             {item.label.split(' ')[0]}
           </button>

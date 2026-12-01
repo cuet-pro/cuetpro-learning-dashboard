@@ -9,6 +9,9 @@ import { setExplorerRoute } from '../lib/explorerRoute'
 import { setStudyKitTool } from '../lib/studyKitRoute'
 import { Modal, useToast } from '../components/shell/Shell.jsx'
 import { useGuestGate } from '../lib/guestGate'
+import { useFeatureFlags } from '../lib/featureFlags'
+import { openComingSoon } from '../lib/comingSoon'
+import { ComingSoonBadge } from '../components/FeatureGate'
 import WordListModal from '../components/WordListModal.jsx'
 import { loadBookmarks } from '../lib/vocabProgress'
 import './widgets.css'
@@ -235,6 +238,7 @@ export function BadgesTile() {
 }
 
 export default function DashboardTiles({ onNavigate }) {
+  const { flags } = useFeatureFlags()
   const gate = useGuestGate()
   const toast = useToast()
   const [wlOpen, setWlOpen] = useState(false)
@@ -317,10 +321,15 @@ export default function DashboardTiles({ onNavigate }) {
     },
   ]
 
-  const flat = groups.flatMap(g => g.tiles)
+  /* feature flags: hidden tiles disappear; coming_soon tiles render locked */
+  const visibleGroups = groups
+    .map(g => ({ ...g, tiles: g.tiles.filter(t => (flags['dashboard.' + t.id] || 'live') !== 'hidden') }))
+    .filter(g => g.tiles.length)
+  const flat = visibleGroups.flatMap(g => g.tiles)
   const todayId = flat[new Date().getDate() % flat.length].id
 
   const handle = t => {
+    if ((flags['dashboard.' + t.id] || 'live') === 'coming_soon') { openComingSoon(t.label); return }
     const run = () => { if (t.go) t.go(); else if (t.nav && onNavigate) onNavigate(t.nav) }
     if (t.gate) gate(t.gate.feature, t.gate.action, run)
     else run()
@@ -334,7 +343,7 @@ export default function DashboardTiles({ onNavigate }) {
         <span className="tile-count green">{flat.length}</span>
       </div>
       <div className="tile-body">
-        {groups.map(g => (
+        {visibleGroups.map(g => (
           <div className="bento-group" key={g.key}>
             <span className="bento-group-label">{g.label}</span>
             <div className="bento-grid">

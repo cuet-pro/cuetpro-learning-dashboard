@@ -1,0 +1,48 @@
+/* "Coming soon" surfaces — same visual language as the GuestWall modal. */
+
+.csn-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 11px; border-radius: var(--r-full);
+  font: 700 10.5px var(--font-body); letter-spacing: .07em; text-transform: uppercase;
+  color: var(--accent); background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.csn-badge.sm { padding: 2px 7px; font-size: 9px; letter-spacing: .05em; }
+
+.csn-scrim {
+  position: fixed; inset: 0; z-index: 80; display: grid; place-items: center;
+  background: rgba(10, 18, 32, .55); backdrop-filter: blur(4px); padding: 20px;
+}
+.csn-card {
+  position: relative; width: 100%; max-width: 420px; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  padding: 30px 26px 24px; border-radius: var(--r-lg);
+  background: var(--surface); border: 1px solid var(--border);
+  box-shadow: 0 24px 60px rgba(10, 18, 32, .28);
+}
+.csn-x {
+  position: absolute; top: 12px; right: 12px; display: grid; place-items: center;
+  width: 32px; height: 32px; border-radius: var(--r-sm); color: var(--text-muted); cursor: pointer;
+}
+.csn-x:hover { background: var(--bg); color: var(--text); }
+.csn-ico {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px;
+  color: var(--accent); background: var(--accent-soft);
+}
+.csn-ico.big { width: 56px; height: 56px; border-radius: 18px; }
+.csn-card h2 { margin: 2px 0 0; font: 700 18px var(--font-display); color: var(--text); }
+.csn-card p { margin: 0; font: 400 13.5px/1.6 var(--font-body); color: var(--text-secondary); }
+.csn-ok {
+  margin-top: 6px; padding: 11px 22px; border-radius: var(--r-md); border: none;
+  background: linear-gradient(120deg, var(--primary), var(--secondary));
+  color: #fff; font: 700 13px var(--font-body); cursor: pointer;
+}
+
+/* full-surface lock for a route */
+.csn-panel {
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  padding: 56px 24px; text-align: center;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg);
+}
+.csn-panel h3 { margin: 4px 0 0; font: 700 17px var(--font-display); color: var(--text); }
+.csn-panel p { margin: 0; max-width: 420px; font: 400 13.5px/1.6 var(--font-body); color: var(--text-secondary); }

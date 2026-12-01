@@ -4,6 +4,9 @@ import {
 } from 'lucide-react'
 import { useProfile, dreamCollegeShort } from '../lib/profile'
 import { getExplorerRoute } from '../lib/explorerRoute'
+import { useFeatureFlags } from '../lib/featureFlags'
+import { openComingSoon } from '../lib/comingSoon'
+import { ComingSoonBadge } from '../components/FeatureGate'
 import './explorer.css'
 
 /* The DU Admissions Explorer is a separate app (repo cuet-pro/Cuet-pro-du) at its
@@ -96,7 +99,15 @@ export default function Explorer() {
   }, [fitFrame, tab, loaded])
 
   const active = EXPLORER_TABS.find(t => t.id === tab) || EXPLORER_TABS[0]
+  const { flags } = useFeatureFlags()
+  /* hidden tabs disappear; coming_soon stays but is locked */
+  const visibleTabs = EXPLORER_TABS.filter(t => flags['explorer.' + t.id] !== 'hidden')
   const src = DU_EXPLORER_URL + active.route.replace(/^\//, '') + '?embed=1'
+
+  /* if the active tab gets hidden by an admin, fall back to the first visible one */
+  useEffect(() => {
+    if (flags['explorer.' + tab] === 'hidden' && visibleTabs[0]) setTab(visibleTabs[0].id)
+  }, [flags, tab, visibleTabs])
 
   /* reflect the active tab in the dashboard URL (?tab=) so refresh + back work */
   useEffect(() => {
@@ -175,11 +186,16 @@ export default function Explorer() {
       </div>
 
       <div className="an-tabs du-tabs">
-        {EXPLORER_TABS.map(t => (
-          <button key={t.id} className={tab === t.id ? 'on' : ''} onClick={() => selectTab(t.id)}>
-            <t.icon size={14} /> {t.label}
-          </button>
-        ))}
+        {visibleTabs.map(t => {
+          const locked = flags['explorer.' + t.id] === 'coming_soon'
+          return (
+            <button key={t.id} className={tab === t.id ? 'on' : ''}
+              onClick={() => { if (locked) { openComingSoon(t.label); return } selectTab(t.id) }}>
+              <t.icon size={14} /> {t.label}
+              {locked && <ComingSoonBadge small />}
+            </button>
+          )
+        })}
       </div>
 
       <div className="du-frame" ref={frameWrapRef}>

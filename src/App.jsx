@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useAuth } from './lib/auth'
 import GuestWall from './components/GuestWall.jsx'
 import Dashboard from './pages/Dashboard.jsx'
@@ -8,8 +8,12 @@ import Analysis from './pages/Analysis.jsx'
 import ChillZone from './pages/ChillZone.jsx'
 import Explorer from './pages/Explorer.jsx'
 import Profile from './pages/Profile.jsx'
+import Admin from './pages/Admin.jsx'
 import Auth from './pages/Auth.jsx'
 import AppShell, { ToastProvider } from './components/shell/Shell.jsx'
+import { ComingSoonModal, ComingSoonPanel } from './components/FeatureGate.jsx'
+import { useFeatureFlags } from './lib/featureFlags'
+import { FEATURE_LABEL } from './config/features'
 import { useExam, endExam } from './lib/examSession'
 import { showResult } from './lib/resultStore'
 import PyqExam from './pages/PyqExam.jsx'
@@ -23,6 +27,7 @@ const PAGES = {
   chill: ChillZone,
   explorer: Explorer,
   profile: Profile,
+  admin: Admin,
 }
 
 /* Boot straight into Study Kit when the URL carries a notes deep link
@@ -36,8 +41,16 @@ export default function App() {
   const exam = useExam()
   const [session, { guest, enterGuest }] = useAuth()
   const [page, setPage] = useState(bootPage)
+  const { flags } = useFeatureFlags()
+  const pageStatus = flags['page.' + page] || 'live'
   const Page = PAGES[page]
   const navigate = p => { consumeNotesDeepLink(); setPage(p) }
+
+  /* route guard: a hidden feature is never rendered — bounce to the Dashboard.
+     coming_soon still renders the page shell but with the lock panel below. */
+  useEffect(() => {
+    if (pageStatus === 'hidden' && page !== 'dashboard') setPage('dashboard')
+  }, [pageStatus, page])
 
   /* Submit → end the full-screen exam shell and open the analytics page inside
      the normal app shell (under Study Kit). */
@@ -66,10 +79,13 @@ export default function App() {
     <ToastProvider>
       <AppShell guest={guest} page={page} onNavigate={navigate}>
         <main className="shell-main-inner" key={page}>
-          <Page guest={guest} onNavigate={navigate} />
+          {pageStatus === 'coming_soon'
+            ? <ComingSoonPanel label={FEATURE_LABEL['page.' + page] || page} />
+            : <Page guest={guest} onNavigate={navigate} />}
         </main>
       </AppShell>
       <GuestWall />
+      <ComingSoonModal />
     </ToastProvider>
   )
 }
