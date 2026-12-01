@@ -168,19 +168,48 @@
 .fc-rate.got:hover { transform: translateY(-1px); }
 
 /* ── GAT topic chooser: category pills → topic rows ── */
-.fc-cats { display: flex; gap: 8px; flex-wrap: wrap; position: sticky; top: 0; z-index: 3; background: var(--bg); padding: 6px 0; }
+/* each category carries its own accent so the pills read as a highlighted
+   control bar rather than four identical grey buttons */
+.fc-cats {
+  display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+  position: sticky; top: 0; z-index: 3;
+  padding: 10px 12px; border-radius: var(--r-lg);
+  background: var(--surface); border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
 .fc-cat {
+  --c: var(--secondary);
   display: inline-flex; align-items: center; gap: 8px;
   padding: 8px 15px; border-radius: var(--r-full);
-  border: 1px solid var(--border); background: var(--surface);
-  font-size: 13px; font-weight: 600; color: var(--text-secondary);
-  transition: border-color .15s, color .15s, background .15s;
+  border: 1.5px solid color-mix(in srgb, var(--c) 34%, transparent);
+  background: color-mix(in srgb, var(--c) 10%, var(--surface));
+  font-size: 13px; font-weight: 700; color: var(--c);
+  transition: border-color .15s, color .15s, background .15s, box-shadow .15s, transform .12s;
 }
-.fc-cat:hover { border-color: var(--primary); color: var(--primary); }
-.fc-cat.on { background: linear-gradient(120deg, var(--primary), var(--secondary)); border-color: transparent; color: #fff; }
+.fc-cat.all { --c: var(--secondary); }
+.fc-cat.gk { --c: var(--primary); }
+.fc-cat.quant { --c: var(--info); }
+.fc-cat.log { --c: var(--violet); }
+.fc-cat:hover { border-color: var(--c); transform: translateY(-1px); }
+.fc-cat.on {
+  background: var(--c); border-color: var(--c); color: #fff;
+  box-shadow: 0 5px 14px color-mix(in srgb, var(--c) 38%, transparent);
+}
 .fc-cat .e { font-size: 14px; }
-.fc-cat .n { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: var(--r-full); background: var(--bg); color: var(--text-muted); }
-.fc-cat.on .n { background: rgba(255, 255, 255, .22); color: #fff; }
+.fc-cat .n {
+  font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: var(--r-full);
+  background: color-mix(in srgb, var(--c) 18%, var(--surface)); color: var(--c);
+}
+.fc-cat.on .n { background: rgba(255, 255, 255, .26); color: #fff; }
+/* dark theme: a solid accent fill would drop white text below AA, so the active
+   pill uses a deep tint of the accent plus a ring — still unmistakably selected */
+[data-theme="dark"] .fc-cat.on {
+  background: color-mix(in srgb, var(--c) 32%, var(--surface));
+  border-color: var(--c);
+  color: #fff;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 22%, transparent);
+}
+[data-theme="dark"] .fc-cat.on .n { background: rgba(255, 255, 255, .22); color: #fff; }
 
 .fc-search {
   display: flex; align-items: center; gap: 8px; padding: 9px 13px;
@@ -197,6 +226,9 @@
   font: 700 12px var(--font-body); letter-spacing: .07em; text-transform: uppercase; color: var(--text-muted);
 }
 .fc-tgroup h4 .e { font-size: 15px; letter-spacing: 0; }
+.fc-tgroup.g-gk h4 { color: var(--primary); }
+.fc-tgroup.g-quant h4 { color: var(--info); }
+.fc-tgroup.g-log h4 { color: var(--violet); }
 .fc-tgroup h4 em { margin-left: auto; font-style: normal; font-weight: 600; letter-spacing: 0; text-transform: none; font-size: 11.5px; color: var(--text-muted); }
 
 .fc-trows { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }

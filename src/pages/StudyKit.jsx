@@ -887,11 +887,11 @@ function FlashView({ record, subject }) {
     return (
       <div className="fc-wrap">
         <div className="fc-cats">
-          <button className={'fc-cat' + (cat === 'all' ? ' on' : '')} onClick={() => setCat('all')}>
+          <button className={'fc-cat all' + (cat === 'all' ? ' on' : '')} onClick={() => setCat('all')}>
             All <span className="n">{topics.length}</span>
           </button>
           {GAT_CATS.map(c => (
-            <button key={c.key} className={'fc-cat' + (cat === c.key ? ' on' : '')} onClick={() => setCat(c.key)}>
+            <button key={c.key} className={'fc-cat ' + c.key + (cat === c.key ? ' on' : '')} onClick={() => setCat(c.key)}>
               <span className="e">{c.emoji}</span>{c.label}
               <span className="n">{topics.filter(t => catOf(t).key === c.key).length}</span>
             </button>
@@ -906,7 +906,7 @@ function FlashView({ record, subject }) {
 
         <div className="fc-tlist">
           {groups.map(g => (
-            <section key={g.key} className="fc-tgroup">
+            <section key={g.key} className={'fc-tgroup g-' + g.key}>
               <h4><span className="e">{g.emoji}</span>{g.label}<em>{g.items.length} topics</em></h4>
               <div className="fc-trows">
                 {g.items.map(t => {
