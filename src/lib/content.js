@@ -114,12 +114,14 @@ export async function fetchFlashcardTopics(subject = null) {
   if (subject === 'General Test') {
     const { data: subj, error: se } = await supabase.from('subjects').select('id').eq('key', 'general-test').single()
     if (se || !subj) return { data: [], error: se }
-    const { data: secs } = await supabase.from('sections').select('topics(key, name)').eq('subject_id', subj.id)
-    const topics = (secs || []).flatMap(s => s.topics || [])
+    const { data: secs } = await supabase.from('sections').select('name, topics(key, name)').eq('subject_id', subj.id)
+    /* keep the section (chapter) each topic belongs to — the UI groups the 34
+       topics into the 3 GAT categories from it; no topic is reassigned */
+    const topics = (secs || []).flatMap(s => (s.topics || []).map(t => ({ ...t, section: s.name })))
     const { data: cards } = await supabase.from('flashcards').select('topic').eq('subject_id', subj.id)
     const counts = {}
     for (const r of cards || []) counts[r.topic] = (counts[r.topic] || 0) + 1
-    return { data: topics.map(t => ({ topic: t.key, name: t.name, n: counts[t.key] || 0 })), error: null }
+    return { data: topics.map(t => ({ topic: t.key, name: t.name, section: t.section || null, n: counts[t.key] || 0 })), error: null }
   }
   const { data: subj } = await supabase.from('subjects').select('id').eq('key', 'english').single()
   /* PostgREST caps a select at 1000 rows, and the table also holds the GAT

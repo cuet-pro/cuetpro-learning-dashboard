@@ -735,6 +735,29 @@ function NcertView({ stream, subject }) {
 }
 
 /* Front prompt — vocab decks ("Antonym of ABATE") show the target word big and accent. */
+/* ── General Test flashcards: the 3 GAT categories ──
+   Categories are the sections each topic already carries in the data
+   (topics.section comes from `sections.name`); nothing is reassigned here,
+   the list just groups the existing 34 topics into 3 buckets. */
+const EMPTY_SET = new Set()
+const GAT_CATS = [
+  {
+    key: 'gk', label: 'General Knowledge', emoji: '🌏',
+    sections: ['Static General Knowledge', 'Current Affairs', 'Sports, Awards & Books',
+      'Physics Basics', 'Chemistry Basics', 'Biology & Environment'],
+  },
+  {
+    key: 'quant', label: 'Quantitative Aptitude', emoji: '📐',
+    sections: ['Number System, Simplification & Approximation', 'Percentage, Profit-Loss & Interest',
+      'Ratio, Average, Speed & Work', 'Algebra & Sequences', 'Geometry & Mensuration',
+      'Statistics & Data Interpretation'],
+  },
+  {
+    key: 'log', label: 'Logical Reasoning', emoji: '🧩',
+    sections: ['Series & Verbal Classification', 'Coding & Relations', 'Puzzles & Logical Deduction'],
+  },
+]
+
 function FrontContent({ front }) {
   const m = String(front || '').trim().match(/^(antonym|synonym)\s+of\s+(.+)$/i)
   if (m) {
@@ -751,18 +774,33 @@ function FrontContent({ front }) {
 function FlashView({ record, subject }) {
   const gate = useGuestGate()
   const toast = useToast()
+  const isGat = subject === 'General Test'
   const [topics, setTopics] = useState([])
   const [topic, setTopic] = useState(null)
   const [cards, setCards] = useState([])
   const [order, setOrder] = useState([])
   const [idx, setIdx] = useState(0)
   const [flip, setFlip] = useState(false)
-  const [learned, setLearned] = useState(() => new Set())
+  /* learned is tracked per topic so the topic list can show real progress:
+     { [topicKey]: Set(cardId) } — session only, same as before. */
+  const [learnedMap, setLearnedMap] = useState({})
+  const learned = (topic && learnedMap[topic]) || EMPTY_SET
+  const setLearned = fn => setLearnedMap(m => {
+    const cur = m[topic] || EMPTY_SET
+    const next = typeof fn === 'function' ? fn(cur) : fn
+    return { ...m, [topic]: next }
+  })
+  /* GAT opens on the topic chooser; English keeps auto-opening its first deck */
+  const [view, setView] = useState('list')
+  const [cat, setCat] = useState('all')
+  const [q, setQ] = useState('')
 
   useEffect(() => {
     let alive = true
     fetchFlashcardTopics(subject).then(({ data }) => {
-      if (alive && data && data.length) { setTopics(data); setTopic(data[0].topic) }
+      if (!alive || !data || !data.length) return
+      setTopics(data)
+      if (subject !== 'General Test') setTopic(data[0].topic)
     })
     return () => { alive = false }
   }, [subject])
@@ -774,7 +812,7 @@ function FlashView({ record, subject }) {
       if (alive && data && data.length) {
         setCards(data)
         setOrder(data.map((_, i) => i))
-        setIdx(0); setFlip(false); setLearned(new Set())
+        setIdx(0); setFlip(false)
       }
     })
     return () => { alive = false }
@@ -819,16 +857,103 @@ function FlashView({ record, subject }) {
 
   if (!topics.length) return <p className="muted-empty">Loading flashcards…</p>
 
+  /* ── GAT topic chooser: 3 categories → topic rows ── */
+  const ql = q.trim().toLowerCase()
+  const catOf = t => (GAT_CATS.find(c => c.sections.includes(t.section)) || { key: 'other', label: 'Other', emoji: '•' })
+  const catTopics = topics.filter(t => {
+    if (cat !== 'all' && catOf(t).key !== cat) return false
+    if (ql && !t.name.toLowerCase().includes(ql)) return false
+    return true
+  })
+  const groups = cat === 'all'
+    ? [...GAT_CATS, { key: 'other', label: 'Other', emoji: '•', sections: [] }]
+        .map(c => ({ ...c, items: catTopics.filter(t => catOf(t).key === c.key) }))
+        .filter(g => g.items.length)
+    : [{ ...(GAT_CATS.find(c => c.key === cat) || { key: 'other', label: 'Other', emoji: '•' }), items: catTopics }]
+
+  const learnedFor = key => (learnedMap[key]?.size || 0)
+  const curIndex = catTopics.findIndex(t => t.topic === topic)
+  const openTopic = key => { setTopic(key); setView('deck'); setFlip(false) }
+  const stepTopic = d => {
+    if (!catTopics.length) return
+    const i = curIndex < 0 ? 0 : curIndex
+    const next = catTopics[(i + d + catTopics.length) % catTopics.length]
+    if (next) openTopic(next.topic)
+  }
+  const activeCat = catOf(topics.find(t => t.topic === topic) || {})
+
+  /* GAT opens on the chooser, not on a deck */
+  if (isGat && view === 'list') {
+    return (
+      <div className="fc-wrap">
+        <div className="fc-cats">
+          <button className={'fc-cat' + (cat === 'all' ? ' on' : '')} onClick={() => setCat('all')}>
+            All <span className="n">{topics.length}</span>
+          </button>
+          {GAT_CATS.map(c => (
+            <button key={c.key} className={'fc-cat' + (cat === c.key ? ' on' : '')} onClick={() => setCat(c.key)}>
+              <span className="e">{c.emoji}</span>{c.label}
+              <span className="n">{topics.filter(t => catOf(t).key === c.key).length}</span>
+            </button>
+          ))}
+        </div>
+
+        <div className="fc-search">
+          <Search size={15} />
+          <input placeholder="Search topics…" value={q} onChange={e => setQ(e.target.value)} />
+          {q && <button className="fc-search-x" onClick={() => setQ('')} aria-label="Clear search"><XCircle size={14} /></button>}
+        </div>
+
+        <div className="fc-tlist">
+          {groups.map(g => (
+            <section key={g.key} className="fc-tgroup">
+              <h4><span className="e">{g.emoji}</span>{g.label}<em>{g.items.length} topics</em></h4>
+              <div className="fc-trows">
+                {g.items.map(t => {
+                  const done = learnedFor(t.topic)
+                  const tpct = t.n ? Math.round(done / t.n * 100) : 0
+                  return (
+                    <button key={t.topic} className="fc-trow" onClick={() => openTopic(t.topic)}>
+                      <span className="fc-trow-name">{t.name}</span>
+                      <span className="fc-trow-count">{t.n || 0}</span>
+                      <span className="fc-trow-meta">{done} / {t.n || 0}</span>
+                      <i className="fc-trow-bar"><b style={{ width: tpct + '%' }} /></i>
+                      <ChevronRight size={15} className="fc-trow-arr" />
+                    </button>
+                  )
+                })}
+              </div>
+            </section>
+          ))}
+          {!catTopics.length && <p className="muted-empty">No topics match “{q}”.</p>}
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div className="fc-wrap">
-      {/* Deck rail */}
-      <div className="fc-deckrail">
-        {topics.map(t => (
-          <button key={t.topic} className={'fc-deck' + (t.topic === topic ? ' on' : '')} onClick={() => setTopic(t.topic)}>
-            {t.name}<span className="n">{t.n || 0}</span>
-          </button>
-        ))}
-      </div>
+      {/* English keeps the deck rail; GAT navigates from the topic list */}
+      {!isGat && (
+        <div className="fc-deckrail">
+          {topics.map(t => (
+            <button key={t.topic} className={'fc-deck' + (t.topic === topic ? ' on' : '')} onClick={() => setTopic(t.topic)}>
+              {t.name}<span className="n">{t.n || 0}</span>
+            </button>
+          ))}
+        </div>
+      )}
+
+      {isGat && (
+        <div className="fc-decknav">
+          <button className="fc-backlink" onClick={() => setView('list')}><ArrowLeft size={14} /> All topics</button>
+          <div className="fc-topicstep">
+            <button className="fc-nav" onClick={() => stepTopic(-1)} disabled={catTopics.length <= 1} aria-label="Previous topic"><ArrowLeft size={14} /></button>
+            <span>{deckName}</span>
+            <button className="fc-nav" onClick={() => stepTopic(1)} disabled={catTopics.length <= 1} aria-label="Next topic"><ArrowRight size={14} /></button>
+          </div>
+        </div>
+      )}
 
       {/* Progress header */}
       <div className="fc-head">
@@ -851,7 +976,10 @@ function FlashView({ record, subject }) {
           <div className={'fc-card' + (flip ? ' flip' : '')} onClick={doFlip}>
             <div className="fc-inner">
               <div className="fc-face fc-front">
-                <span className="tag">{deckName}</span>
+                <div className="fc-tagrow">
+                  {isGat && <span className="tag sec">{activeCat.emoji} {activeCat.label}</span>}
+                  <span className="tag">{deckName}</span>
+                </div>
                 <FrontContent front={c.front} />
                 <span className="hint"><Layers size={14} /> Tap to reveal</span>
               </div>
