@@ -18,7 +18,7 @@ const NAV = [
   { id: 'studykit', label: 'Study Kit', icon: GraduationCap },
   { id: 'analysis', label: 'Analysis', icon: BarChart3 },
   { id: 'chill', label: 'Chill Zone', icon: Coffee },
-  { id: 'explorer', label: 'DU Admissions Explorer', icon: Compass },
+  { id: 'explorer', label: 'DU Explorer', icon: Compass },
   { id: 'admin', label: 'Admin panel', icon: ShieldCheck },
   { id: 'profile', label: 'Profile & Settings', icon: Settings },
 ]

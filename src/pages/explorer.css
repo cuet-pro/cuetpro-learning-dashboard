@@ -31,7 +31,7 @@
   padding: 5px 12px; border-radius: var(--r-full); font: 700 12px var(--font-body);
   color: var(--secondary); background: var(--secondary-soft);
 }
-.du-target-chip::before { content: '🎯'; font-size: 12px; }
+.du-target-chip::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--secondary); flex: none; }
 
 /* stat tiles — same style as the Analysis page */
 .metric-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; flex: 1; min-width: 320px; }
@@ -51,10 +51,11 @@
 .du-frame iframe { display: block; width: 100%; height: 100%; min-height: 0; border: 0; background: var(--bg); }
 
 .du-skeleton, .du-fail {
-  position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column;
-  align-items: center; justify-content: center; gap: 10px;
-  background: var(--bg); color: var(--text-muted); font: 600 13px var(--font-body);
+  position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: row;
+  align-items: flex-start; justify-content: center; gap: 8px; padding-top: 22px;
+  background: var(--bg); color: var(--text-muted); font: 600 12px var(--font-body);
 }
+.du-skeleton span { padding-top: 2px; }
 .du-fail p { font-size: 13px; color: var(--text-secondary); }
 .du-fail-actions { display: flex; gap: 10px; }
 .du-spin { animation: du-spin 1s linear infinite; color: var(--primary); }
@@ -70,3 +71,163 @@
   .metric-strip { grid-template-columns: repeat(2, 1fr); min-width: 0; }
   .an-tabs { width: 100%; }
 }
+
+/* ── native DU module ─────────────────────────────────────────────
+   The explorer pages were merged into this repo; they read a few aliases
+   from the old standalone theme. Map them onto the dashboard tokens and
+   strip the old page padding/hero so the module sits flush. */
+.du-native {
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-lg);
+  --radius-sm: var(--r-sm);
+  --radius-full: var(--r-full);
+  --surface-color: var(--surface);
+  --text-color: var(--text);
+  --border-color: var(--border);
+  --bg-color: var(--bg);
+  --accent-blue: var(--primary);
+  --accent-blue-light: var(--primary-soft);
+  --accent-color: var(--secondary);
+  --accent-hover: var(--primary-hover);
+  --transition: all .2s cubic-bezier(.4, 0, .2, 1);
+}
+.du-native .cf-wrap,
+.du-native .ce-container { max-width: 100%; margin: 0; padding: 0 0 8px; }
+.du-native .cf-herowrap,
+.du-native .cf-hero-bg,
+.du-native .cf-hero-illustration,
+.du-native .ce-hero,
+.du-native .q-hero,
+.du-native .cp-herowrap,
+.du-native .cf-statstrip { display: none; }
+.du-native h1 { font-size: 20px; }
+.du-native h2 { font-size: 16px; }
+.du-native table { font-size: 12.5px; }
+
+/* ── density + one control language inside the module ── */
+.du-native .cf-seg {
+  background: var(--border);
+  border-radius: var(--r-md);
+  padding: 3px;
+  margin-bottom: 10px;
+  max-width: 420px;
+}
+.du-native .cf-seg button {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 10px;
+  border-radius: var(--r-sm);
+  color: var(--text-muted);
+}
+.du-native .cf-seg button.on { color: var(--text); }
+.du-native .cf-seg-knob {
+  top: 3px; bottom: 3px; width: calc(50% - 3px);
+  background: var(--surface);
+  border-radius: var(--r-sm);
+  box-shadow: 0 1px 4px rgba(14, 27, 48, .12);
+}
+
+.du-native .cf-controls { gap: 8px; margin-bottom: 10px; }
+.du-native .cf-search,
+.du-native .cf-select {
+  height: 34px;
+  padding: 0 12px;
+  font-size: 12.5px;
+  border-radius: var(--r-sm);
+}
+.du-native .cf-select { padding-right: 32px; }
+.du-native .cf-chip {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--r-full);
+}
+
+.du-native .cf-list { gap: 6px; }
+.du-native .cf-li {
+  min-height: 56px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  gap: 10px;
+}
+.du-native .cf-li-rail { width: 3px; }
+.du-native .cf-li-title { font-size: 13.5px; font-weight: 600; }
+.du-native .cf-li-tag {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: var(--r-full);
+}
+.du-native .cf-stat b { font-family: var(--font-display); font-size: 13px; font-weight: 600; }
+.du-native .cf-stat i {
+  font-size: 9px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.du-native .cf-ringwrap svg { width: 34px; height: 34px; }
+.du-native .cf-ringwrap i {
+  font-size: 8.5px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.du-native .cf-li-go { color: var(--text-muted); font-size: 18px; }
+.du-native .cf-li:hover { border-color: var(--border-strong); background: #FCFCFD; }
+.du-native .source-badge {
+  background: var(--bg);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  font-size: 10.5px;
+  padding: 3px 9px;
+}
+
+/* one input language: same pill search as the dashboard top bar */
+.du-native .cf-search,
+.du-native .cf-select,
+.du-native .ce-search-input {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-full);
+  color: var(--text);
+}
+.du-native .cf-search:focus,
+.du-native .cf-select:focus,
+.du-native .ce-search-input:focus {
+  background: var(--surface);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+.du-native .ce-search-input { padding-left: 36px; border-radius: var(--r-full); }
+
+/* one active language: mint fill + green text (same as the sidebar) */
+.du-native .cf-chip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+.du-native .cf-chip.on {
+  background: var(--primary-soft);
+  border-color: transparent;
+  color: var(--primary);
+}
+
+/* native hand-off panel (Preference Sheet Maker lives on cuetpro.com) */
+.pref-native { display: flex; justify-content: flex-start; padding: 6px 0 20px; }
+.pref-native-card {
+  max-width: 560px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+}
+.pref-native-ico {
+  width: 42px; height: 42px; border-radius: 12px;
+  background: var(--primary-soft); color: var(--primary);
+  display: grid; place-items: center; margin-bottom: 12px;
+}
+.pref-native-card h3 { font-size: 16px; margin-bottom: 6px; }
+.pref-native-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.55; }
+.pref-native-cta { margin-top: 14px; }
+.pref-native-note { margin-top: 10px; font-size: 11.5px; color: var(--text-muted); }

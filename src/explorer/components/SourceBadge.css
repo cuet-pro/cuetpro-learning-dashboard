@@ -1,0 +1,11 @@
+.source-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  background-color: var(--bg);
+  color: var(--text-muted);
+  border-radius: var(--r-full, 9999px);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--border);
+}

@@ -1,0 +1,485 @@
+[
+  {
+    "course": "B.A. (Hons.) Arabic",
+    "combinations": [
+      "Combination I: Any one Language from List A + Any three subjects from List B",
+      "Combination II: Any two Languages from List A + Any two subjects from List B"
+    ]
+  },
+  {
+    "course": "B.A. (Hons.) Bengali",
+    "combinations": [
+      "Combination I: Bengali from List A + Any three subjects from List B",
+      "Combination II: Bengali and one Language from List A + Any two subjects from List B",
+      "Combination III: Any one Language from List A + Any three subjects from List B",
+      "Combination IV: Any two Languages from List A + Any two subjects from List B"
+    ]
+  },
+  {
+    "course": "B.A. (Hons.) English",
+    "combinations": [
+      "Combination I: English from List A + Any three subjects from List B",
+      "Combination II: English and one Language from List A + Any two subjects from List B"
+    ]
+  },
+  {
+    "course": "B.A. (Hons.) French",
+    "combinations": [
+      "Combination I: Any one Language from List A + Any three subjects from List B",
+      "Combination II: Any two Languages from List A + Any two subjects from List B"
+    ]
+  },
+  {
+    "course": "B.A. (Hons.) German",
+    "combinations": [
+      "Combination I: Any one Language from List A + Any three subjects from List B",
+      "Combination II: Any two Languages from List A + Any two subjects from List B"
+    ]
+  },
+  {
+    "course": "B.A. (Hons.) Hindi",
+    "combinations": [
+      "Combination I: Hindi from List A + Any three subjects from List B",
+      "Combination II: Hindi and one Language from List A + Any two subjects from List B"
+    ]
+  },
+  {
+    "course": "B.A. (Hons.) Italian",
+    "combinations": [
+      "Combination I: Any one Language from List A + Any three subjects from List B",
+      "Combination II: Any two Languages from List A + Any two subjects from List B"
+    ]
+  },
+  {
+    "course": "B.A. (Hons.) Persian",
+    "combinations": [
+      "Combination I: Any one Language from List A + Any three subjects from List B",
+      "Combination II: Any two Languages from List A + Any two subjects from List B"
+    ]
+  },
+  {
+    "course": "B.A. (Hons.) Punjabi",
+    "combinations": [
+      "Combination I: Punjabi from List A + Any three subjects from List B",
+      "Combination II: Punjabi and one Language from List A + Any two subjects from List B",
+      "Combination III: Any one Language from List A + Any three subjects from List B",
+      "Combination IV: Any two Languages from List A + Any two subjects from List B"
+    ]
+  },
+  {
+    "course": "B.A. (Hons.) Russian",
+    "combinations": [
+      "Combination I: Any one Language from List A + Any three subjects from List B",
+      "Combination II: Any two Languages from List A + Any two subjects from List B"
+    ]
+  },
+  {
+    "course": "B.A. (Hons.) Sanskrit",
+    "combinations": [
+      "Combination I: Any one Language from List A + Sanskrit from List A + Any two subjects from List B",
+      "Combination II: Sanskrit from List A + Any three subjects from List B",
+      "Combination III: Any one Language from List A + Any three subjects from List B",
+      "Combination IV: Any two Languages from List A + Any two subjects from List B"
+    ]
+  },
+  {
+    "course": "B.A. (Hons.) Spanish",
+    "combinations": [
+      "Combination I: Any one Language from List A + Any three subjects from List B",
+      "Combination II: Any two Languages from List A + Any two subjects from List B"
+    ]
+  },
+  {
+    "course": "B.A. (Hons.) Urdu",
+    "combinations": [
+      "Combination I: Urdu from List A + Any three subjects from List B",
+      "Combination II: Urdu and one Language from List A + Any two subjects from List B",
+      "Combination III: Any one Language from List A + Any three subjects from List B",
+      "Combination IV: Any two Languages from List A + Any two subjects from List B"
+    ]
+  },
+  {
+    "course": "B.A. (Hons.) Applied Psychology",
+    "combinations": [
+      "Combination I: Any one Language from List A + Any three subjects from List B",
+      "Combination II: Any two Languages from List A + Any two subjects from List B"
+    ]
+  },
+  {
+    "course": "B.A. (Hons.)\n Psychology",
+    "combinations": [
+      "Combination I: Any one Language from List A + Any three subjects from List B",
+      "Combination II: Any two Languages from List A + Any two subjects from List B"
+    ]
+  },
+  {
+    "course": "B.A. (Hons.)\n Economics",
+    "combinations": [
+      "Combination I: Any one Language from List A + Mathematics/Applied Mathematics + Any other two subjects from List B Merit will be based on the best CUET scores obtained from any of the above-mentioned combinations of subjects"
+    ]
+  },
+  {
+    "course": "B.A. (Hons.)\n Geography",
+    "combinations": [
+      "Combination I: Any one Language from List A + Any three subjects from List B",
+      "Combination II: Any two Languages from List A + Any two subjects from List B Merit will be based on the best CUET scores obtained from any of the above-mentioned combinations of subjects"
+    ]
+  },
+  {
+    "course": "B.A. (Hons.) Hindi Patrakarita",
+    "combinations": [
+      "Combination I: Hindi from List A + Any three subjects from List B",
+      "Combination II: Hindi from List A + General Aptitute Test Note: As the weightage of the CUET Sections is not the same, appropriate proration will be done."
+    ]
+  },
+  {
+    "course": "B.A. (Hons.) History",
+    "combinations": [
+      "Combination I: Any one Language from List A + Any three subjects from List B",
+      "Combination II: Any two Languages from List A + Any two subjects from List B Merit will be based on the best CUET scores obtained from any of the above-mentioned combinations of subjects"
+    ]
+  },
+  {
+    "course": "B.A. (Hons.)\n Humanities and Social Sciences",
+    "combinations": [
+      "Combination I: Any one Language from List A + Any three subjects from List B",
+      "Combination II: Any two Languages from List A + Any two subjects from List B Merit will be based on the best CUET score obtained from any of the above-mentioned combination of subjects."
+    ]
+  },
+  {
+    "course": "B.A. (Hons.)\n Journalism",
+    "combinations": [
+      "Combination I: English from List A + Any three subjects from List B",
+      "Combination II: English from List A + General Aptitute Test Note: As the weightage of the CUET Sections is not the same, appropriate proration will be done."
+    ]
+  },
+  {
+    "course": "Five Year Integrated Program in Journalism",
+    "combinations": [
+      "Combination I: Any one Language from List A + Mass Media/Mass Communication from List B + General Aptitude Test",
+      "Combination II: Any one Language from List A + General Aptitude Test Note: As the weightage of the CUET Sections is not the same, appropriate proration will be done."
+    ]
+  },
+  {
+    "course": "B.A. (Hons.) Multi- Media and Mass Communication",
+    "combinations": [
+      "Candidates must appear in CUET in the following subject combination: Any one Language from List A + Any one subject from List B + General Aptitude Test Merit will be based on the CUET scores obtained from the above-mentioned combination of subjects."
+    ]
+  },
+  {
+    "course": "B.A. (Hons.)\n Philosophy",
+    "combinations": [
+      "Combination I: Any one Language from List A + Any three subjects from List B",
+      "Combination II: Any two Languages from List A + Any two subjects from List B"
+    ]
+  },
+  {
+    "course": "B.A. (Hons.) Political Science",
+    "combinations": [
+      "Combination I: Any one Language from List A + Any three subjects from List B",
+      "Combination II: Any two Languages from List A + Any two subjects from List B Merit will be based on the best CUET scores obtained from any of the above-mentioned combinations of subjects"
+    ]
+  },
+  {
+    "course": "B.A. (Hons.) Social Work",
+    "combinations": [
+      "Combination I: Any one Language from List A + Any three subjects from List B",
+      "Combination II: Any two Languages from List A + Any two subjects from List B Merit will be based on the best CUET scores obtained from any of the above-mentioned combinations of subjects"
+    ]
+  },
+  {
+    "course": "B.A. (Hons.)\n Sociology",
+    "combinations": [
+      "Combination I: Any one Language from List A + Any three subjects from List B",
+      "Combination II: Any two Languages from List A + Any two subjects from List B Merit will be based on the best CUET scores obtained from any of the above-mentioned combinations of subjects"
+    ]
+  },
+  {
+    "course": "B.A. (Program)",
+    "combinations": [
+      "Combination I: Any one Language from List A + Any three subjects from List B",
+      "Combination II: Any two Languages from List A + Any two subjects from List B",
+      "Combination III: Any one Language from List A + Any one subject from List B + General Aptitude Test Note: As the weightage of the CUET Sections is not the same, appropriate proration will be done. B.A. (Program) combination, where Mathematics/ Statistics/ Computer Applications/Computer Science is one of the two core disciplines, it is mandatory that the candidate must have studied and passed Mathematics in Class XII examination. Similarly, wherever a Language is being offered as one of the two disciplines, the candidate must have a working knowledge of that Language."
+    ]
+  },
+  {
+    "course": "B.Sc. (Hons.) Anthropology",
+    "combinations": [
+      "Candidates must appear in CUET in the following subject combination: Physics + Chemistry + Biology/ Biological Studies/ Biotechnology/ Biochemistry Merit will be based on the CUET scores obtained from the above-mentioned combination of subjects. Candidates must appear in any one language from List A in CUET."
+    ]
+  },
+  {
+    "course": "B.Sc. (Hons.) Biological Sciences",
+    "combinations": [
+      "Candidates must appear in CUET in the following subject combination: Physics + Chemistry + Biology/ Biological Studies/ Biotechnology/ Biochemistry Merit will be based on the CUET scores obtained from the above-mentioned combination of subjects. Candidates must appear in any one language from List A in CUET."
+    ]
+  },
+  {
+    "course": "B.Sc. (Hons.) Biomedical Science",
+    "combinations": [
+      "Candidates must appear in CUET in the following subject combination: Chemistry + Physics + Biology/Biological Studies/Biotechnology/ Biochemistry Merit will be based on the CUET scores obtained from the above-mentioned combination of subjects. Candidates must appear in any one language from List A in CUET."
+    ]
+  },
+  {
+    "course": "B.Sc. (Hons.) Bio- Chemistry",
+    "combinations": [
+      "Combination I: Chemistry + Biology/ Biological Studies/ Biotechnology/ Biochemistry + Physics",
+      "Combination II: Chemistry + Biology/Biological Studies/ Biotechnology/ Biochemistry + Mathematics/Applied Mathematics Candidates must appear in any one language from List A in CUET."
+    ]
+  },
+  {
+    "course": "B.Sc. (Hons.) Botany",
+    "combinations": [
+      "Candidates must appear in CUET in the following subject combination: Physics + Chemistry + Biology/Biological Studies/ Biotechnology/Biochemistry Merit will be based on the CUET scores obtained from the above-mentioned combination of subjects. Candidates must appear in any one language from List A in CUET."
+    ]
+  },
+  {
+    "course": "B.Sc. (Hons.) Chemistry",
+    "combinations": [
+      "Candidates must appear in CUET in the following subject combination: Physics + Chemistry + Mathematics/Applied Mathematics Merit will be based on the CUET scores obtained from the above-mentioned combination of subjects. Candidates must appear in any one language from List A in CUET."
+    ]
+  },
+  {
+    "course": "B.Sc. (Hons.) Computer Science",
+    "combinations": [
+      "Combination I: Any one Language from List A + Mathematics/ Applied Mathematics + Any other two subjects from List B",
+      "Combination II: Any two Languages from List A + Mathematics/ Applied Mathematics + Any one other subject from List B"
+    ]
+  },
+  {
+    "course": "B.Sc. (Hons.) Electronics",
+    "combinations": [
+      "Combination I: Physics + Mathematics/Applied Mathematics + Chemistry",
+      "Combination II: Physics + Mathematics/Applied Mathematics + Computer Science/Informatics Practices Candidates must appear in any one language from List A in CUET."
+    ]
+  },
+  {
+    "course": "B.Sc. (Hons.) Environmental Science",
+    "combinations": [
+      "Combination I: Physics + Chemistry + Biology/Biological Studies/Biotechnology/Biochemistry",
+      "Combination II: Physics + Chemistry + Mathematics/Applied Mathematics Merit will be based on the best CUET scores obtained from the above-mentioned combination of subjects. Candidates must appear in any one language from List A in CUET."
+    ]
+  },
+  {
+    "course": "B.Sc. (Hons.) Food Technology",
+    "combinations": [
+      "Combination I: Physics + Chemistry + Biology/Biological Studies/Biotechnology/Biochemistry",
+      "Combination II: Physics + Chemistry + Mathematics/Applied Mathematics Candidates must appear in any one language from List A in CUET."
+    ]
+  },
+  {
+    "course": "B.Sc. (Hons.) Geology",
+    "combinations": [
+      "Combination I: Physics + Chemistry + Mathematics/Applied Mathematics",
+      "Combination II: Physics + Chemistry + Geography/Geology",
+      "Combination III: Physics + Chemistry + Biology/Biological Studies/ Biotechnology/ Biochemistry Merit will be based on the best CUET scores obtained from the above-mentioned combination of subjects. Candidates must appear in any one language from List A in CUET."
+    ]
+  },
+  {
+    "course": "B.Sc. (Hons.) Home Science",
+    "combinations": [
+      "Combination I: Biology/Biological Studies/ Biotechnology/ Biochemistry + Physics + Any one other subject from List B",
+      "Combination II: Biology/Biological Studies/ Biotechnology/ Biochemistry + Chemistry + Any one other subject from List B Merit will be based on the best CUET score obtained in any of the above-mentioned combinations of subjects. Candidates must appear in any one language from List A in CUET."
+    ]
+  },
+  {
+    "course": "B.Sc. (Hons.) Instrumentation",
+    "combinations": [
+      "Combination I: Physics + Mathematics/Applied Mathematics+ Chemistry",
+      "Combination II: Physics + Mathematics/Applied Mathematics + Computer Science/Informatics Practices Candidates must appear in any one language from List A in CUET."
+    ]
+  },
+  {
+    "course": "B.Sc. (Hons.) Mathematics",
+    "combinations": [
+      "Combination I: Any one Language from List A + Mathematics/Applied Mathematics + Any other two subjects from List B",
+      "Combination II: Any two Languages from List A + Mathematics/ Applied Mathematics + Any one other subject from List B Merit will be based on the CUET score obtained from the above-mentioned combinations of subjects."
+    ]
+  },
+  {
+    "course": "B.Sc. (Hons.) Microbiology",
+    "combinations": [
+      "Candidates must appear in CUET in the following subject combination: Physics + Chemistry + Biology/Biological Studies/ Biotechnology/ Biochemistry Merit will be based on the CUET scores obtained from the above-mentioned combination of subjects. Candidates must appear in any one language from List A in CUET."
+    ]
+  },
+  {
+    "course": "B.Sc. (Hons.) Physics",
+    "combinations": [
+      "Candidates must appear in CUET in the following subject combination: Physics + Chemistry + Mathematics/Applied Mathematics Merit will be based on the CUET scores obtained from the above-mentioned combination of subjects. Candidates must appear in any one language from List A in CUET."
+    ]
+  },
+  {
+    "course": "B.Sc. (Hons.) Polymer Science",
+    "combinations": [
+      "Candidates must appear in CUET in the following subject combination: Physics + Chemistry + Mathematics/Applied Mathematics Merit will be based on the CUET scores obtained from the above-mentioned combination of subjects. Candidates must appear in any one language from List A in CUET."
+    ]
+  },
+  {
+    "course": "B.Sc. (Hons.) Statistics",
+    "combinations": [
+      "Combination I: Any one Language from List A + Mathematics/ Applied Mathematics + Any other two subjects from List B",
+      "Combination II: Any two Languages from List A + Mathematics/ Applied Mathematics + Any one other subject from List B Merit will be based on the CUET score obtained from the above-mentioned combinations of subjects."
+    ]
+  },
+  {
+    "course": "B.Sc. (Hons.) Zoology",
+    "combinations": [
+      "Candidates must appear in CUET in the following subject combination: Physics + Chemistry + Biology/Biological Studies/ Biotechnology/ Biochemistry Merit will be based on the CUET scores obtained from the above-mentioned combination of subjects. Candidates must appear in any one language from List A in CUET."
+    ]
+  },
+  {
+    "course": "B.Tech. Information Technology and Mathematical Innovations (IT & MI)",
+    "combinations": [
+      "Candidates must appear in CUET in the following subject combination: Any one Language from List A + Mathematics/Applied Mathematics + General Aptitude Test Merit will be based on the CUET scores obtained from the above-mentioned combination."
+    ]
+  },
+  {
+    "course": "B.Sc. (Prog.) Applied Life Science",
+    "combinations": [
+      "Candidates must appear in CUET in the following subject combination: Chemistry + Physics + Biology/Biological Studies/ Biotechnology/Biochemistry Merit will be based on the CUET scores obtained from the above-mentioned combination of subjects. Candidates must appear in any one language from List A in CUET."
+    ]
+  },
+  {
+    "course": "B.Sc. (Prog.) Applied Physical Sciences with Analytical Methods in Chemistry & Biochemistry",
+    "combinations": [
+      "Candidates must appear in CUET in the following subject combination: Physics + Mathematics/Applied Mathematics + Chemistry Merit will be based on the CUET scores obtained from the above-mentioned combination of subjects. Candidates must appear in any one language from List A in CUET."
+    ]
+  },
+  {
+    "course": "B.Sc. (Prog.) Applied Physical Sciences with Industrial Chemistry",
+    "combinations": [
+      "Candidates must appear in CUET in the following subject combination: Physics + Mathematics/Applied Mathematics + Chemistry Merit will be based on the CUET scores obtained from the above-mentioned combination of subjects. Candidates must appear in any one language from List A in CUET."
+    ]
+  },
+  {
+    "course": "B.Sc. (Pass) Home Science",
+    "combinations": [
+      "Combination I: Any one Language from List A + Any three subjects from List B",
+      "Combination II: Any two Languages from List A + Any two subjects from List B",
+      "Combination III: Any one Language from List A + Any one subject from List B + General Aptitude Test Note: As the weightage of the CUET Sections is not the same, appropriate proration will be done."
+    ]
+  },
+  {
+    "course": "B.Sc. (Prog.) Life Science",
+    "combinations": [
+      "Candidates must appear in CUET in the following subject combination: Chemistry + Physics + Biology/Biological Studies/ Biotechnology/Biochemistry Merit will be based on the CUET scores obtained from the above-mentioned combination of subjects. Candidates must appear in any one language from List A in CUET."
+    ]
+  },
+  {
+    "course": "B.Sc. (Prog.) Mathematical Sciences",
+    "combinations": [
+      "Combination I: Any one language from List A + Mathematics/ Applied Mathematics + Any other two subjects from List B",
+      "Combination II: Any two languages from List A + Mathematics/ Applied Mathematics + Any one other subject from List B"
+    ]
+  },
+  {
+    "course": "B.Sc. Physical Education, Health Education and Sports, B.Sc. (PE, HE & S)",
+    "combinations": [
+      "Combination I: Any one Language from List A + Physical Education from List B + Any other two subjects from List B",
+      "Combination II: Any two Languages from List A + Physical Education from List B + Any one other subject from List B",
+      "Combination III: Any one Language from List A + Any three subjects from List B",
+      "Combination IV: Any two Language from List A + Any two subjects from List B AND Performance-Based Test Merit will be calculated by considering the combined 'CUET score (50% weightage) and Performance-based test score (50% weightage)’ CUET score will be the best CUET score obtained from any one of the above-mentioned combinations of subjects."
+    ]
+  },
+  {
+    "course": "B.Sc. (Prog.) Physical Science with Chemistry",
+    "combinations": [
+      "Candidates must appear in CUET in the following subject combination: Physics + Mathematics/Applied Mathematics + Chemistry Merit will be based on the CUET score obtained from the above-mentioned combination of subjects. Candidates must appear in any one language from List A in CUET."
+    ]
+  },
+  {
+    "course": "B.Sc. (Prog.) Physical Science with Electronics",
+    "combinations": [
+      "Combination I: Physics + Mathematics/Applied Mathematics + Chemistry",
+      "Combination II: Physics + Mathematics/Applied Mathematics + Computer Science/Informatics Practices Candidates must appear in any one language from List A in CUET."
+    ]
+  },
+  {
+    "course": "B.Sc. (Prog.) Physical Science with Computer Science/Informatics Practices",
+    "combinations": [
+      "Combination I: Physics + Mathematics/Applied Mathematics + Chemistry",
+      "Combination II: Physics + Mathematics/Applied Mathematics + Computer Science/Informatics Practices Candidates must appear in any one language from List A in CUET."
+    ]
+  },
+  {
+    "course": "B.Com. (Hons.)",
+    "combinations": [
+      "Combination I: Any one Language from List A + Mathematics/ Applied Mathematics + Any other two subjects from List B",
+      "Combination II: Any one Language from List A + Accountancy/Book Keeping + Any other two subjects from List B"
+    ]
+  },
+  {
+    "course": "B.Com.",
+    "combinations": [
+      "Combination I: Any one Language from List A + Any three subjects from List B",
+      "Combination II: Any one Language from List A + Any one subject from List B + General Aptitude Test Note: As the weightage of the CUET Sections is not the same, appropriate proration will be done."
+    ]
+  },
+  {
+    "course": "Bachelor of Business Administration in Financial Investment Analysis (BBA-FIA)",
+    "combinations": [
+      "Candidates must appear in CUET in the following subject combination: Any one Language from List A + Mathematics/Applied Mathematics + Any one other subject from List B + General Aptitude Test Merit will be based on the CUET scores obtained from the above-mentioned combination of subjects."
+    ]
+  },
+  {
+    "course": "B.A. (Hons.) Business Economics (BBE)",
+    "combinations": [
+      "Candidates must appear in CUET in the following subject combination: Any one Language from List A + Mathematics/Applied Mathematics + Any one other subject from List B + General Aptitude Test Merit will be based on the CUET scores obtained from the above-mentioned combination of subjects."
+    ]
+  },
+  {
+    "course": "Bachelor of Management Studies (BMS)",
+    "combinations": [
+      "Candidates must appear in CUET in the following subject combination: Any one Language from List A + Mathematics/Applied Mathematics + Any one other subject from List B + General Aptitude Test Merit will be based on the CUET scores obtained from the above-mentioned combination of subjects."
+    ]
+  },
+  {
+    "course": "B.Voc. Banking, Financial Services and Insurance",
+    "combinations": [
+      "Combination I: Any one Language from List A + Any three subjects from List B",
+      "Combination II: Any two Languages from List A + Any two subjects from List B",
+      "Combination III: Any one Language from List A + Any one subject from List B + General Aptitude Test Merit will be based on the best CUET scores obtained from the above-mentioned combination of subjects. Note: As the weightage of the CUET Sections is not the same, appropriate proration will be done."
+    ]
+  },
+  {
+    "course": "B.Voc. Healthcare Management",
+    "combinations": [
+      "Combination I: Any one Language from List A + Any three subjects from List B",
+      "Combination II: Any two Languages from List A + Any two subjects from List B",
+      "Combination III: Any one Language from List A + Any one subject from either List B + General Aptitude Test Merit will be based on the best CUET scores obtained from the above-mentioned combination of subjects. Note: As the weightage of the CUET Sections is not the same, appropriate proration will be done."
+    ]
+  },
+  {
+    "course": "B.Voc. Retail Management and IT",
+    "combinations": [
+      "Combination I: Any one Language from List A + Any three subjects from List B",
+      "Combination II: Any two Languages from List A + Any two subjects from List B",
+      "Combination III: Any one Language from List A + Any one subject from List B+ General Aptitude Test Merit will be based on the best CUET scores obtained from the above-mentioned combination of subjects. Note: As the weightage of the CUET Sections is not the same, appropriate proration will be done."
+    ]
+  },
+  {
+    "course": "B.Voc. Sofware Development",
+    "combinations": [
+      "Combination I: Any one Language from List A + Mathematics/ Applied Mathematics + Any other two subjects from List B",
+      "Combination II: Any two Languages from List A + Mathematics/ Applied Mathematics + Any one other subject from List B",
+      "Combination III: Any one Language from List A + Mathematics/Applied Mathematics + General Aptitude Test Merit will be based on the CUET scores obtained from the above-mentioned combinations of subjects. Note: As the weightage of the CUET Sections is not the same, appropriate proration will be done."
+    ]
+  },
+  {
+    "course": "B.A. Vocational Studies",
+    "combinations": [
+      "Combination I: Any one Language from List A + Any three subjects from List B",
+      "Combination II: Any two Languages from List A + Any two subjects from List B",
+      "Combination III: Any one Language from List A+ Any one subject from List B + General Aptitude Test Merit will be based on the best CUET scores obtained from any of the above-mentioned combinations of subjects"
+    ]
+  },
+  {
+    "course": "B.A. (Hons.) in Music: Vocal/Instrumental Sitar/ Sarod/ Guitar/ Violin/ Santoor)",
+    "combinations": [
+      "Combination I: Any one Language from List A + Performing Arts from List B + Any other two subjects from List B",
+      "Combination II: Any two Languages from List A + Performing Arts from List B + Any one other subject from List B",
+      "Combination III: Any one Language from List A + Any three subjects from List B",
+      "Combination IV: Any two Languages from List A + Any two subjects from List B AND Performance-Based Test Merit will be calculated by considering the combined 'CUET score (50% weightage) and Performance-based test score (50% weightage)’ CUET score will be the best score obtained from any one of the above-mentioned combinations of subjects."
+    ]
+  }
+]
