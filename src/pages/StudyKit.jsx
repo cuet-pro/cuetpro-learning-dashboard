@@ -24,6 +24,7 @@ import WordListModal from '../components/WordListModal'
 import PyqResult from './PyqResult'
 import { RichText } from '../lib/richText'
 import './studykit.css'
+import './quizdiy.css'
 import './gat-cheat.css'
 
 /* maps English notes' word-bank trigger (data-topic) → Word List category */
@@ -241,7 +242,7 @@ export default function StudyKit({ onNavigate }) {
             {selected === 'notes' && <NotesView stream={stream} subject={subject} record={record} />}
             {selected === 'ncert' && <NcertView stream={stream} subject={subject} />}
             {selected === 'flashcards' && <FlashView record={record} subject={subject} />}
-            {selected === 'quizzes' && <QuizView subject={subject} key={subject} />}
+            {selected === 'quizzes' && <QuizView subject={subject} key={subject} onBack={() => setSelected(null)} />}
             {selected === 'pyqs' && <PyqView subject={subject} stream={stream} weakOnly={weakOnly} setWeakOnly={setWeakOnly} onNavigate={onNavigate} />}
             {selected === 'mocks' && <MockView examMode={examMode} setExamMode={setExamMode} subject={subject} />}
             {selected === 'cheats' && <CheatSheetView record={record} subject={subject} key={subject} />}
@@ -1224,7 +1225,30 @@ const QZ_TASK = {
   'direct-indirect-speech': 'Choose the correct option',
 }
 
-function QuizView({ subject }) {
+/* ── 5-Minute Quick Quizzes — DIY craft skin, same data + flow ───────── */
+
+const QUIZ_SECONDS = 300
+const QUIZ_BEST_KEY = 'cp_quiz_best'
+
+function readQuizBest() {
+  try {
+    const v = JSON.parse(localStorage.getItem(QUIZ_BEST_KEY) || 'null')
+    return v && typeof v.correct === 'number' && v.total ? v : null
+  } catch { return null }
+}
+function writeQuizBest(v) {
+  try { localStorage.setItem(QUIZ_BEST_KEY, JSON.stringify(v)) } catch { /* storage blocked */ }
+}
+
+function quizTitle(acc) {
+  if (acc >= 100) return 'Perfect score! 🏆'
+  if (acc >= 80) return 'Star Performer! 🌟'
+  if (acc >= 60) return 'Solid run! 💪'
+  if (acc >= 40) return 'Getting there! ✏️'
+  return 'Keep going! 🔁'
+}
+
+function QuizView({ subject, onBack }) {
   const gate = useGuestGate()
   const toast = useToast()
   const topics = subject === 'General Test' ? QUIZ_TOPICS_GAT : QUIZ_TOPICS
@@ -1233,8 +1257,39 @@ function QuizView({ subject }) {
   const [questions, setQuestions] = useState([])
   const [idx, setIdx] = useState(0)
   const [pick, setPick] = useState(null)
+  const [answers, setAnswers] = useState([])
   const [score, setScore] = useState(0)
+  const [streak, setStreak] = useState(0)
+  const [bestStreak, setBestStreak] = useState(0)
+  const [left, setLeft] = useState(QUIZ_SECONDS)
   const [loading, setLoading] = useState(false)
+  const [filter, setFilter] = useState('all')
+  const [open, setOpen] = useState(null)
+  const [best, setBest] = useState(readQuizBest)
+  const [burst, setBurst] = useState(0)
+
+  /* countdown — when it runs out the paper closes itself */
+  useEffect(() => {
+    if (phase !== 'quiz') return
+    if (left <= 0) { setPhase('done'); return }
+    const t = setTimeout(() => setLeft(s => s - 1), 1000)
+    return () => clearTimeout(t)
+  }, [phase, left])
+
+  /* remember the best paper of the session */
+  useEffect(() => {
+    if (phase !== 'done' || !questions.length) return
+    const prev = readQuizBest()
+    const pct = Math.round((score / questions.length) * 100)
+    const prevPct = prev ? Math.round((prev.correct / prev.total) * 100) : -1
+    if (pct > prevPct) {
+      const v = { correct: score, total: questions.length, streak: bestStreak }
+      writeQuizBest(v); setBest(v)
+    } else if (prev && bestStreak > (prev.streak || 0)) {
+      const v = { ...prev, streak: bestStreak }
+      writeQuizBest(v); setBest(v)
+    }
+  }, [phase, score, bestStreak, questions.length])
 
   const start = () => {
     gate('Quick Quizzes', 'take a quick quiz', () => {
@@ -1245,55 +1300,157 @@ function QuizView({ subject }) {
         setLoading(false)
         if (!data || !data.length) { toast('No questions in this topic yet'); return }
         const shuffled = [...data].sort(() => Math.random() - 0.5).slice(0, QUIZ_LEN)
-        setQuestions(shuffled); setIdx(0); setPick(null); setScore(0); setPhase('quiz')
+        setQuestions(shuffled); setIdx(0); setPick(null); setScore(0)
+        setAnswers([]); setStreak(0); setBestStreak(0); setLeft(QUIZ_SECONDS)
+        setFilter('all'); setOpen(null); setPhase('quiz')
       })
     })
   }
 
   const q = phase === 'quiz' ? questions[idx] : null
   const correctIdx = q ? (q.answer_index != null ? q.answer_index : (q.options || []).indexOf(q.answer)) : -1
+  const topicName = topics.find(t => t.key === topic)?.name || 'Mixed'
 
   const choose = i => {
     if (pick !== null) return
     setPick(i)
-    if (i === correctIdx) setScore(s => s + 1)
+    setAnswers(a => [...a, { i: idx, choice: i }])
+    if (i === correctIdx) {
+      setScore(s => s + 1)
+      const n = streak + 1
+      setStreak(n)
+      setBestStreak(b => Math.max(b, n))
+      setBurst(x => x + 1)
+    } else {
+      setStreak(0)
+    }
   }
+
   const next = () => {
     if (idx + 1 < questions.length) { setIdx(idx + 1); setPick(null) }
     else setPhase('done')
   }
 
+  const skip = () => {
+    if (pick !== null) return
+    setAnswers(a => [...a, { i: idx, choice: null }])
+    setStreak(0)
+    next()
+  }
+
   if (phase === 'setup') {
     return (
-      <div className="sk-subgrid">
-        <div className="qz-setup">
-          <div className="qz-setup-t">
-            <b>Pick a topic</b>
-            <span>8 questions · instant feedback · repeat anytime</span>
+      <div className="diy-wrap">
+        <div className="diy-quiz">
+          <div className="diy-card diy-start">
+            <span className="diy-tape" aria-hidden="true" />
+            <span className="diy-doodle a" aria-hidden="true">★</span>
+            <span className="diy-doodle b" aria-hidden="true">✎</span>
+            <h2 className="diy-h">Quick Quiz Time!</h2>
+            <p className="diy-sub">Pick a subject, beat the clock, collect stars.</p>
+            <div className="diy-pills">
+              {topics.map(t => (
+                <button key={t.key} className={'diy-pill' + (topic === t.key ? ' on' : '')} onClick={() => setTopic(t.key)}>{t.name}</button>
+              ))}
+            </div>
+            <div className="diy-meta">
+              <span className="diy-meta-pill">❓ {QUIZ_LEN} questions</span>
+              <span className="diy-meta-pill">⏱ 5 minutes</span>
+              <span className="diy-meta-pill">✦ +5 / −1</span>
+            </div>
+            <button className="diy-btn wide" onClick={start} disabled={loading}>
+              <PlayCircle size={18} /> {loading ? 'Loading…' : 'Start Quiz'}
+            </button>
+            <div className="diy-best">
+              🏅 Best score: {best ? `${best.correct} / ${best.total}` : '—'}
+              {best && best.streak > 0 ? ` · 🔥 Best streak ${best.streak}` : ''}
+            </div>
           </div>
-          <div className="qz-topics">
-            {topics.map(t => (
-              <button key={t.key} className={'qz-topic' + (topic === t.key ? ' on' : '')} onClick={() => setTopic(t.key)}>{t.name}</button>
-            ))}
-          </div>
-          <button className="btn btn-primary-sm" onClick={start} disabled={loading}>{loading ? 'Loading…' : 'Start quiz'} <ArrowRight size={13} /></button>
         </div>
       </div>
     )
   }
 
   if (phase === 'done') {
-    const acc = questions.length ? Math.round((score / questions.length) * 100) : 0
+    const total = questions.length
+    const acc = total ? Math.round((score / total) * 100) : 0
+    const review = questions.map((qq, i) => {
+      const rec = answers.find(a => a.i === i)
+      const cIdx = qq.answer_index != null ? qq.answer_index : (qq.options || []).indexOf(qq.answer)
+      const choice = rec ? rec.choice : null
+      const skipped = choice === null || choice === undefined
+      return { i, q: qq, cIdx, choice, skipped, ok: !skipped && choice === cIdx }
+    })
+    const wrong = review.filter(r => !r.ok && !r.skipped).length
+    const right = review.filter(r => r.ok).length
+    const skipped = review.filter(r => r.skipped).length
+    const xp = Math.max(0, right * 5 - wrong)
+    const shown = review.filter(r => filter === 'all' ? true : filter === 'wrong' ? (!r.ok && !r.skipped) : r.ok)
+
     return (
-      <div className="sk-subgrid">
-        <div className="qz-done">
-          <Trophy size={22} />
-          <b>{score} / {questions.length}</b>
-          <span>{acc}% accuracy</span>
-          <p>{acc >= 75 ? 'Great job — you have this down.' : acc >= 50 ? 'Solid — review the misses and go again.' : 'Keep practising — run it back.'}</p>
-          <div className="qz-done-btns">
-            <button className="btn btn-outline-sm" onClick={() => setPhase('setup')}>Change topic</button>
-            <button className="btn btn-primary-sm" onClick={start}>Try again</button>
+      <div className="diy-wrap">
+        <div className="diy-quiz">
+          <div className="diy-card diy-result">
+            <span className="diy-tape sun" aria-hidden="true" />
+            <h2 className="diy-h">Quiz Complete!</h2>
+            <p className="diy-sub">You did it — here’s your report card.</p>
+            <div className="diy-score"><b>{score}</b><span>/ {total}</span></div>
+            <p className="diy-title-tag">{quizTitle(acc)}</p>
+            <div className="diy-stats">
+              <div className="diy-stat"><b>{score} / {total}</b><span>Correct</span></div>
+              <div className="diy-stat"><b>{acc}%</b><span>Accuracy</span></div>
+              <div className="diy-stat"><b>🔥 {bestStreak}</b><span>Best streak</span></div>
+              <div className="diy-stat"><b>+{xp} XP</b><span>Earned</span></div>
+            </div>
+            <div className="diy-actions">
+              <button className="diy-btn" onClick={start}><RotateCcw size={17} /> Play Again</button>
+              <button className="diy-btn ghost" onClick={() => (onBack ? onBack() : setPhase('setup'))}><ArrowLeft size={17} /> Back to Study Kit</button>
+            </div>
+            <p className="diy-sub" style={{ marginTop: 14, marginBottom: 0 }}>↓ Review your answers below</p>
+          </div>
+
+          <div className="diy-card">
+            <span className="diy-tape" aria-hidden="true" />
+            <div className="diy-review-head">
+              <h3 className="diy-h">Review Your Answers ✎</h3>
+              <p className="diy-sub">Every wrong one comes with the right answer — no stress, no judgement.</p>
+            </div>
+            <div className="diy-filters">
+              <button className={'diy-filter' + (filter === 'all' ? ' on' : '')} onClick={() => setFilter('all')}>All ({review.length})</button>
+              <button className={'diy-filter' + (filter === 'wrong' ? ' on' : '')} onClick={() => setFilter('wrong')}>Wrong ({wrong})</button>
+              <button className={'diy-filter' + (filter === 'correct' ? ' on' : '')} onClick={() => setFilter('correct')}>Correct ({right})</button>
+            </div>
+            <div className="diy-rlist">
+              {shown.map(r => {
+                const isOpen = open === r.i
+                const label = `Q${r.i + 1} · ${QZ_TASK[r.q.topic] || topicName}`
+                return (
+                  <div key={r.i} className={'diy-ritem ' + (r.skipped ? '' : r.ok ? 'ok' : 'no')}>
+                    <button className="diy-rhead" onClick={() => setOpen(isOpen ? null : r.i)} aria-expanded={isOpen}>
+                      <span>{label}</span>
+                      <span className={'diy-rstat ' + (r.skipped ? '' : r.ok ? 'ok' : 'no')}>{r.skipped ? 'Skipped' : r.ok ? '✓ Correct' : '✗ Wrong'}</span>
+                      <ChevronDown size={14} className={'diy-chev' + (isOpen ? ' up' : '')} />
+                    </button>
+                    <p className="diy-rq">{r.q.question}</p>
+                    {!r.ok && (
+                      <div className="diy-rrow">
+                        <span className="lbl">{r.skipped ? '—' : '✗ Your answer:'}</span>
+                        <span className="diy-rpill no">{r.skipped ? 'Not attempted' : r.q.options[r.choice]}</span>
+                      </div>
+                    )}
+                    <div className="diy-rrow">
+                      <span className="lbl">✓ Correct answer:</span>
+                      <span className="diy-rpill ok">{r.q.options[r.cIdx]}</span>
+                    </div>
+                    {r.ok && <div className="diy-rrow"><span className="lbl">✓ Your answer:</span><span className="diy-rpill ok">{r.q.options[r.choice]}</span></div>}
+                    {isOpen && r.q.explanation && <p className="diy-rexp">{r.q.explanation}</p>}
+                    {isOpen && !r.q.explanation && <p className="diy-rexp">No explanation saved for this question.</p>}
+                  </div>
+                )
+              })}
+              {shown.length === 0 && <p className="diy-rempty">{filter === 'wrong' ? 'No wrong answers — clean sheet! 🎉' : 'Nothing here yet.'}</p>}
+            </div>
+            {skipped > 0 && <p className="diy-rexp" style={{ marginTop: 12 }}>{skipped} question{skipped === 1 ? '' : 's'} went unattempted — they’re listed under All.</p>}
           </div>
         </div>
       </div>
@@ -1301,38 +1458,65 @@ function QuizView({ subject }) {
   }
 
   return (
-    <div className="sk-subgrid">
-      <div className="sk-subcard">
-        <div className="qz-top">
-          <span className="qz-tag">{topics.find(t => t.key === topic)?.name}</span>
-          <span className="qz-prog">{idx + 1} / {questions.length} · Score {score}</span>
-        </div>
-        <div className="qz-bar"><i style={{ width: (((idx + (pick !== null ? 1 : 0)) / questions.length) * 100) + '%' }} /></div>
-        <span className="qz-task">{QZ_TASK[q.topic] || 'Choose the correct option'}</span>
-        <p className="qz-q">{q.question}</p>
-        <div className="qz-opts">
-          {q.options.map((o, i) => {
-            let cls = 'qz-opt'
-            if (pick !== null) {
-              if (i === correctIdx) cls += ' c'
-              else if (i === pick) cls += ' w'
-            }
-            return (
-              <button key={i} className={cls} onClick={() => choose(i)} disabled={pick !== null}>
-                <span className="qz-opt-l">{'ABCD'[i]}</span>
-                <span className="qz-opt-t">{o}</span>
-              </button>
-            )
-          })}
-        </div>
-        {pick !== null && (
-          <div className="qz-feedback">
-            <span className={pick === correctIdx ? 'qz-fb ok' : 'qz-fb no'}>{pick === correctIdx ? '✓ Correct!' : '✗ Wrong'}</span>
-            {pick !== correctIdx && <em>Correct answer: {q.options[correctIdx]}</em>}
-            {q.explanation && <p>{q.explanation}</p>}
-            <button className="btn btn-primary-sm" onClick={next}>{idx + 1 < questions.length ? 'Next question' : 'See results'} <ArrowRight size={13} /></button>
+    <div className="diy-wrap">
+      <div className="diy-quiz">
+        <div className="diy-topbar">
+          <span className="diy-sticker coral">Q {idx + 1}/{questions.length}</span>
+          <div className="diy-topright">
+            {streak >= 2 && <span className="diy-sticker sun">🔥 {streak} in a row!</span>}
+            <span className={'diy-sticker timer' + (left <= 60 ? ' low' : '')}>⏱ {fmtClock(left)}</span>
           </div>
-        )}
+        </div>
+
+        <div className="diy-dots" aria-hidden="true">
+          {questions.map((_, i) => (
+            <span key={i} className={'diy-dot' + (i < idx ? ' done' : i === idx ? ' cur' : '')} />
+          ))}
+        </div>
+
+        <div className={'diy-note' + (pick !== null && pick !== correctIdx ? ' shake' : '')}>
+          <span className="diy-tape" aria-hidden="true" />
+          <span className="diy-note-tag">Question {idx + 1}: {QZ_TASK[q.topic] || topicName}</span>
+          <p className="diy-q">{q.question}</p>
+          <p className="diy-qhint">Tap the answer — no second chances, just that final click.</p>
+          <div className="diy-opts">
+            {q.options.map((o, i) => {
+              let cls = 'diy-opt'
+              if (pick !== null) {
+                if (i === correctIdx) cls += ' c'
+                else if (i === pick) cls += ' w'
+                else cls += ' dim'
+              }
+              return (
+                <button key={i} className={cls} onClick={() => choose(i)} disabled={pick !== null}>
+                  <span className="diy-opt-l">{'ABCD'[i]}</span>
+                  <span className="diy-opt-t">{o}</span>
+                </button>
+              )
+            })}
+          </div>
+
+          {pick !== null && (
+            <div className={'diy-fb ' + (pick === correctIdx ? 'ok' : 'no')}>
+              <span className="diy-stamp">{pick === correctIdx ? '✓ Correct! +5' : '✗ Wrong −1'}</span>
+              {pick !== correctIdx && <p className="diy-fb-correct">Correct answer: <b>{q.options[correctIdx]}</b></p>}
+              {q.explanation && <p className="diy-fb-exp">{q.explanation}</p>}
+            </div>
+          )}
+
+          {burst > 0 && pick !== null && pick === correctIdx && (
+            <span className="diy-burst" key={burst} aria-hidden="true">
+              {Array.from({ length: 8 }).map((_, i) => <i key={i} />)}
+            </span>
+          )}
+        </div>
+
+        <div className="diy-foot">
+          <button className="diy-link" onClick={skip} disabled={pick !== null}>Skip this one →</button>
+          <button className="diy-btn" onClick={next} disabled={pick === null}>
+            {idx + 1 < questions.length ? 'Next' : 'See results'} <ArrowRight size={16} />
+          </button>
+        </div>
       </div>
     </div>
   )
