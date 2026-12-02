@@ -15,8 +15,8 @@ const NOTES_DECK = {
   'vocab-idioms': 'idioms',
   'vocab-foreign-words': 'foreign-words',
   'vocab-phrasal-verbs': 'phrasal-verbs',
-  'gr-sva': 'subject-verb-agreement',
   'gr-tenses': 'tenses',
+  'gr-articles': 'articles',
   'gr-prepositions': 'prepositions',
   'gr-pronouns': 'pronouns',
   'gr-conjunctions': 'conjunctions',
@@ -24,9 +24,6 @@ const NOTES_DECK = {
   'gr-speech': 'direct-indirect-speech',
   'gr-adj-adv': 'adjectives',
   'gr-literary-devices': 'literary-devices',
-  'rc-factual': 'reading-comprehension',
-  'rc-literary': 'reading-comprehension',
-  'rc-narrative': 'reading-comprehension',
 }
 
 /* shuffle helper */

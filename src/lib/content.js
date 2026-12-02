@@ -91,21 +91,19 @@ const FLASHCARD_TOPICS = [
   { topic: 'direct-indirect-speech', name: 'Direct & Indirect Speech' },
   { topic: 'voice', name: 'Voice (Active & Passive)' },
   { topic: 'tenses', name: 'Tenses' },
-  { topic: 'subject-verb-agreement', name: 'Subject–Verb Agreement' },
   { topic: 'prefixes', name: 'Prefixes' },
   { topic: 'suffixes', name: 'Suffixes' },
   { topic: 'root-words', name: 'Root Words' },
-  { topic: 'syn-ant-guide', name: 'Synonyms & Antonyms Guide' },
   { topic: 'prepositions', name: 'Prepositions' },
   { topic: 'conjunctions', name: 'Conjunctions' },
   { topic: 'pronouns', name: 'Pronouns' },
+  { topic: 'articles', name: 'Articles (A, An & The)' },
   { topic: 'adjectives', name: 'Adjectives' },
   { topic: 'verbs', name: 'Verbs' },
   { topic: 'phrasal-verbs', name: 'Phrasal Verbs' },
   { topic: 'idioms', name: 'Idioms' },
   { topic: 'foreign-words', name: 'Foreign Words & Phrases' },
   { topic: 'literary-devices', name: 'Literary Devices' },
-  { topic: 'reading-comprehension', name: 'Reading Comprehension' },
 ]
 
 export async function fetchFlashcardTopics(subject = null) {
