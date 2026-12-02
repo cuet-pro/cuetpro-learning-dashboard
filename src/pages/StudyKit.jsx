@@ -1248,6 +1248,23 @@ function quizTitle(acc) {
   return 'Keep going! 🔁'
 }
 
+/* one review row per question — the single source of truth for the score,
+   the report card and the review list (so a changed pick is never double-counted) */
+function buildQuizReview(questions, answers) {
+  return questions.map((qq, i) => {
+    const rec = answers.find(a => a.i === i)
+    const cIdx = qq.answer_index != null ? qq.answer_index : (qq.options || []).indexOf(qq.answer)
+    const choice = rec ? rec.choice : null
+    const skipped = choice === null || choice === undefined
+    return { i, q: qq, cIdx, choice, skipped, ok: !skipped && choice === cIdx }
+  })
+}
+function longestRun(rows) {
+  let best = 0, cur = 0
+  for (const r of rows) { if (r.ok) { cur += 1; if (cur > best) best = cur } else cur = 0 }
+  return best
+}
+
 function QuizView({ subject, onBack }) {
   const gate = useGuestGate()
   const toast = useToast()
@@ -1258,15 +1275,11 @@ function QuizView({ subject, onBack }) {
   const [idx, setIdx] = useState(0)
   const [pick, setPick] = useState(null)
   const [answers, setAnswers] = useState([])
-  const [score, setScore] = useState(0)
-  const [streak, setStreak] = useState(0)
-  const [bestStreak, setBestStreak] = useState(0)
   const [left, setLeft] = useState(QUIZ_SECONDS)
   const [loading, setLoading] = useState(false)
   const [filter, setFilter] = useState('all')
   const [open, setOpen] = useState(null)
   const [best, setBest] = useState(readQuizBest)
-  const [burst, setBurst] = useState(0)
 
   /* countdown — when it runs out the paper closes itself */
   useEffect(() => {
@@ -1279,17 +1292,20 @@ function QuizView({ subject, onBack }) {
   /* remember the best paper of the session */
   useEffect(() => {
     if (phase !== 'done' || !questions.length) return
+    const rows = buildQuizReview(questions, answers)
+    const correct = rows.filter(r => r.ok).length
+    const run = longestRun(rows)
     const prev = readQuizBest()
-    const pct = Math.round((score / questions.length) * 100)
+    const pct = Math.round((correct / questions.length) * 100)
     const prevPct = prev ? Math.round((prev.correct / prev.total) * 100) : -1
     if (pct > prevPct) {
-      const v = { correct: score, total: questions.length, streak: bestStreak }
+      const v = { correct, total: questions.length, streak: run }
       writeQuizBest(v); setBest(v)
-    } else if (prev && bestStreak > (prev.streak || 0)) {
-      const v = { ...prev, streak: bestStreak }
+    } else if (prev && run > (prev.streak || 0)) {
+      const v = { ...prev, streak: run }
       writeQuizBest(v); setBest(v)
     }
-  }, [phase, score, bestStreak, questions.length])
+  }, [phase, answers, questions])
 
   const start = () => {
     gate('Quick Quizzes', 'take a quick quiz', () => {
@@ -1300,30 +1316,21 @@ function QuizView({ subject, onBack }) {
         setLoading(false)
         if (!data || !data.length) { toast('No questions in this topic yet'); return }
         const shuffled = [...data].sort(() => Math.random() - 0.5).slice(0, QUIZ_LEN)
-        setQuestions(shuffled); setIdx(0); setPick(null); setScore(0)
-        setAnswers([]); setStreak(0); setBestStreak(0); setLeft(QUIZ_SECONDS)
+        setQuestions(shuffled); setIdx(0); setPick(null)
+        setAnswers([]); setLeft(QUIZ_SECONDS)
         setFilter('all'); setOpen(null); setPhase('quiz')
       })
     })
   }
 
   const q = phase === 'quiz' ? questions[idx] : null
-  const correctIdx = q ? (q.answer_index != null ? q.answer_index : (q.options || []).indexOf(q.answer)) : -1
   const topicName = topics.find(t => t.key === topic)?.name || 'Mixed'
 
+  /* selecting only records the choice — nothing is revealed until the report
+     card, and the pick can still be changed until Next is pressed */
   const choose = i => {
-    if (pick !== null) return
     setPick(i)
-    setAnswers(a => [...a, { i: idx, choice: i }])
-    if (i === correctIdx) {
-      setScore(s => s + 1)
-      const n = streak + 1
-      setStreak(n)
-      setBestStreak(b => Math.max(b, n))
-      setBurst(x => x + 1)
-    } else {
-      setStreak(0)
-    }
+    setAnswers(a => [...a.filter(x => x.i !== idx), { i: idx, choice: i }].sort((x, y) => x.i - y.i))
   }
 
   const next = () => {
@@ -1333,8 +1340,7 @@ function QuizView({ subject, onBack }) {
 
   const skip = () => {
     if (pick !== null) return
-    setAnswers(a => [...a, { i: idx, choice: null }])
-    setStreak(0)
+    setAnswers(a => [...a.filter(x => x.i !== idx), { i: idx, choice: null }].sort((x, y) => x.i - y.i))
     next()
   }
 
@@ -1373,14 +1379,10 @@ function QuizView({ subject, onBack }) {
 
   if (phase === 'done') {
     const total = questions.length
+    const review = buildQuizReview(questions, answers)
+    const score = review.filter(r => r.ok).length
+    const bestStreak = longestRun(review)
     const acc = total ? Math.round((score / total) * 100) : 0
-    const review = questions.map((qq, i) => {
-      const rec = answers.find(a => a.i === i)
-      const cIdx = qq.answer_index != null ? qq.answer_index : (qq.options || []).indexOf(qq.answer)
-      const choice = rec ? rec.choice : null
-      const skipped = choice === null || choice === undefined
-      return { i, q: qq, cIdx, choice, skipped, ok: !skipped && choice === cIdx }
-    })
     const wrong = review.filter(r => !r.ok && !r.skipped).length
     const right = review.filter(r => r.ok).length
     const skipped = review.filter(r => r.skipped).length
@@ -1463,7 +1465,6 @@ function QuizView({ subject, onBack }) {
         <div className="diy-topbar">
           <span className="diy-sticker coral">Q {idx + 1}/{questions.length}</span>
           <div className="diy-topright">
-            {streak >= 2 && <span className="diy-sticker sun">🔥 {streak} in a row!</span>}
             <span className={'diy-sticker timer' + (left <= 60 ? ' low' : '')}>⏱ {fmtClock(left)}</span>
           </div>
         </div>
@@ -1474,41 +1475,22 @@ function QuizView({ subject, onBack }) {
           ))}
         </div>
 
-        <div className={'diy-note' + (pick !== null && pick !== correctIdx ? ' shake' : '')}>
+        <div className="diy-note">
           <span className="diy-tape" aria-hidden="true" />
           <span className="diy-note-tag">Question {idx + 1}: {QZ_TASK[q.topic] || topicName}</span>
           <p className="diy-q">{q.question}</p>
-          <p className="diy-qhint">Tap the answer — no second chances, just that final click.</p>
+          <p className="diy-qhint">Pick one — the right answers open up when you finish.</p>
           <div className="diy-opts">
             {q.options.map((o, i) => {
-              let cls = 'diy-opt'
-              if (pick !== null) {
-                if (i === correctIdx) cls += ' c'
-                else if (i === pick) cls += ' w'
-                else cls += ' dim'
-              }
+              const cls = 'diy-opt' + (pick === i ? ' sel' : '')
               return (
-                <button key={i} className={cls} onClick={() => choose(i)} disabled={pick !== null}>
+                <button key={i} className={cls} onClick={() => choose(i)} aria-pressed={pick === i}>
                   <span className="diy-opt-l">{'ABCD'[i]}</span>
                   <span className="diy-opt-t">{o}</span>
                 </button>
               )
             })}
           </div>
-
-          {pick !== null && (
-            <div className={'diy-fb ' + (pick === correctIdx ? 'ok' : 'no')}>
-              <span className="diy-stamp">{pick === correctIdx ? '✓ Correct! +5' : '✗ Wrong −1'}</span>
-              {pick !== correctIdx && <p className="diy-fb-correct">Correct answer: <b>{q.options[correctIdx]}</b></p>}
-              {q.explanation && <p className="diy-fb-exp">{q.explanation}</p>}
-            </div>
-          )}
-
-          {burst > 0 && pick !== null && pick === correctIdx && (
-            <span className="diy-burst" key={burst} aria-hidden="true">
-              {Array.from({ length: 8 }).map((_, i) => <i key={i} />)}
-            </span>
-          )}
         </div>
 
         <div className="diy-foot">
