@@ -296,13 +296,13 @@ export async function fetchMock(num) {
 }
 
 /* PYQ papers — list (no questions) + full paper on demand.
-   Duration + marks are derived (CUET English: 50 Q in 45 min, +5 / −1). */
-const PYQ_DURATION_PER_Q = 0.9
+   Every paper runs the CUET slot length (60 min) with +5 / −1 marking. */
+const PYQ_DURATION_MIN = 60
 
 function decoratePyq(p) {
   if (!p) return p
   const q = p.total_questions || (p.questions ? p.questions.length : 0)
-  return { ...p, total_questions: q, duration_min: Math.round(q * PYQ_DURATION_PER_Q), total_marks: q * 5 }
+  return { ...p, total_questions: q, duration_min: PYQ_DURATION_MIN, total_marks: q * 5 }
 }
 
 export async function fetchPyqPapers() {

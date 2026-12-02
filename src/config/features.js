@@ -34,7 +34,6 @@ export const FEATURE_DEFAULTS = [
   { key: 'studykit.pyqs', label: 'Previous Year Questions', area: 'Study Kit', where: 'Tool card + dashboard tile', status: 'live', order: 150 },
   { key: 'studykit.cheats', label: 'Cheat Sheets', area: 'Study Kit', where: 'Tool card', status: 'live', order: 160 },
   { key: 'studykit.videos', label: 'Video lectures', area: 'Study Kit', where: 'Tool card', status: 'hidden', order: 170 },
-  { key: 'studykit.ncert', label: 'Marked NCERT', area: 'Study Kit', where: 'Tool card', status: 'hidden', order: 180 },
 
   /* ── DU Admissions Explorer tabs ── */
   { key: 'explorer.cutoffs', label: 'Cutoffs & Seats', area: 'DU Explorer', where: 'Explorer tab', status: 'live', order: 210 },

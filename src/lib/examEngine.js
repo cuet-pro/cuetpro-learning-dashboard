@@ -28,7 +28,7 @@ export function markingScheme(paper) {
 }
 
 export function paperDurationSeconds(paper) {
-  return Math.round((paper?.duration_min || 45) * 60)
+  return Math.round((paper?.duration_min || 60) * 60)
 }
 
 export function statusOf(num, answers, marked, visited) {
