@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { NotebookText, Layers, Timer, FileQuestion, Archive, ArrowLeft, ArrowRight, PlayCircle, Video, Sigma, Zap, ChevronRight, ChevronDown, Search, GraduationCap, Highlighter, FlaskConical, Settings, Shuffle, Sun, Moon, Lightbulb, AlertTriangle, RotateCcw, Clock, XCircle, Trophy, CheckCircle2 } from 'lucide-react'
 import { ECON_UNITS } from '../data/econNotes'
 import { GEO_UNITS } from '../data/geoNotes'
@@ -1481,6 +1481,7 @@ function shortSection(name) {
     'Logical Reasoning (text)': 'Reasoning',
     'Visual / Figure-based Reasoning': 'Visual',
     'Reading Comprehension (RC)': 'RC',
+    'Reading Comprehension': 'RC',
     'Vocabulary & Linguistic Nuance': 'Vocabulary',
     'Vocabulary': 'Vocabulary',
     'Grammar, Structure & Logic': 'Grammar',
@@ -1522,12 +1523,34 @@ function MockView({ examMode, setExamMode, subject }) {
   const toast = useToast()
   const [list, setList] = useState([])
   const [busy, setBusy] = useState(false)
+  const [loaded, setLoaded] = useState(false)
 
   useEffect(() => {
     let alive = true
-    fetchMocks(subject === 'all' ? null : subject).then(({ data }) => { if (alive && data) setList(data) })
+    setLoaded(false)
+    fetchMocks(subject === 'all' ? null : subject).then(({ data }) => {
+      if (!alive) return
+      setList(data || [])
+      setLoaded(true)
+    })
     return () => { alive = false }
   }, [subject])
+
+  /* group by paper type so the list reads as sections, not a wall of rows */
+  const groups = useMemo(() => {
+    const by = new Map()
+    for (const m of list) {
+      const key = m.subject || 'English'
+      if (!by.has(key)) by.set(key, [])
+      by.get(key).push(m)
+    }
+    return [...by.entries()]
+  }, [list])
+
+  const mins = list.map(m => m.duration_min).filter(Boolean)
+  const durText = mins.length === 0 ? '' : Math.min(...mins) === Math.max(...mins)
+    ? `${mins[0]} min each`
+    : `${Math.min(...mins)}–${Math.max(...mins)} min`
 
   const startMock = num => {
     gate('Mock Tests', 'attempt the mock test', () => {
@@ -1545,7 +1568,7 @@ function MockView({ examMode, setExamMode, subject }) {
       <div className="mk-top">
         <div className="mk-top-t">
           <b>CUET mock tests</b>
-          <span>{list.length} full papers · +5 correct · −1 wrong · {list[0]?.duration_min || 45} min each</span>
+          <span>{list.length} full papers · +5 correct · −1 wrong{durText ? ` · ${durText}` : ''}</span>
         </div>
         <div className="sk-exam-mode">
           <span>Exam mode</span>
@@ -1553,29 +1576,37 @@ function MockView({ examMode, setExamMode, subject }) {
           <span className="sk-exam-hint">{examMode ? 'No pausing' : 'Timer strict'}</span>
         </div>
       </div>
-      <div className="mk-grid">
-        {list.map(m => (
-          <button key={m.num} className="mk-card" onClick={() => startMock(m.num)} disabled={busy}>
-            <span className={'mk-card-ico' + (m.subject === 'General Test' ? ' gat' : '')}>
-              <FileQuestion size={18} />
-            </span>
-            <span className="mk-card-main">
-              <span className="mk-card-head">
-                <b>{m.name}</b>
-                <span className="mk-badge">{m.total_questions} Q</span>
-              </span>
-              <span className="mk-card-subj">{m.subject || 'English'}</span>
-              <span className="mk-card-chips">
-                {(m.sections || []).map(s => <em key={s.name}>{shortSection(s.name)} <i>{s.count}</i></em>)}
-              </span>
-            </span>
-            <span className="mk-card-right">
-              <span className="mk-card-meta"><Clock size={13} /> {m.duration_min}m</span>
-              <span className="mk-card-cta">{busy ? 'Loading…' : 'Start'} <ArrowRight size={14} /></span>
-            </span>
-          </button>
+
+      <div className="mk-list">
+        {groups.map(([subj, items]) => (
+          <section className="mk-group" key={subj}>
+            <header className="mk-group-head">
+              <b>{subj}</b>
+              <span>{items.length} paper{items.length === 1 ? '' : 's'} · {items[0].total_questions} questions · {items[0].duration_min} min</span>
+            </header>
+            <ul className="mk-rows">
+              {items.map((m, i) => (
+                <li key={m.num}>
+                  <button className="mk-row" onClick={() => startMock(m.num)} disabled={busy}>
+                    <span className="mk-row-num">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="mk-row-main">
+                      <span className="mk-row-name">{m.name}</span>
+                      <span className="mk-row-chips">
+                        {(m.sections || []).map(s => <em key={s.name}>{shortSection(s.name)} <i>{s.count}</i></em>)}
+                      </span>
+                    </span>
+                    <span className="mk-row-meta">
+                      <span><FileQuestion size={13} /> {m.total_questions} Q</span>
+                      <span><Clock size={13} /> {m.duration_min} min</span>
+                    </span>
+                    <span className="mk-row-go">{busy ? 'Loading…' : 'Start'} <ArrowRight size={14} /></span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
         ))}
-        {list.length === 0 && <p className="muted-empty">Loading mock tests…</p>}
+        {list.length === 0 && <p className="muted-empty">{loaded ? 'No mock tests available yet.' : 'Loading mock tests…'}</p>}
       </div>
     </div>
   )

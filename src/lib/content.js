@@ -279,7 +279,7 @@ export async function fetchCheatSheet(num) {
 export async function fetchMocks(subject = null) {
   let q = supabase
     .from('mock_tests')
-    .select('num, name, total_questions, duration_min, sections')
+    .select('num, name, subject, total_questions, duration_min, sections')
   if (subject) q = q.eq('subject', subject)
   q = q.order('num')
   const { data, error } = await q
