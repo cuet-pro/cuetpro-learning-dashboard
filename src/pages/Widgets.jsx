@@ -28,7 +28,7 @@ const SYLLABUS_PDFS = {
   '319': 'https://drive.google.com/uc?export=download&id=1pqpJ6uagmyVKSzMebeANnqvuyHqyq5kd', // Mathematics
   '323': 'https://drive.google.com/uc?export=download&id=1P9VVFvw2mFpSWz8ElL63_fTqyIvUCRql', // Political Science
   '324': 'https://drive.google.com/uc?export=download&id=1_KrebM7SYcjDiKVBT0f9gNvl2W40rl9n', // Psychology
-  '501': 'https://drive.google.com/uc?export=download&id=1Ma2Ry8AfIVY5DQ9tPxLqK5-PnsYD3uTa', // General Test (General Aptitude Test)
+  '501': 'https://drive.google.com/uc?export=download&id=1Ma2Ry8AfIVY5DQ9tPxLqK5-PnsYD3uTa', // General Aptitude Test
 }
 
 /* ── motion helpers (respect prefers-reduced-motion) ── */

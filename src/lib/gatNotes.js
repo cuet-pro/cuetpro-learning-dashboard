@@ -71,7 +71,7 @@ export function gatDeepLink() {
   if (gatLinkConsumed) return null
   try {
     const p = new URLSearchParams(window.location.search)
-    if (decodeURIComponent(p.get('subject') || '') !== 'General Test') return null
+    if (decodeURIComponent(p.get('subject') || '') !== 'General Aptitude Test') return null
     const topic = p.get('topic')
     if (!topic) return null
     return { topic }

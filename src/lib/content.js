@@ -63,7 +63,7 @@ export async function fetchDailyQuiz(count = 3, subject = null) {
   let q = supabase
     .from('quiz_questions')
     .select('id, topic, question, options, answer, answer_index, explanation, subject_id, subjects(name)')
-  if (subject === 'General Test') q = q.in('topic', DAILY_TOPICS_GAT)
+  if (subject === 'General Aptitude Test') q = q.in('topic', DAILY_TOPICS_GAT)
   else if (subject === 'English') q = q.in('topic', DAILY_TOPICS_ENGLISH)
   else q = q.in('topic', [...DAILY_TOPICS_ENGLISH, ...DAILY_TOPICS_GAT])
   q = q.limit(500)
@@ -107,9 +107,9 @@ const FLASHCARD_TOPICS = [
 ]
 
 export async function fetchFlashcardTopics(subject = null) {
-  /* General Test (GAT) has its own topic set — read it live from the syllabus
+  /* General Aptitude Test (GAT) has its own topic set — read it live from the syllabus
      tree + flashcard counts, keyed by the topic `key`. */
-  if (subject === 'General Test') {
+  if (subject === 'General Aptitude Test') {
     const { data: subj, error: se } = await supabase.from('subjects').select('id').eq('key', 'general-test').single()
     if (se || !subj) return { data: [], error: se }
     const { data: secs } = await supabase.from('sections').select('name, topics(key, name)').eq('subject_id', subj.id)

@@ -415,7 +415,7 @@ export function SubjectCombination() {
     setShown(false);
     if (domains.includes(v)) setDomains(domains.filter((x) => x !== v));
     else {
-      if (domainGtPicked >= 4) return alert("You can select a maximum of 4 subjects across Domains and General Test.");
+      if (domainGtPicked >= 4) return alert("You can select a maximum of 4 subjects across Domains and General Aptitude Test.");
       setDomains([...domains, v]);
     }
   };
@@ -425,7 +425,7 @@ export function SubjectCombination() {
     setShown(false);
     if (gt) setGt(false);
     else {
-      if (domainGtPicked >= 4) return alert("You can select a maximum of 4 subjects across Domains and General Test.");
+      if (domainGtPicked >= 4) return alert("You can select a maximum of 4 subjects across Domains and General Aptitude Test.");
       setGt(true);
     }
   };
@@ -565,7 +565,7 @@ export function SubjectCombination() {
           <div className="cp-col-body cp-col-grid">{DOMAINS.filter((d) => d.toLowerCase().includes(subjQuery.toLowerCase())).map((d) => <button key={d} className="cp-pick" onClick={() => toggleDomain(d)} style={domains.includes(d) ? { borderColor: "var(--success)", background: "var(--success-soft)", color: "var(--primary-hover)" } : {}}>{domains.includes(d) ? "✓ " : ""}{d}</button>)}</div>
         </div>
         <div className="cp-col">
-          <div className="cp-col-head">General Test</div>
+          <div className="cp-col-head">General Aptitude Test</div>
           <div className="cp-col-body"><button className="cp-pick" onClick={toggleGt} style={gt ? { borderColor: "var(--secondary)", background: "var(--secondary-soft)", color: "var(--secondary)" } : {}}>{gt ? "✓ " : ""}General Aptitude Test</button></div>
         </div>
       </div>

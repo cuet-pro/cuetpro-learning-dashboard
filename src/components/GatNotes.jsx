@@ -100,7 +100,7 @@ export default function GatNotes() {
         ) : active ? (
           <>
             <nav className="en-breadcrumb">
-              General Test <ChevronRight size={12} /> {active.sectionTitle}
+              General Aptitude Test <ChevronRight size={12} /> {active.sectionTitle}
             </nav>
             <header className="en-head">
               <span className="en-chapter-chip">{String(active.sectionNo).padStart(2, '0')} {active.sectionTitle}</span>
@@ -146,7 +146,7 @@ export function Overview({ ov, topics, onOpen }) {
   return (
     <div className="gat-ov">
       <header className="en-head">
-        <span className="en-chapter-chip">CUET General Test</span>
+        <span className="en-chapter-chip">CUET General Aptitude Test</span>
         <h2 className="en-title">Overview & Exam Pattern</h2>
         <p className="en-subdesc">Everything about the GAT paper at a glance — pattern, difficulty, syllabus map.</p>
       </header>

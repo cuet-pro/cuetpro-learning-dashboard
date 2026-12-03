@@ -8,9 +8,9 @@ const KEY = 'cp_profile'
 const EVENT = 'cp-profile-change'
 
 export const STREAMS = {
-  Commerce: ['English', 'Economics', 'Accountancy', 'Business Studies', 'General Test'],
-  Humanities: ['English', 'History', 'Political Science', 'Geography', 'Psychology', 'General Test'],
-  Science: ['English', 'Physics', 'Chemistry', 'Biology', 'Mathematics', 'General Test'],
+  Commerce: ['English', 'Economics', 'Accountancy', 'Business Studies', 'General Aptitude Test'],
+  Humanities: ['English', 'History', 'Political Science', 'Geography', 'Psychology', 'General Aptitude Test'],
+  Science: ['English', 'Physics', 'Chemistry', 'Biology', 'Mathematics', 'General Aptitude Test'],
 }
 
 const DEFAULTS = {

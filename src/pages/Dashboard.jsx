@@ -17,7 +17,7 @@ const SUBJECTS = [
   { n: 'Economics', pct: 58, status: 'Needs attention', d: -1.4 },
   { n: 'Accountancy', pct: 81, status: 'On track', d: 3.2 },
   { n: 'Business Studies', pct: 64, status: 'On track', d: 0.8 },
-  { n: 'General Test', pct: 45, status: 'Behind', d: -3.6 },
+  { n: 'General Aptitude Test', pct: 45, status: 'Behind', d: -3.6 },
 ]
 const LB = {
   all: {

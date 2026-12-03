@@ -51,14 +51,14 @@ export function defaultDeck() {
     { id: 10, subj: 'English', front: 'Elucidate', back: 'To explain clearly', state: 'mastered', stage: 4, next: addDaysISO(-6) },
     { id: 11, subj: 'English', front: 'Ubiquitous', back: 'Present everywhere', state: 'due', stage: 1, next: t },
     { id: 12, subj: 'English', front: 'Ephemeral', back: 'Lasting a very short time', state: 'new', stage: 0, next: null },
-    { id: 13, subj: 'General Test', front: 'Mean formula', back: 'Sum of values / number of values', state: 'mastered', stage: 4, next: addDaysISO(-3) },
-    { id: 14, subj: 'General Test', front: 'Syllogism: All A are B ⇒', back: 'Cannot conclude all B are A', state: 'due', stage: 2, next: addDaysISO(-1) },
-    { id: 15, subj: 'General Test', front: 'Compound interest', back: 'P(1 + r/100)ⁿ − P', state: 'learning', stage: 1, next: addDaysISO(1) },
+    { id: 13, subj: 'General Aptitude Test', front: 'Mean formula', back: 'Sum of values / number of values', state: 'mastered', stage: 4, next: addDaysISO(-3) },
+    { id: 14, subj: 'General Aptitude Test', front: 'Syllogism: All A are B ⇒', back: 'Cannot conclude all B are A', state: 'due', stage: 2, next: addDaysISO(-1) },
+    { id: 15, subj: 'General Aptitude Test', front: 'Compound interest', back: 'P(1 + r/100)ⁿ − P', state: 'learning', stage: 1, next: addDaysISO(1) },
     { id: 16, subj: 'Economics', front: 'Opportunity Cost', back: 'Value of the next best alternative given up', state: 'new', stage: 0, next: null },
     { id: 17, subj: 'Accountancy', front: 'Gross Profit', back: 'Net Sales − Cost of Goods Sold', state: 'mastered', stage: 4, next: addDaysISO(-5) },
     { id: 18, subj: 'Business Studies', front: 'Span of Control', back: 'Number of subordinates a manager directly supervises', state: 'new', stage: 0, next: null },
     { id: 19, subj: 'English', front: 'Altruistic', back: 'Selflessly concerned for others', state: 'learning', stage: 1, next: addDaysISO(1) },
-    { id: 20, subj: 'General Test', front: 'Average speed', back: 'Total distance / total time', state: 'due', stage: 2, next: t },
+    { id: 20, subj: 'General Aptitude Test', front: 'Average speed', back: 'Total distance / total time', state: 'due', stage: 2, next: t },
   ]
 }
 
@@ -91,7 +91,7 @@ export function generateQueue({ deck, boost, daysLeft }) {
 
 /* Cheat sheets — auto-compiled per subject: formulas + key notes + repeated mistakes */
 export function cheatSheets(mistakes) {
-  const subs = ['Economics', 'Accountancy', 'Business Studies', 'English', 'General Test']
+  const subs = ['Economics', 'Accountancy', 'Business Studies', 'English', 'General Aptitude Test']
   return subs.map(s => {
     const ms = mistakes.filter(m => m.subj === s)
     return {

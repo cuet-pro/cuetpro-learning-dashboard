@@ -46,7 +46,7 @@ export const SUBJECTS = [
     ],
   },
   {
-    name: 'General Test', acc: 45, attempts: 350, avgTime: 42, weight: 12.5,
+    name: 'General Aptitude Test', acc: 45, attempts: 350, avgTime: 42, weight: 12.5,
     trend: [38, 40, 41, 43, 44, 45],
     mistakes: [{ topic: 'Quantitative ability', count: 3 }],
     subSkills: [
@@ -60,9 +60,9 @@ export const SUBJECTS = [
 
 /* Streams → subject sets */
 export const STREAMS = {
-  Commerce: ['English', 'Economics', 'Accountancy', 'Business Studies', 'General Test'],
-  Humanities: ['English', 'History', 'Political Science', 'Geography', 'Psychology', 'General Test'],
-  Science: ['English', 'Physics', 'Chemistry', 'Biology', 'Mathematics', 'General Test'],
+  Commerce: ['English', 'Economics', 'Accountancy', 'Business Studies', 'General Aptitude Test'],
+  Humanities: ['English', 'History', 'Political Science', 'Geography', 'Psychology', 'General Aptitude Test'],
+  Science: ['English', 'Physics', 'Chemistry', 'Biology', 'Mathematics', 'General Aptitude Test'],
 }
 
 /* Non-Commerce stream subjects (sub-skill data for boost/SWOT/PYQ computations) */
@@ -151,7 +151,7 @@ export function status(acc) {
 export function subjectsFor(scope = 'all') {
   if (scope === 'all' || scope === 'Commerce') return SUBJECTS
   if (scope === 'Science' || scope === 'Humanities') {
-    const common = SUBJECTS.filter(s => s.name === 'English' || s.name === 'General Test')
+    const common = SUBJECTS.filter(s => s.name === 'English' || s.name === 'General Aptitude Test')
     return [...common, ...STREAM_SUBJECTS[scope]]
   }
   const fromBase = SUBJECTS.filter(s => s.name === scope)

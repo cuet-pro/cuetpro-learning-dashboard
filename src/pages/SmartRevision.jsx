@@ -7,7 +7,7 @@ import './revision.css'
 
 const MISTAKES = [
   { topic: 'Money & banking', subj: 'Economics', count: 4 },
-  { topic: 'Quantitative ability', subj: 'General Test', count: 3 },
+  { topic: 'Quantitative ability', subj: 'General Aptitude Test', count: 3 },
   { topic: 'Marketing', subj: 'Business Studies', count: 2 },
   { topic: 'Grammar & usage', subj: 'English', count: 2 },
 ]

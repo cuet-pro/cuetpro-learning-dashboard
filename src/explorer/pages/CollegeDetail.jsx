@@ -402,7 +402,7 @@ export function CollegeDetail() {
               <div className="cd-subject-content">
                 <h3>Humanities Programs</h3>
                 <p><strong>Option 1:</strong> 1 Language + Any 3 Subjects from Section II</p>
-                <p><strong>Option 2:</strong> 1 Language + 1 Subject from Section II + General Test</p>
+                <p><strong>Option 2:</strong> 1 Language + 1 Subject from Section II + General Aptitude Test</p>
               </div>
             </div>
           </div>

@@ -684,7 +684,7 @@ function NotesView({ stream, subject, record }) {
       </>
     )
   }
-  if (subject === 'General Test') {
+  if (subject === 'General Aptitude Test') {
     return <GatNotes />
   }
   if (subject === 'Economics') {
@@ -720,7 +720,7 @@ function NotesView({ stream, subject, record }) {
 }
 
 /* Front prompt — vocab decks ("Antonym of ABATE") show the target word big and accent. */
-/* ── General Test flashcards: the 3 GAT categories ──
+/* ── General Aptitude Test flashcards: the 3 GAT categories ──
    Categories are the sections each topic already carries in the data
    (topics.section comes from `sections.name`); nothing is reassigned here,
    the list just groups the existing 34 topics into 3 buckets. */
@@ -759,7 +759,7 @@ function FrontContent({ front }) {
 function FlashView({ record, subject }) {
   const gate = useGuestGate()
   const toast = useToast()
-  const isGat = subject === 'General Test'
+  const isGat = subject === 'General Aptitude Test'
   const [topics, setTopics] = useState([])
   const [topic, setTopic] = useState(null)
   const [cards, setCards] = useState([])
@@ -785,7 +785,7 @@ function FlashView({ record, subject }) {
     fetchFlashcardTopics(subject).then(({ data }) => {
       if (!alive || !data || !data.length) return
       setTopics(data)
-      if (subject !== 'General Test') setTopic(data[0].topic)
+      if (subject !== 'General Aptitude Test') setTopic(data[0].topic)
     })
     return () => { alive = false }
   }, [subject])
@@ -1112,7 +1112,7 @@ function CheatSheetDoc({ sheet, onBack }) {
 }
 
 function CheatSheetView({ record, subject }) {
-  if (subject === 'General Test') return <GatCheatSheets />
+  if (subject === 'General Aptitude Test') return <GatCheatSheets />
   if (subject === 'English') return <EnglishCheatSheets />
   const [sheets, setSheets] = useState([])
   const [cat, setCat] = useState(null)
@@ -1154,7 +1154,7 @@ function CheatSheetView({ record, subject }) {
       <div className="cs-grid">
         {shown.map(s => (
           <button key={s.num} className="cs-sheet" onClick={() => openSheet(s.num)}>
-            {s.category !== 'General Test' && <span className="cs-sheet-num">{s.num}</span>}
+            {s.category !== 'General Aptitude Test' && <span className="cs-sheet-num">{s.num}</span>}
             <span className="cs-sheet-t">
               <b>{s.title}</b>
               {s.tagline && <em>{s.tagline}</em>}
@@ -1241,7 +1241,7 @@ function longestRun(rows) {
 function QuizView({ subject, onBack }) {
   const gate = useGuestGate()
   const toast = useToast()
-  const topics = subject === 'General Test' ? QUIZ_TOPICS_GAT : QUIZ_TOPICS
+  const topics = subject === 'General Aptitude Test' ? QUIZ_TOPICS_GAT : QUIZ_TOPICS
   const [topic, setTopic] = useState('mixed')
   const [phase, setPhase] = useState('setup')
   const [questions, setQuestions] = useState([])
@@ -1283,7 +1283,7 @@ function QuizView({ subject, onBack }) {
   const start = () => {
     gate('Quick Quizzes', 'take a quick quiz', () => {
       setLoading(true)
-      const subj = subject === 'General Test' ? 'General Test' : 'English'
+      const subj = subject === 'General Aptitude Test' ? 'General Aptitude Test' : 'English'
       const p = topic === 'mixed' ? fetchDailyQuiz(QUIZ_LEN, subj) : fetchQuiz(topic, 200)
       p.then(({ data }) => {
         setLoading(false)
@@ -1635,7 +1635,7 @@ function mockToPaper(mock) {
     const passage = typeof p === 'object' && p ? ((p.title ? p.title + '\n' : '') + (p.text || '')).trim() : (p || '')
     return {
       num: q.num,
-      section: q.section || (q.figure ? 'Visual / Figure-based Reasoning' : 'General Test'),
+      section: q.section || (q.figure ? 'Visual / Figure-based Reasoning' : 'General Aptitude Test'),
       question: q.question,
       options: q.options || [],
       answer_index: typeof q.answer_index === 'number' ? q.answer_index : PQ_LETTERS.indexOf(q.answer),
