@@ -147,6 +147,17 @@
 .fc-front .q { font-family: var(--font-display); font-weight: 700; font-size: 21px; line-height: 1.4; white-space: pre-wrap; display: flex; flex-direction: column; align-items: center; gap: 8px; max-width: 100%; }
 .fc-front .q-label { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: rgba(255, 255, 255, 0.82); }
 .fc-front .q-word { font-size: 36px; font-weight: 800; color: #fff; letter-spacing: .5px; }
+/* instruction line under a prompt — light + italic so it reads as a hint */
+.fc-front .q-sub {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.45;
+  letter-spacing: .01em;
+  color: rgba(255, 255, 255, 0.72);
+  margin-top: 2px;
+}
 .fc-front .hint { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: rgba(255, 255, 255, 0.78); }
 .fc-back { position: relative; inset: auto; background: var(--surface); border: 1px solid var(--border); transform: rotateY(180deg); align-items: flex-start; gap: 14px; }
 .fc-back .tag { color: var(--primary); background: var(--primary-soft); }

@@ -743,6 +743,11 @@ const GAT_CATS = [
   },
 ]
 
+/* Front prompt — vocab decks ("Antonym of ABATE") show the target word big and accent.
+   Prompts that carry a trailing instruction ("Use the correct preposition.") render
+   that line as a light italic subheading so it reads as a hint, not the question. */
+const SUBHEAD_RX = /^(use|convert|guess|choose|identify|rewrite|fill|change|complete|select|find|state|name|pick|give|form|match|arrange)\b/i
+
 function FrontContent({ front }) {
   const m = String(front || '').trim().match(/^(antonym|synonym)\s+of\s+(.+)$/i)
   if (m) {
@@ -753,7 +758,15 @@ function FrontContent({ front }) {
       </div>
     )
   }
-  return <div className="q"><RichText text={front} /></div>
+  const lines = String(front || '').split('\n').map(s => s.trim()).filter(Boolean)
+  let sub = ''
+  if (lines.length > 1 && SUBHEAD_RX.test(lines[lines.length - 1])) sub = lines.pop()
+  return (
+    <div className="q">
+      <RichText text={lines.join('\n')} />
+      {sub && <span className="q-sub">{sub}</span>}
+    </div>
+  )
 }
 
 function FlashView({ record, subject }) {
