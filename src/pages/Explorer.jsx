@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { MemoryRouter, Routes, Route, Navigate } from 'react-router-dom'
 import {
   Compass, Table2, Building2, Trophy, ListChecks, ClipboardList,
@@ -8,13 +8,14 @@ import { getExplorerRoute } from '../lib/explorerRoute'
 import { useFeatureFlags, gateOf } from '../lib/featureFlags'
 import { openComingSoon } from '../lib/comingSoon'
 import { ComingSoonBadge, AdminFlagChip } from '../components/FeatureGate'
-import { Cutoffs } from '../explorer/pages/Cutoffs'
-import { CollegeExplorer } from '../explorer/pages/CollegeExplorer'
-import { CollegeDetail } from '../explorer/pages/CollegeDetail'
-import { Quota } from '../explorer/pages/Quota'
-import { SubjectCombination } from '../explorer/pages/SubjectCombination'
-import { PreferenceSheet } from '../explorer/pages/PreferenceSheet'
 import './explorer.css'
+
+const Cutoffs = lazy(() => import('../explorer/pages/Cutoffs').then(m => ({ default: m.Cutoffs })))
+const CollegeExplorer = lazy(() => import('../explorer/pages/CollegeExplorer').then(m => ({ default: m.CollegeExplorer })))
+const CollegeDetail = lazy(() => import('../explorer/pages/CollegeDetail').then(m => ({ default: m.CollegeDetail })))
+const Quota = lazy(() => import('../explorer/pages/Quota').then(m => ({ default: m.Quota })))
+const SubjectCombination = lazy(() => import('../explorer/pages/SubjectCombination').then(m => ({ default: m.SubjectCombination })))
+const PreferenceSheet = lazy(() => import('../explorer/pages/PreferenceSheet').then(m => ({ default: m.PreferenceSheet })))
 
 /* DU Admissions Explorer — a native module of the dashboard.
    The pages, data and score engine were merged in from cuet-pro/Cuet-pro-du
@@ -120,15 +121,17 @@ export default function Explorer() {
       {/* one router per tab keeps each module's internal navigation (college
           detail, view toggles) working without touching the dashboard URL */}
       <div className="du-native">
-        <MemoryRouter key={active.id} initialEntries={[active.route]}>
-          <Routes>
-            {EXPLORER_TABS.map(t => (
-              <Route key={t.id} path={t.route} element={<t.Page />} />
-            ))}
-            <Route path="/college/:id" element={<CollegeDetail />} />
-            <Route path="*" element={<Navigate to={active.route} replace />} />
-          </Routes>
-        </MemoryRouter>
+        <Suspense fallback={<div className="du-loading" role="status">Loading Explorer…</div>}>
+          <MemoryRouter key={active.id} initialEntries={[active.route]}>
+            <Routes>
+              {EXPLORER_TABS.map(t => (
+                <Route key={t.id} path={t.route} element={<t.Page />} />
+              ))}
+              <Route path="/college/:id" element={<CollegeDetail />} />
+              <Route path="*" element={<Navigate to={active.route} replace />} />
+            </Routes>
+          </MemoryRouter>
+        </Suspense>
       </div>
 
       <p className="du-attribution">Data compiled by DU Toppers · CSAS 2026 official seat matrix</p>
