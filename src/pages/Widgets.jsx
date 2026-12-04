@@ -9,7 +9,7 @@ import { setExplorerRoute } from '../lib/explorerRoute'
 import { setStudyKitTool } from '../lib/studyKitRoute'
 import { Modal, useToast } from '../components/shell/Shell.jsx'
 import { useGuestGate } from '../lib/guestGate'
-import { useFeatureFlags } from '../lib/featureFlags'
+import { useFeatureFlags, gateOf } from '../lib/featureFlags'
 import { openComingSoon } from '../lib/comingSoon'
 import { ComingSoonBadge } from '../components/FeatureGate'
 import WordListModal from '../components/WordListModal.jsx'
@@ -323,13 +323,13 @@ export default function DashboardTiles({ onNavigate }) {
 
   /* feature flags: hidden tiles disappear; coming_soon tiles render locked */
   const visibleGroups = groups
-    .map(g => ({ ...g, tiles: g.tiles.filter(t => (flags['dashboard.' + t.id] || 'live') !== 'hidden') }))
+    .map(g => ({ ...g, tiles: g.tiles.filter(t => !gateOf('dashboard.' + t.id).blocked) }))
     .filter(g => g.tiles.length)
   const flat = visibleGroups.flatMap(g => g.tiles)
   const todayId = flat[new Date().getDate() % flat.length].id
 
   const handle = t => {
-    if ((flags['dashboard.' + t.id] || 'live') === 'coming_soon') { openComingSoon(t.label); return }
+    if (gateOf('dashboard.' + t.id).locked) { openComingSoon(t.label); return }
     const run = () => { if (t.go) t.go(); else if (t.nav && onNavigate) onNavigate(t.nav) }
     if (t.gate) gate(t.gate.feature, t.gate.action, run)
     else run()

@@ -7,9 +7,9 @@ import { notesDeepLink, readNotesProgress, writeNotesProgress, lastReadSubject }
 import { takeStudyKitTool } from '../lib/studyKitRoute'
 import { useGuestGate } from '../lib/guestGate'
 import { useToast } from '../components/shell/Shell'
-import { useFeatureFlags } from '../lib/featureFlags'
+import { useFeatureFlags, gateOf } from '../lib/featureFlags'
 import { openComingSoon } from '../lib/comingSoon'
-import { ComingSoonBadge } from '../components/FeatureGate'
+import { ComingSoonBadge, AdminFlagChip } from '../components/FeatureGate'
 import { fetchFlashcards, fetchFlashcardTopics, fetchCheatSheets, fetchCheatSheet, fetchMocks, fetchMock, fetchQuiz, fetchDailyQuiz, fetchPyqPapers, fetchPyqPaper } from '../lib/content'
 import { startExam } from '../lib/examSession'
 import { loadPyqAttempts, fmtClock, markingScheme, PQ_LETTERS } from '../lib/examEngine'
@@ -109,18 +109,18 @@ export default function StudyKit({ onNavigate }) {
 
   /* searchable tool list — shows results across both categories */
   const q = query.trim().toLowerCase()
-  const flagFor = t => flags['studykit.' + t.id] || 'live'
+  const flagFor = t => gateOf('studykit.' + t.id)
   const learningShown = (q ? LEARNING_TOOLS.filter(t => (t.title + ' ' + t.desc).toLowerCase().includes(q)) : LEARNING_TOOLS)
-    .filter(t => flagFor(t) !== 'hidden')
+    .filter(t => !flagFor(t).blocked)
   const testingShown = (q ? TESTING_TOOLS.filter(t => (t.title + ' ' + t.desc).toLowerCase().includes(q)) : TESTING_TOOLS)
-    .filter(t => flagFor(t) !== 'hidden')
+    .filter(t => !flagFor(t).blocked)
   const progFor = t => (t.id === 'notes' ? notesProgress : t.progress) || { done: 0, total: 0, label: '' }
   const tool = ALL_TOOLS.find(t => t.id === selected)
 
   /* open a tool; for Notes with no subject chosen, jump to the last-read subject */
   const openTool = t => {
-    if (flagFor(t) === 'coming_soon') { openComingSoon(t.title); return }
-    if (flagFor(t) === 'hidden') return
+    if (flagFor(t).locked) { openComingSoon(t.title); return }
+    if (flagFor(t).blocked) return
     const run = () => {
       if (t.id === 'notes' && subject === 'all') {
         const s = lastReadSubject()
@@ -277,7 +277,8 @@ export default function StudyKit({ onNavigate }) {
                       <span className="sk-tcard-ico"><t.icon size={18} /></span>
                       <span className="sk-tcard-t">
                         <b>{t.title}</b>
-                        {flagFor(t) === 'coming_soon' && <ComingSoonBadge small />}
+                        {flagFor(t).locked && <ComingSoonBadge small />}
+                      {flagFor(t).preview && <AdminFlagChip status={flagFor(t).status} small />}
                         <em>{p.total > 0 ? p.done + '/' + p.total + ' ' + p.label : t.desc}</em>
                       </span>
                       <span className="sk-tcard-cta">{t.cta} <ArrowRight size={12} /></span>
@@ -312,7 +313,8 @@ export default function StudyKit({ onNavigate }) {
                     <span className="sk-tcard-ico"><t.icon size={18} /></span>
                     <span className="sk-tcard-t">
                       <b>{t.title}</b>
-                      {flagFor(t) === 'coming_soon' && <ComingSoonBadge small />}
+                      {flagFor(t).locked && <ComingSoonBadge small />}
+                      {flagFor(t).preview && <AdminFlagChip status={flagFor(t).status} small />}
                       <em>{t.meta ? (t.meta.streak || t.meta.inProgress) : t.desc}</em>
                     </span>
                     <span className="sk-tcard-cta">{t.cta} <ArrowRight size={12} /></span>

@@ -6,7 +6,8 @@
 */
 import { Sparkles, X, Lock } from 'lucide-react'
 import { useComingSoon } from '../lib/comingSoon'
-import { useFeatureFlag, isFeatureLocked } from '../lib/featureFlags'
+import { useFeatureFlag, useFeatureGate, isFeatureLocked, setAdminPreview } from '../lib/featureFlags'
+import { useIsAdmin } from '../lib/admin'
 import { FEATURE_LABEL } from '../config/features'
 import './comingSoon.css'
 
@@ -42,12 +43,39 @@ export function ComingSoonPanel({ label, note }) {
   )
 }
 
-/* Renders children only when the feature is live. */
+/* Renders children only when the feature is live (admins previewing still see it). */
 export function FeatureGate({ flag, children, panelNote }) {
-  const status = useFeatureFlag(flag)
-  if (status === 'hidden') return null
-  if (status === 'coming_soon') return <ComingSoonPanel label={FEATURE_LABEL[flag] || flag} note={panelNote} />
+  const gate = useFeatureGate(flag)
+  if (gate.blocked) return null
+  if (gate.locked) return <ComingSoonPanel label={FEATURE_LABEL[flag] || flag} note={panelNote} />
   return children
+}
+
+/* Tiny chip marking a feature the admin can see but users cannot. */
+export function AdminFlagChip({ status, small = false }) {
+  if (!status || status === 'live') return null
+  return (
+    <span className={'adm-chip ' + status + (small ? ' sm' : '')}>
+      {status === 'hidden' ? 'Hidden' : 'Coming soon'}
+    </span>
+  )
+}
+
+/* The strip an admin sees while looking at a feature users can't reach yet. */
+export function AdminPreviewBar({ label, status, where = 'this feature' }) {
+  const { admin, checked } = useIsAdmin()
+  if (!checked || !admin) return null
+  const word = status === 'hidden' ? 'Hidden' : 'Coming soon'
+  return (
+    <div className={'adm-bar ' + status} role="status">
+      <span className="adm-bar-dot" aria-hidden="true" />
+      <b>Admin preview</b>
+      <span className="adm-bar-txt">
+        {label} is <b>{word}</b> for users — {where} is visible to you only.
+      </span>
+      <button className="adm-bar-btn" onClick={() => setAdminPreview(false)}>See as user</button>
+    </div>
+  )
 }
 
 export { isFeatureLocked }

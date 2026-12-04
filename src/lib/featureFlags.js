@@ -70,6 +70,50 @@ export function statusOf(key) {
 export function isFeatureVisible(key) { return statusOf(key) !== 'hidden' }
 export function isFeatureLocked(key) { return statusOf(key) === 'coming_soon' }
 
+/* ── admin preview ──
+   A hidden / coming-soon feature stays visible to allowlisted admins so they
+   can keep working on it while it is dark for users. The store keeps the real
+   status and a separate "what this viewer may do" gate, so every surface can
+   render the feature, still label it correctly, and a switch can hand back the
+   exact user view. */
+
+const PREVIEW_KEY = 'cp_admin_preview'
+let adminIdentity = false
+let previewOn = (() => {
+  try { const v = localStorage.getItem(PREVIEW_KEY); return v === null ? true : v === '1' } catch { return true }
+})()
+
+export function setAdminIdentity(v) {
+  const next = !!v
+  if (next !== adminIdentity) { adminIdentity = next; notify() }
+}
+export function isAdminIdentity() { return adminIdentity }
+export function getAdminPreview() { return previewOn }
+export function adminPreviewOn() { return adminIdentity && previewOn }
+export function setAdminPreview(on) {
+  previewOn = !!on
+  try { localStorage.setItem(PREVIEW_KEY, previewOn ? '1' : '0') } catch { /* ignore */ }
+  notify()
+}
+
+/* what the current viewer may do with one feature */
+export function gateOf(key) {
+  const status = statusOf(key)
+  const preview = adminPreviewOn() && status !== 'live'
+  return { status, preview, blocked: status === 'hidden' && !preview, locked: status === 'coming_soon' && !preview }
+}
+
+export function useFeatureGate(key) {
+  const [, force] = useState(0)
+  useEffect(() => {
+    const fn = () => force(v => v + 1)
+    subs.add(fn)
+    ensureFlagsLoaded()
+    return () => subs.delete(fn)
+  }, [])
+  return gateOf(key)
+}
+
 export function subscribeFlags(fn) {
   subs.add(fn)
   return () => subs.delete(fn)

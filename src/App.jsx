@@ -11,8 +11,9 @@ import Profile from './pages/Profile.jsx'
 import Admin from './pages/Admin.jsx'
 import Auth from './pages/Auth.jsx'
 import AppShell, { ToastProvider } from './components/shell/Shell.jsx'
-import { ComingSoonModal, ComingSoonPanel } from './components/FeatureGate.jsx'
-import { useFeatureFlags } from './lib/featureFlags'
+import { ComingSoonModal, ComingSoonPanel, AdminPreviewBar } from './components/FeatureGate.jsx'
+import { useFeatureGate, setAdminIdentity } from './lib/featureFlags'
+import { useIsAdmin } from './lib/admin'
 import { FEATURE_LABEL } from './config/features'
 import { useExam, endExam } from './lib/examSession'
 import { showResult } from './lib/resultStore'
@@ -41,16 +42,19 @@ export default function App() {
   const exam = useExam()
   const [session, { guest, enterGuest }] = useAuth()
   const [page, setPage] = useState(bootPage)
-  const { flags } = useFeatureFlags()
-  const pageStatus = flags['page.' + page] || 'live'
+  const { admin } = useIsAdmin()
+  /* tell the flag store who is looking, so admins keep access to dark features */
+  useEffect(() => { setAdminIdentity(admin) }, [admin])
+  const pageGate = useFeatureGate('page.' + page)
   const Page = PAGES[page]
   const navigate = p => { consumeNotesDeepLink(); setPage(p) }
 
   /* route guard: a hidden feature is never rendered — bounce to the Dashboard.
-     coming_soon still renders the page shell but with the lock panel below. */
+     coming_soon still renders the page shell but with the lock panel below.
+     Admins previewing get through, with a banner saying users don't see it. */
   useEffect(() => {
-    if (pageStatus === 'hidden' && page !== 'dashboard') setPage('dashboard')
-  }, [pageStatus, page])
+    if (pageGate.blocked && page !== 'dashboard') setPage('dashboard')
+  }, [pageGate.blocked, page])
 
   /* Submit → end the full-screen exam shell and open the analytics page inside
      the normal app shell (under Study Kit). */
@@ -79,9 +83,20 @@ export default function App() {
     <ToastProvider>
       <AppShell guest={guest} page={page} onNavigate={navigate}>
         <main className="shell-main-inner" key={page}>
-          {pageStatus === 'coming_soon'
+          {pageGate.locked
             ? <ComingSoonPanel label={FEATURE_LABEL['page.' + page] || page} />
-            : <Page guest={guest} onNavigate={navigate} />}
+            : (
+              <>
+                {pageGate.preview && (
+                  <AdminPreviewBar
+                    label={FEATURE_LABEL['page.' + page] || page}
+                    status={pageGate.status}
+                    where="this page"
+                  />
+                )}
+                <Page guest={guest} onNavigate={navigate} />
+              </>
+            )}
         </main>
       </AppShell>
       <GuestWall />

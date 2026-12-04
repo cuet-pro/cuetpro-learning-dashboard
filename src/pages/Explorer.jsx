@@ -5,9 +5,9 @@ import {
 } from 'lucide-react'
 import { useProfile, dreamCollegeShort } from '../lib/profile'
 import { getExplorerRoute } from '../lib/explorerRoute'
-import { useFeatureFlags } from '../lib/featureFlags'
+import { useFeatureFlags, gateOf } from '../lib/featureFlags'
 import { openComingSoon } from '../lib/comingSoon'
-import { ComingSoonBadge } from '../components/FeatureGate'
+import { ComingSoonBadge, AdminFlagChip } from '../components/FeatureGate'
 import { Cutoffs } from '../explorer/pages/Cutoffs'
 import { CollegeExplorer } from '../explorer/pages/CollegeExplorer'
 import { CollegeDetail } from '../explorer/pages/CollegeDetail'
@@ -58,12 +58,12 @@ export default function Explorer() {
   const { flags } = useFeatureFlags()
 
   /* hidden tabs disappear; coming_soon stays but is locked */
-  const visibleTabs = EXPLORER_TABS.filter(t => flags['explorer.' + t.id] !== 'hidden')
+  const visibleTabs = EXPLORER_TABS.filter(t => !gateOf('explorer.' + t.id).blocked)
   const active = EXPLORER_TABS.find(t => t.id === tab) || EXPLORER_TABS[0]
 
   /* if the active tab gets hidden by an admin, fall back to the first visible one */
   useEffect(() => {
-    if (flags['explorer.' + tab] === 'hidden' && visibleTabs[0]) setTab(visibleTabs[0].id)
+    if (gateOf('explorer.' + tab).blocked && visibleTabs[0]) setTab(visibleTabs[0].id)
   }, [flags, tab, visibleTabs])
 
   /* reflect the active tab in the dashboard URL (?tab=) so refresh + back work */
@@ -105,12 +105,13 @@ export default function Explorer() {
 
       <div className="an-tabs du-tabs">
         {visibleTabs.map(t => {
-          const locked = flags['explorer.' + t.id] === 'coming_soon'
+          const locked = gateOf('explorer.' + t.id).locked
           return (
             <button key={t.id} className={tab === t.id ? 'on' : ''}
               onClick={() => { if (locked) { openComingSoon(t.label); return } setTab(t.id) }}>
               <t.icon size={14} /> {t.label}
               {locked && <ComingSoonBadge small />}
+              {gateOf('explorer.' + t.id).preview && <AdminFlagChip status={gateOf('explorer.' + t.id).status} small />}
             </button>
           )
         })}

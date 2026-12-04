@@ -4,12 +4,31 @@
    `feature_flags`; the flag store refetches so the current session picks it up
    immediately. No per-user targeting, no scheduling, no analytics. */
 import { useEffect, useMemo, useState } from 'react'
-import { Search, ShieldCheck, RefreshCw, Check, AlertTriangle, X } from 'lucide-react'
+import { Search, ShieldCheck, RefreshCw, Check, AlertTriangle, X, Eye, EyeOff, ArrowUpRight } from 'lucide-react'
 import { useIsAdmin } from '../lib/admin'
-import { useFeatureFlags, setFeatureStatus, defaultRows } from '../lib/featureFlags'
+import { useFeatureFlags, setFeatureStatus, defaultRows, getAdminPreview, setAdminPreview } from '../lib/featureFlags'
+import { setStudyKitTool } from '../lib/studyKitRoute'
+import { setExplorerRoute } from '../lib/explorerRoute'
 import { STATUS_LABEL, FLAG_STATUS } from '../config/features'
 import { useToast } from '../components/shell/Shell'
 import './admin.css'
+
+/* where a feature lives, so the panel can jump straight into it */
+const EXPLORER_ROUTE = {
+  cutoffs: '/cutoffs', colleges: '/colleges', quota: '/quota',
+  'subject-combination': '/subject-combination', 'preference-sheet': '/preference-sheet',
+}
+
+function previewTarget(key) {
+  if (key.startsWith('page.')) {
+    const page = key.slice(5)
+    return page === 'admin' ? null : { page }
+  }
+  if (key.startsWith('studykit.')) return { page: 'studykit', tool: key.slice(9) }
+  if (key.startsWith('explorer.')) return { page: 'explorer', tab: key.slice(9) }
+  if (key.startsWith('dashboard.')) return { page: 'dashboard' }
+  return null
+}
 
 function fmt(ts) {
   if (!ts) return '—'
@@ -24,6 +43,7 @@ export default function Admin({ onNavigate }) {
   const { rows, reload } = useFeatureFlags()
   const [q, setQ] = useState('')
   const [busy, setBusy] = useState(null)
+  const [preview, setPreview] = useState(getAdminPreview())
 
   /* non-admins never stay here — checked on entering the route */
   useEffect(() => {
@@ -75,6 +95,14 @@ export default function Admin({ onNavigate }) {
           <p>{list.length} features · {counts.live || 0} live · {counts.coming_soon || 0} coming soon · {counts.hidden || 0} hidden</p>
         </div>
         <div className="ad-tools">
+          <button
+            className={'ad-preview-toggle' + (preview ? ' on' : '')}
+            onClick={() => { const next = !preview; setPreview(next); setAdminPreview(next) }}
+            title={preview ? 'You can open hidden / coming-soon features' : 'You see exactly what users see'}
+          >
+            {preview ? <Eye size={15} /> : <EyeOff size={15} />}
+            <span>{preview ? 'Admin preview on' : 'Preview off'}</span>
+          </button>
           <div className="ad-search">
             <Search size={15} />
             <input placeholder="Search features…" value={q} onChange={e => setQ(e.target.value)} />
@@ -107,6 +135,24 @@ export default function Admin({ onNavigate }) {
                     </button>
                   ))}
                 </div>
+                {r.status !== 'live' && (() => {
+                  const t = previewTarget(r.key)
+                  return t ? (
+                    <button
+                      className="ad-open"
+                      title={`Open ${r.label} — users see it as ${STATUS_LABEL[r.status]}`}
+                      onClick={() => {
+                        /* opening a dark feature always implies admin preview */
+                        if (!preview) { setPreview(true); setAdminPreview(true) }
+                        if (t.tool) setStudyKitTool(t.tool)
+                        if (t.tab) setExplorerRoute(EXPLORER_ROUTE[t.tab] || '/')
+                        onNavigate(t.page)
+                      }}
+                    >
+                      <ArrowUpRight size={13} /> Preview
+                    </button>
+                  ) : null
+                })()}
                 <span className="ad-time">{fmt(r.updated_at)}</span>
               </div>
             ))}
@@ -115,7 +161,7 @@ export default function Admin({ onNavigate }) {
       ))}
 
       {!groups.length && <p className="ad-empty">No features match “{q}”.</p>}
-      <p className="ad-note">Changes are saved immediately and apply on the next load. Hidden features disappear from the nav and redirect to the Dashboard; “Coming soon” features stay visible but locked.</p>
+      <p className="ad-note">Changes are saved immediately and apply on the next load. Hidden features disappear from the nav and redirect to the Dashboard; “Coming soon” features stay visible but locked. You keep access to both while signed in as an admin — use <b>Preview</b> to open one, and the eye switch to check the exact user view.</p>
     </div>
   )
 }

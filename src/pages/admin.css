@@ -71,3 +71,40 @@
   .ad-time { text-align: left; }
   .ad-search input { width: 130px; }
 }
+
+/* ── admin preview controls ───────────────────────────────────────────── */
+.ad-preview-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 13px;
+  border-radius: var(--r-full);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font: 700 12px var(--font-body);
+  transition: all .16s ease;
+}
+.ad-preview-toggle:hover { border-color: var(--primary); color: var(--primary); }
+.ad-preview-toggle.on { background: #F3E8FF; border-color: #C9A7F5; color: #6B21A8; }
+[data-theme="dark"] .ad-preview-toggle.on { background: #2A1B3D; border-color: #4A3170; color: #C4A5F0; }
+
+.ad-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: 700 11.5px var(--font-body);
+  color: var(--primary);
+  padding: 5px 10px;
+  border-radius: var(--r-full);
+  border: 1px solid color-mix(in srgb, var(--primary) 32%, transparent);
+  background: var(--primary-soft);
+  white-space: nowrap;
+}
+.ad-open:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+@media (max-width: 620px) {
+  .ad-preview-toggle span { display: none; }
+  .ad-preview-toggle { padding: 0 10px; }
+}

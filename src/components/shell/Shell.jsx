@@ -7,10 +7,10 @@ import {
 } from 'lucide-react'
 import { useProfile } from '../../lib/profile'
 import { signOut, exitGuest } from '../../lib/auth'
-import { useFeatureFlags } from '../../lib/featureFlags'
+import { useFeatureFlags, gateOf } from '../../lib/featureFlags'
 import { useIsAdmin } from '../../lib/admin'
 import { openComingSoon } from '../../lib/comingSoon'
-import { ComingSoonBadge } from '../FeatureGate'
+import { ComingSoonBadge, AdminFlagChip } from '../FeatureGate'
 import './shell.css'
 
 const NAV = [
@@ -43,9 +43,9 @@ function Sidebar({ active, onNavigate, guest, rail, setRail, open, setOpen }) {
      the Admin item only exists for allowlisted admins */
   const items = NAV
     .filter(n => n.id !== 'profile')
-    .filter(n => flags['page.' + n.id] !== 'hidden')
+    .filter(n => !gateOf('page.' + n.id).blocked)
     .filter(n => n.id !== 'admin' || admin)
-  const profileStatus = flags['page.profile'] || 'live'
+  const profileGate = gateOf('page.profile')
   const initials = guest ? 'G' : (profile.name || 'CUET Pro').split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase()
   return (
     <>
@@ -57,28 +57,30 @@ function Sidebar({ active, onNavigate, guest, rail, setRail, open, setOpen }) {
         </div>
         <nav className="side-nav">
           {items.map(({ id, label, icon: Icon }) => {
-            const locked = flags['page.' + id] === 'coming_soon'
+            const gate = gateOf('page.' + id)
+            const locked = gate.locked
             return (
               <button
                 key={id}
-                className={'side-item' + (active === id ? ' active' : '') + (locked ? ' locked' : '')}
+                className={'side-item' + (active === id ? ' active' : '') + (locked ? ' locked' : '') + (gate.preview ? ' admin-preview' : '')}
                 onClick={() => { if (locked) { openComingSoon(label); return } onNavigate(id); setOpen(false) }}
-                title={locked ? label + ' — coming soon' : label}
+                title={locked ? label + ' — coming soon' : gate.preview ? `${label} — ${gate.status === 'hidden' ? 'hidden' : 'coming soon'} for users (admin preview)` : label}
                 aria-disabled={locked}
               >
                 <Icon size={19} strokeWidth={1.8} className="s-ico" />
                 <span className="s-label">{label}</span>
                 {locked && <ComingSoonBadge small />}
+                {gate.preview && <AdminFlagChip status={gate.status} small />}
               </button>
             )
           })}
         </nav>
         <div className="side-foot">
-          {profileStatus !== 'hidden' && (
+          {!profileGate.blocked && (
           <button
             className={'side-user' + (active === 'profile' ? ' active' : '')}
             onClick={() => {
-              if (profileStatus === 'coming_soon') { openComingSoon('Profile & Settings'); return }
+              if (profileGate.locked) { openComingSoon('Profile & Settings'); return }
               onNavigate('profile'); setOpen(false)
             }}
             title="Profile & settings"
@@ -183,10 +185,10 @@ function BottomNav({ active, onNavigate }) {
   const { flags } = useFeatureFlags()
   return (
     <nav className="bottom-nav">
-      {PRIMARY_NAV.filter(id => flags['page.' + id] !== 'hidden').map(id => {
+      {PRIMARY_NAV.filter(id => !gateOf('page.' + id).blocked).map(id => {
         const item = NAV.find(n => n.id === id)
         const Icon = item.icon
-        const locked = flags['page.' + id] === 'coming_soon'
+        const locked = gateOf('page.' + id).locked
         return (
           <button key={id} className={'bn-item' + (active === id ? ' active' : '') + (locked ? ' locked' : '')}
             onClick={() => { if (locked) { openComingSoon(item.label); return } onNavigate(id) }}>
