@@ -13,6 +13,7 @@ import { ComingSoonBadge, AdminFlagChip } from '../components/FeatureGate'
 import { fetchFlashcards, fetchFlashcardTopics, fetchCheatSheets, fetchCheatSheet, fetchMocks, fetchMock, fetchQuiz, fetchDailyQuiz, fetchPyqPapers, fetchPyqPaper } from '../lib/content'
 import { startExam } from '../lib/examSession'
 import HistoryNotes from '../components/history/HistoryNotes'
+import HistoryCheatSheets from '../components/history/HistoryCheatSheets'
 import { readHistoryProgress } from '../lib/historyNotes'
 import { loadPyqAttempts, fmtClock, markingScheme, PQ_LETTERS } from '../lib/examEngine'
 import { useResult, clearResult } from '../lib/resultStore'
@@ -121,7 +122,10 @@ export default function StudyKit({ onNavigate }) {
     .filter(t => !flagFor(t).blocked)
   const testingShown = (q ? TESTING_TOOLS.filter(t => (t.title + ' ' + t.desc).toLowerCase().includes(q)) : TESTING_TOOLS)
     .filter(t => !flagFor(t).blocked)
-  const progFor = t => (t.id === 'notes' ? notesProgress : t.progress) || { done: 0, total: 0, label: '' }
+  const cheatsProgress = subject === 'History'
+    ? { done: 0, total: 12, label: 'sheets' }
+    : null
+  const progFor = t => (t.id === 'notes' ? notesProgress : (t.id === 'cheats' && cheatsProgress) ? cheatsProgress : t.progress) || { done: 0, total: 0, label: '' }
   const tool = ALL_TOOLS.find(t => t.id === selected)
 
   /* open a tool; for Notes with no subject chosen, jump to the last-read subject */
@@ -1139,6 +1143,7 @@ function CheatSheetDoc({ sheet, onBack }) {
 function CheatSheetView({ record, subject }) {
   if (subject === 'General Aptitude Test') return <GatCheatSheets />
   if (subject === 'English') return <EnglishCheatSheets />
+  if (subject === 'History') return <HistoryCheatSheets />
   const [sheets, setSheets] = useState([])
   const [cat, setCat] = useState(null)
   const [open, setOpen] = useState(null)
