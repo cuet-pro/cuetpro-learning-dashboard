@@ -1,0 +1,56 @@
+/* Political Science notes — extras on top of historynotes.css (shared tokens). */
+
+.hn-cov-s.miss { color: var(--error); }
+
+/* step text beside a picture */
+.ps-step { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+@media (min-width: 760px) {
+  .ps-step:has(.ps-fig) { grid-template-columns: minmax(0, 1fr) 260px; align-items: start; }
+}
+.ps-fig { margin: 0; border: 1px solid var(--border); border-radius: var(--r-sm); overflow: hidden; background: var(--bg); }
+.ps-fig img { display: block; width: 100%; height: auto; }
+.ps-fig figcaption { padding: 8px 10px; font: 500 11px/1.5 var(--font-body); color: var(--text-secondary); }
+
+/* route map */
+.ps-legend { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 2px; }
+.ps-chip { font: 700 10px var(--font-body); letter-spacing: .03em; padding: 3px 9px; border-radius: var(--radius-full); border: 1px solid transparent; }
+.ps-chip.ph1 { color: var(--primary); background: color-mix(in srgb, var(--primary) 12%, transparent); }
+.ps-chip.ph2 { color: var(--info); background: color-mix(in srgb, var(--info) 14%, transparent); }
+.ps-chip.ph3 { color: var(--violet); background: color-mix(in srgb, var(--violet) 16%, transparent); }
+.ps-chip.ph4 { color: var(--warning-600, #b26a00); background: color-mix(in srgb, var(--warning) 18%, transparent); }
+
+.ps-route { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.ps-stop { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; position: relative; padding-bottom: 12px; }
+.ps-stop::before {
+  content: ''; position: absolute; left: 11px; top: 22px; bottom: -6px; width: 2px;
+  background: color-mix(in srgb, var(--border-strong, var(--border)) 80%, transparent);
+}
+.ps-stop:last-child::before { display: none; }
+.ps-node { position: relative; padding-left: 26px; padding-top: 2px; }
+.ps-dot { position: absolute; left: 4px; top: 6px; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--border); background: var(--surface); }
+.ps-mile { display: flex; flex-direction: column; gap: 1px; font: 700 10.5px var(--font-body); color: var(--text-secondary); }
+.ps-mile b { font-weight: 700; }
+.ps-stop.ph1 .ps-dot { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 22%, var(--surface)); }
+.ps-stop.ph2 .ps-dot { border-color: var(--info); background: color-mix(in srgb, var(--info) 22%, var(--surface)); }
+.ps-stop.ph3 .ps-dot { border-color: var(--violet); background: color-mix(in srgb, var(--violet) 24%, var(--surface)); }
+.ps-stop.ph4 .ps-dot { border-color: var(--warning); background: color-mix(in srgb, var(--warning) 24%, var(--surface)); }
+
+.ps-stop-card { border: 1px solid var(--border); border-left: 3px solid var(--border); border-radius: var(--r-sm); background: var(--surface); padding: 13px 15px; }
+.ps-stop.ph1 .ps-stop-card { border-left-color: var(--primary); }
+.ps-stop.ph2 .ps-stop-card { border-left-color: var(--info); }
+.ps-stop.ph3 .ps-stop-card { border-left-color: var(--violet); }
+.ps-stop.ph4 .ps-stop-card { border-left-color: var(--warning); }
+
+/* NCERT viewer */
+.ps-pdf-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+.ps-pdf { width: 100%; height: 640px; border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--bg); }
+
+@media (max-width: 560px) {
+  .ps-stop { grid-template-columns: 1fr; gap: 6px; }
+  .ps-node { padding-left: 22px; }
+  .ps-pdf { height: 460px; }
+}
+
+@media print {
+  .ps-pdf, .ps-pdf-actions { display: none; }
+}

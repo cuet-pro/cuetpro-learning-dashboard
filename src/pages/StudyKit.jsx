@@ -14,6 +14,9 @@ import { fetchFlashcards, fetchFlashcardTopics, fetchCheatSheets, fetchCheatShee
 import { startExam } from '../lib/examSession'
 import HistoryNotes from '../components/history/HistoryNotes'
 import HistoryCheatSheets from '../components/history/HistoryCheatSheets'
+import PolSciNotes from '../components/polsci/PolSciNotes'
+import PolSciCheatSheets from '../components/polsci/PolSciCheatSheets'
+import { readPolsciProgress } from '../lib/polsciNotes'
 import { readHistoryProgress } from '../lib/historyNotes'
 import { loadPyqAttempts, fmtClock, markingScheme, PQ_LETTERS } from '../lib/examEngine'
 import { useResult, clearResult } from '../lib/resultStore'
@@ -110,6 +113,11 @@ export default function StudyKit({ onNavigate }) {
           const done = (readHistoryProgress().done || []).length
           return { done, total: 72, label: 'topics' }
         })()
+      : subject === 'Political Science'
+        ? (() => {
+            const done = (readPolsciProgress().done || []).length
+            return { done, total: 86, label: 'topics' }
+          })()
       : (() => {
           const s = (NOTES_BY_STREAM[stream] || []).find(n => n.s === subject)
           return s ? { done: s.done, total: s.chapters.length, label: 'chapters' } : { done: 0, total: 0, label: 'chapters' }
@@ -122,7 +130,8 @@ export default function StudyKit({ onNavigate }) {
     .filter(t => !flagFor(t).blocked)
   const testingShown = (q ? TESTING_TOOLS.filter(t => (t.title + ' ' + t.desc).toLowerCase().includes(q)) : TESTING_TOOLS)
     .filter(t => !flagFor(t).blocked)
-  const cheatsProgress = subject === 'History' ? { done: 0, total: 12, label: 'sheets' } : null
+  const cheatsProgress = subject === 'History' ? { done: 0, total: 12, label: 'sheets' }
+    : subject === 'Political Science' ? { done: 0, total: 15, label: 'sheets' } : null
   const flashProgress = subject === 'History' ? { done: 0, total: 360, label: 'cards' } : null
   const progFor = t => (t.id === 'notes' ? notesProgress
     : (t.id === 'cheats' && cheatsProgress) ? cheatsProgress
@@ -705,6 +714,9 @@ function NotesView({ stream, subject, record }) {
   if (subject === 'History') {
     return <HistoryNotes record={record} />
   }
+  if (subject === 'Political Science') {
+    return <PolSciNotes record={record} />
+  }
   if (subject === 'Economics') {
     return <NotesBreakdown units={ECON_UNITS} base="/econ-notes/index.html" label="Economics" record={record} />
   }
@@ -1146,6 +1158,7 @@ function CheatSheetView({ record, subject }) {
   if (subject === 'General Aptitude Test') return <GatCheatSheets />
   if (subject === 'English') return <EnglishCheatSheets />
   if (subject === 'History') return <HistoryCheatSheets />
+  if (subject === 'Political Science') return <PolSciCheatSheets />
   const [sheets, setSheets] = useState([])
   const [cat, setCat] = useState(null)
   const [open, setOpen] = useState(null)
