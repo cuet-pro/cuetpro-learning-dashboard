@@ -12,6 +12,8 @@ import { openComingSoon } from '../lib/comingSoon'
 import { ComingSoonBadge, AdminFlagChip } from '../components/FeatureGate'
 import { fetchFlashcards, fetchFlashcardTopics, fetchCheatSheets, fetchCheatSheet, fetchMocks, fetchMock, fetchQuiz, fetchDailyQuiz, fetchPyqPapers, fetchPyqPaper } from '../lib/content'
 import { startExam } from '../lib/examSession'
+import HistoryNotes from '../components/history/HistoryNotes'
+import { readHistoryProgress } from '../lib/historyNotes'
 import { loadPyqAttempts, fmtClock, markingScheme, PQ_LETTERS } from '../lib/examEngine'
 import { useResult, clearResult } from '../lib/resultStore'
 import { addMistakes } from '../lib/mistakes'
@@ -102,10 +104,15 @@ export default function StudyKit({ onNavigate }) {
 
   const notesProgress = subject === 'all'
     ? LEARNING_TOOLS.find(t => t.id === 'notes').progress
-    : (() => {
-        const s = (NOTES_BY_STREAM[stream] || []).find(n => n.s === subject)
-        return s ? { done: s.done, total: s.chapters.length, label: 'chapters' } : { done: 0, total: 0, label: 'chapters' }
-      })()
+    : subject === 'History'
+      ? (() => {
+          const done = (readHistoryProgress().done || []).length
+          return { done, total: 72, label: 'topics' }
+        })()
+      : (() => {
+          const s = (NOTES_BY_STREAM[stream] || []).find(n => n.s === subject)
+          return s ? { done: s.done, total: s.chapters.length, label: 'chapters' } : { done: 0, total: 0, label: 'chapters' }
+        })()
 
   /* searchable tool list — shows results across both categories */
   const q = query.trim().toLowerCase()
@@ -688,6 +695,9 @@ function NotesView({ stream, subject, record }) {
   }
   if (subject === 'General Aptitude Test') {
     return <GatNotes />
+  }
+  if (subject === 'History') {
+    return <HistoryNotes record={record} />
   }
   if (subject === 'Economics') {
     return <NotesBreakdown units={ECON_UNITS} base="/econ-notes/index.html" label="Economics" record={record} />
