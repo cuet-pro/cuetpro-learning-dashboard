@@ -1749,7 +1749,9 @@ function MockView({ examMode, setExamMode, subject }) {
                     <span className="mk-row-main">
                       <span className="mk-row-name">{m.name}</span>
                       <span className="mk-row-chips">
-                        {(m.sections || []).map(s => <em key={s.name}>{shortSection(s.name)} <i>{s.count}</i></em>)}
+                        {(m.sections || []).slice().sort((a, b) => b.count - a.count).slice(0, 4)
+                          .map(s => <em key={s.name}>{shortSection(s.name)} <i>{s.count}</i></em>)}
+                        {(m.sections || []).length > 4 && <em className="mk-chip-more">+{m.sections.length - 4} chapters</em>}
                       </span>
                     </span>
                     <span className="mk-row-meta">

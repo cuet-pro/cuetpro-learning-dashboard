@@ -852,6 +852,7 @@
   background: var(--bg); padding: 2px 8px; border-radius: var(--r-full); font-style: normal; }
 .mk-row-chips em i { font-style: normal; font-weight: 800; color: var(--primary); }
 .mk-row:hover:not(:disabled) .mk-row-chips em { background: var(--surface); }
+.mk-row-chips em.mk-chip-more { color: var(--text-secondary); font-weight: 600; background: transparent; padding-left: 0; }
 .mk-row-meta { grid-area: meta; display: flex; align-items: center; gap: 14px; font: 600 12px var(--font-body); color: var(--text-secondary); white-space: nowrap; }
 .mk-row-meta span { display: inline-flex; align-items: center; gap: 5px; }
 .mk-row-go { grid-area: go; display: inline-flex; align-items: center; gap: 6px; font: 700 12px var(--font-body); color: var(--primary);
