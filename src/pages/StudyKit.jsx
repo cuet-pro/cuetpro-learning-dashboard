@@ -10,7 +10,7 @@ import { useToast } from '../components/shell/Shell'
 import { useFeatureFlags, gateOf } from '../lib/featureFlags'
 import { openComingSoon } from '../lib/comingSoon'
 import { ComingSoonBadge, AdminFlagChip } from '../components/FeatureGate'
-import { fetchFlashcards, fetchFlashcardTopics, fetchCheatSheets, fetchCheatSheet, fetchMocks, fetchMock, fetchQuiz, fetchDailyQuiz, fetchPyqPapers, fetchPyqPaper, fetchHistoryQuizDays } from '../lib/content'
+import { fetchFlashcards, fetchFlashcardTopics, fetchCheatSheets, fetchCheatSheet, fetchMocks, fetchMock, fetchQuiz, fetchDailyQuiz, fetchPyqPapers, fetchPyqPaper, fetchDailyQuizDays, fetchDailyQuizQuestions } from '../lib/content'
 import { startExam } from '../lib/examSession'
 import HistoryNotes from '../components/history/HistoryNotes'
 import HistoryCheatSheets from '../components/history/HistoryCheatSheets'
@@ -1286,8 +1286,9 @@ function longestRun(rows) {
 function QuizView({ subject, onBack }) {
   const gate = useGuestGate()
   const toast = useToast()
-  /* History ships 60 daily 5-question sets (Day 1…Day 60) instead of topic mixes */
-  const isHist = subject === 'History'
+  /* History and Political Science ship 60 daily 5-question sets (Day 1…Day 60) */
+  const dailyKey = subject === 'History' ? 'history' : subject === 'Political Science' ? 'political-science' : null
+  const isHist = !!dailyKey
   const [days, setDays] = useState([])
   const topics = isHist ? days : (subject === 'General Aptitude Test' ? QUIZ_TOPICS_GAT : QUIZ_TOPICS)
   const quizLen = isHist ? 5 : QUIZ_LEN
@@ -1296,7 +1297,7 @@ function QuizView({ subject, onBack }) {
   useEffect(() => {
     if (!isHist) return
     let alive = true
-    fetchHistoryQuizDays().then(({ data }) => { if (alive && data && data.length) setDays(data) })
+    fetchDailyQuizDays(dailyKey).then(({ data }) => { if (alive && data && data.length) setDays(data) })
     return () => { alive = false }
   }, [isHist])
   const [phase, setPhase] = useState('setup')
@@ -1340,7 +1341,7 @@ function QuizView({ subject, onBack }) {
     gate('Quick Quizzes', 'take a quick quiz', () => {
       setLoading(true)
       const subj = subject === 'General Aptitude Test' ? 'General Aptitude Test' : 'English'
-      const p = isHist ? fetchQuiz(topic, 20)
+      const p = isHist ? fetchDailyQuizQuestions(dailyKey, topic)
         : (topic === 'mixed' ? fetchDailyQuiz(QUIZ_LEN, subj) : fetchQuiz(topic, 200))
       p.then(({ data }) => {
         setLoading(false)

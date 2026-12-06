@@ -81,9 +81,9 @@ export async function fetchFlashcards(topic = null, limit = 30) {
   return { data, error }
 }
 
-/* History daily quizzes — 60 days × 5 MCQs (topic = 'day-01'…'day-60'). */
-export async function fetchHistoryQuizDays() {
-  const { data: subj, error: se } = await supabase.from('subjects').select('id').eq('key', 'history').single()
+/* Daily 5-minute quizzes — 60 days × 5 MCQs per subject (topic = 'day-01'…). */
+export async function fetchDailyQuizDays(subjectKey = 'history') {
+  const { data: subj, error: se } = await supabase.from('subjects').select('id').eq('key', subjectKey).single()
   if (se || !subj) return { data: [], error: se }
   const { data, error } = await supabase.from('quiz_questions').select('topic').eq('subject_id', subj.id)
   if (error || !data) return { data: [], error }
@@ -94,6 +94,22 @@ export async function fetchHistoryQuizDays() {
     .sort((a, b) => Number(a.slice(4)) - Number(b.slice(4)))
     .map(k => ({ key: k, name: 'Day ' + Number(k.slice(4)), n: counts[k] }))
   return { data: days, error: null }
+}
+
+export const fetchHistoryQuizDays = () => fetchDailyQuizDays('history')
+
+/* One day's 5 questions, scoped to the subject (topics like 'day-01' repeat
+   across subjects, so filtering on topic alone mixes History and Pol Sci). */
+export async function fetchDailyQuizQuestions(subjectKey, topic) {
+  const { data: subj, error: se } = await supabase.from('subjects').select('id').eq('key', subjectKey).single()
+  if (se || !subj) return { data: [], error: se }
+  const { data, error } = await supabase
+    .from('quiz_questions')
+    .select('id, topic, question, options, answer, answer_index, explanation, source')
+    .eq('subject_id', subj.id)
+    .eq('topic', topic)
+    .order('order_num')
+  return { data: data || [], error }
 }
 
 /* Flashcard decks (topics) — fixed order + display names, with live counts.
