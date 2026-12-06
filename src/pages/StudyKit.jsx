@@ -1496,10 +1496,13 @@ function QuizView({ subject, onBack }) {
 
 function PyqRow({ p, onAttempt }) {
   const ShiftIcon = p.shift === 1 ? Sun : Moon
+  /* Papers sourced as "Slot 3" / "Set C" have no shift of their own — printing
+     "Slot 3 · Shift 3" reads as two different labels for one paper. */
+  const showShift = !/slot|set/i.test(p.date || '')
   return (
     <div className="pyq-row">
       <span className={'pyq-row-shift ' + (p.shift === 1 ? 'day' : 'eve')}><ShiftIcon size={15} /></span>
-      <span className="pyq-row-date">{p.date} · Shift {p.shift}</span>
+      <span className="pyq-row-date">{p.date}{showShift ? ` · Shift ${p.shift}` : ''}</span>
       <span className="pyq-row-qs">{p.total_questions} Qs · {p.duration_min} min · {p.total_marks} marks</span>
       <span className="pyq-row-action">
         <button className="btn btn-outline-sm" onClick={onAttempt}>Attempt</button>
