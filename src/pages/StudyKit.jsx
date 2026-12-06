@@ -122,10 +122,12 @@ export default function StudyKit({ onNavigate }) {
     .filter(t => !flagFor(t).blocked)
   const testingShown = (q ? TESTING_TOOLS.filter(t => (t.title + ' ' + t.desc).toLowerCase().includes(q)) : TESTING_TOOLS)
     .filter(t => !flagFor(t).blocked)
-  const cheatsProgress = subject === 'History'
-    ? { done: 0, total: 12, label: 'sheets' }
-    : null
-  const progFor = t => (t.id === 'notes' ? notesProgress : (t.id === 'cheats' && cheatsProgress) ? cheatsProgress : t.progress) || { done: 0, total: 0, label: '' }
+  const cheatsProgress = subject === 'History' ? { done: 0, total: 12, label: 'sheets' } : null
+  const flashProgress = subject === 'History' ? { done: 0, total: 360, label: 'cards' } : null
+  const progFor = t => (t.id === 'notes' ? notesProgress
+    : (t.id === 'cheats' && cheatsProgress) ? cheatsProgress
+    : (t.id === 'flashcards' && flashProgress) ? flashProgress
+    : t.progress) || { done: 0, total: 0, label: '' }
   const tool = ALL_TOOLS.find(t => t.id === selected)
 
   /* open a tool; for Notes with no subject chosen, jump to the last-read subject */

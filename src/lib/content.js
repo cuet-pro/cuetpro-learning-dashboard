@@ -106,6 +106,23 @@ const FLASHCARD_TOPICS = [
   { topic: 'literary-devices', name: 'Literary Devices' },
 ]
 
+/* History decks — one per chapter (topic key = chapter id, cards come from
+   the notes data: 5 per topic, 360 in all). Order follows the three books. */
+const HISTORY_DECKS = [
+  { topic: 'b1c1', name: 'Bricks, Beads and Bones' },
+  { topic: 'b1c2', name: 'Kings, Farmers and Towns' },
+  { topic: 'b1c3', name: 'Kinship, Caste and Class' },
+  { topic: 'b1c4', name: 'Thinkers, Beliefs and Buildings' },
+  { topic: 'b2c1', name: 'Through the Eyes of Travellers' },
+  { topic: 'b2c2', name: 'Bhakti–Sufi Traditions' },
+  { topic: 'b2c3', name: 'An Imperial Capital — Vijayanagara' },
+  { topic: 'b2c4', name: 'Peasants, Zamindars and the State' },
+  { topic: 'b3c1', name: 'Colonialism and the Countryside' },
+  { topic: 'b3c2', name: 'Rebels and the Raj' },
+  { topic: 'b3c3', name: 'Mahatma Gandhi and the Nationalist Movement' },
+  { topic: 'b3c4', name: 'Framing the Constitution' },
+]
+
 export async function fetchFlashcardTopics(subject = null) {
   /* General Aptitude Test (GAT) has its own topic set — read it live from the syllabus
      tree + flashcard counts, keyed by the topic `key`. */
@@ -120,6 +137,15 @@ export async function fetchFlashcardTopics(subject = null) {
     const counts = {}
     for (const r of cards || []) counts[r.topic] = (counts[r.topic] || 0) + 1
     return { data: topics.map(t => ({ topic: t.key, name: t.name, section: t.section || null, n: counts[t.key] || 0 })), error: null }
+  }
+  if (subject === 'History') {
+    const { data: subj, error: se } = await supabase.from('subjects').select('id').eq('key', 'history').single()
+    if (se || !subj) return { data: [], error: se }
+    const { data: cards, error } = await supabase.from('flashcards').select('topic').eq('subject_id', subj.id)
+    if (error || !cards) return { data: HISTORY_DECKS, error }
+    const counts = {}
+    for (const r of cards) counts[r.topic] = (counts[r.topic] || 0) + 1
+    return { data: HISTORY_DECKS.map(d => ({ ...d, n: counts[d.topic] || 0 })), error: null }
   }
   const { data: subj } = await supabase.from('subjects').select('id').eq('key', 'english').single()
   /* PostgREST caps a select at 1000 rows, and the table also holds the GAT
