@@ -10,7 +10,7 @@ import { useToast } from '../components/shell/Shell'
 import { useFeatureFlags, gateOf } from '../lib/featureFlags'
 import { openComingSoon } from '../lib/comingSoon'
 import { ComingSoonBadge, AdminFlagChip } from '../components/FeatureGate'
-import { fetchFlashcards, fetchFlashcardTopics, fetchCheatSheets, fetchCheatSheet, fetchMocks, fetchMock, fetchQuiz, fetchDailyQuiz, fetchPyqPapers, fetchPyqPaper } from '../lib/content'
+import { fetchFlashcards, fetchFlashcardTopics, fetchCheatSheets, fetchCheatSheet, fetchMocks, fetchMock, fetchQuiz, fetchDailyQuiz, fetchPyqPapers, fetchPyqPaper, fetchHistoryQuizDays } from '../lib/content'
 import { startExam } from '../lib/examSession'
 import HistoryNotes from '../components/history/HistoryNotes'
 import HistoryCheatSheets from '../components/history/HistoryCheatSheets'
@@ -1273,8 +1273,19 @@ function longestRun(rows) {
 function QuizView({ subject, onBack }) {
   const gate = useGuestGate()
   const toast = useToast()
-  const topics = subject === 'General Aptitude Test' ? QUIZ_TOPICS_GAT : QUIZ_TOPICS
-  const [topic, setTopic] = useState('mixed')
+  /* History ships 60 daily 5-question sets (Day 1…Day 60) instead of topic mixes */
+  const isHist = subject === 'History'
+  const [days, setDays] = useState([])
+  const topics = isHist ? days : (subject === 'General Aptitude Test' ? QUIZ_TOPICS_GAT : QUIZ_TOPICS)
+  const quizLen = isHist ? 5 : QUIZ_LEN
+  const [topic, setTopic] = useState(isHist ? 'day-01' : 'mixed')
+
+  useEffect(() => {
+    if (!isHist) return
+    let alive = true
+    fetchHistoryQuizDays().then(({ data }) => { if (alive && data && data.length) setDays(data) })
+    return () => { alive = false }
+  }, [isHist])
   const [phase, setPhase] = useState('setup')
   const [questions, setQuestions] = useState([])
   const [idx, setIdx] = useState(0)
@@ -1316,11 +1327,12 @@ function QuizView({ subject, onBack }) {
     gate('Quick Quizzes', 'take a quick quiz', () => {
       setLoading(true)
       const subj = subject === 'General Aptitude Test' ? 'General Aptitude Test' : 'English'
-      const p = topic === 'mixed' ? fetchDailyQuiz(QUIZ_LEN, subj) : fetchQuiz(topic, 200)
+      const p = isHist ? fetchQuiz(topic, 20)
+        : (topic === 'mixed' ? fetchDailyQuiz(QUIZ_LEN, subj) : fetchQuiz(topic, 200))
       p.then(({ data }) => {
         setLoading(false)
         if (!data || !data.length) { toast('No questions in this topic yet'); return }
-        const shuffled = [...data].sort(() => Math.random() - 0.5).slice(0, QUIZ_LEN)
+        const shuffled = isHist ? data : [...data].sort(() => Math.random() - 0.5).slice(0, QUIZ_LEN)
         setQuestions(shuffled); setIdx(0); setPick(null)
         setAnswers([]); setLeft(QUIZ_SECONDS)
         setFilter('all'); setOpen(null); setPhase('quiz')
@@ -1358,14 +1370,14 @@ function QuizView({ subject, onBack }) {
             <span className="diy-doodle a" aria-hidden="true">★</span>
             <span className="diy-doodle b" aria-hidden="true">✎</span>
             <h2 className="diy-h">Quick Quiz Time!</h2>
-            <p className="diy-sub">Pick a subject, beat the clock, collect stars.</p>
+            <p className="diy-sub">{isHist ? 'Pick a day, beat the clock, collect stars.' : 'Pick a subject, beat the clock, collect stars.'}</p>
             <div className="diy-pills">
               {topics.map(t => (
                 <button key={t.key} className={'diy-pill' + (topic === t.key ? ' on' : '')} onClick={() => setTopic(t.key)}>{t.name}</button>
               ))}
             </div>
             <div className="diy-meta">
-              <span className="diy-meta-pill">❓ {QUIZ_LEN} questions</span>
+              <span className="diy-meta-pill">❓ {quizLen} questions</span>
               <span className="diy-meta-pill">⏱ 5 minutes</span>
               <span className="diy-meta-pill">✦ +5 / −1</span>
             </div>

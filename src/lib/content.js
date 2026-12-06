@@ -81,6 +81,21 @@ export async function fetchFlashcards(topic = null, limit = 30) {
   return { data, error }
 }
 
+/* History daily quizzes — 60 days × 5 MCQs (topic = 'day-01'…'day-60'). */
+export async function fetchHistoryQuizDays() {
+  const { data: subj, error: se } = await supabase.from('subjects').select('id').eq('key', 'history').single()
+  if (se || !subj) return { data: [], error: se }
+  const { data, error } = await supabase.from('quiz_questions').select('topic').eq('subject_id', subj.id)
+  if (error || !data) return { data: [], error }
+  const counts = {}
+  for (const r of data) counts[r.topic] = (counts[r.topic] || 0) + 1
+  const days = Object.keys(counts)
+    .filter(k => /^day-\d+$/.test(k))
+    .sort((a, b) => Number(a.slice(4)) - Number(b.slice(4)))
+    .map(k => ({ key: k, name: 'Day ' + Number(k.slice(4)), n: counts[k] }))
+  return { data: days, error: null }
+}
+
 /* Flashcard decks (topics) — fixed order + display names, with live counts.
    Mirrors the 20 decks of the CUET English Flashcards deck (549 cards):
    source of truth is the `flashcards` table, this list only fixes the order
