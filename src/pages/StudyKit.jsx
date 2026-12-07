@@ -130,8 +130,10 @@ export default function StudyKit({ onNavigate }) {
     .filter(t => !flagFor(t).blocked)
   const testingShown = (q ? TESTING_TOOLS.filter(t => (t.title + ' ' + t.desc).toLowerCase().includes(q)) : TESTING_TOOLS)
     .filter(t => !flagFor(t).blocked)
-  const cheatsProgress = subject === 'History' ? { done: 0, total: 12, label: 'sheets' }
-    : subject === 'Political Science' ? { done: 0, total: 15, label: 'sheets' } : null
+  const cheatsProgress = subject === 'History'
+    ? { done: (readHistoryProgress().sheets || []).length, total: 12, label: 'sheets' }
+    : subject === 'Political Science'
+      ? { done: (readPolsciProgress().sheets || []).length, total: 15, label: 'sheets' } : null
   const flashProgress = subject === 'History' ? { done: 0, total: 360, label: 'cards' }
     : subject === 'Political Science' ? { done: 0, total: 430, label: 'cards' } : null
   const progFor = t => (t.id === 'notes' ? notesProgress

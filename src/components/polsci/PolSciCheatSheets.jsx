@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ArrowLeft, ChevronRight } from 'lucide-react'
-import { loadPolsciChapter, loadPolsciIndex, readPolsciRecall, setPolsciRecall } from '../../lib/polsciNotes'
+import { loadPolsciChapter, loadPolsciIndex, readPolsciRecall, setPolsciRecall, markSheetOpened } from '../../lib/polsciNotes'
 import { Rich } from '../history/ui'
 import '../history/historynotes.css'
 import './polsci.css'
@@ -153,6 +153,7 @@ export default function PolSciCheatSheets() {
   const activeCat = cat || books[0]?.id
 
   const openChapter = cid => {
+    markSheetOpened(cid)
     setOpen(cid); setChapter(null)
     loadPolsciChapter(cid).then(setChapter)
   }

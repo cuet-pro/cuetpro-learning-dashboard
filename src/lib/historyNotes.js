@@ -89,3 +89,11 @@ export function sanitize(html) {
     return OK_TAG.test(clean) ? clean : ''
   })
 }
+
+export function markSheetOpened(chapterId) {
+  const cur = readHistoryProgress()
+  const sheets = new Set(cur.sheets || [])
+  if (sheets.has(chapterId)) return
+  sheets.add(chapterId)
+  writeHistoryProgress({ sheets: [...sheets] })
+}

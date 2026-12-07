@@ -64,3 +64,11 @@ export function flatPolsciTopics(index) {
   }
   return out
 }
+
+export function markSheetOpened(chapterId) {
+  const cur = readPolsciProgress()
+  const sheets = new Set(cur.sheets || [])
+  if (sheets.has(chapterId)) return
+  sheets.add(chapterId)
+  writePolsciProgress({ sheets: [...sheets] })
+}

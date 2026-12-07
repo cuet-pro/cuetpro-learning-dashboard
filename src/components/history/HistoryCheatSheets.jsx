@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ArrowLeft, ChevronRight } from 'lucide-react'
-import { loadHistoryChapter, loadHistoryIndex, readRecall, setRecall } from '../../lib/historyNotes'
+import { loadHistoryChapter, loadHistoryIndex, readRecall, setRecall, markSheetOpened } from '../../lib/historyNotes'
 import { Rich } from './ui'
 import './historynotes.css'
 
@@ -171,6 +171,7 @@ export default function HistoryCheatSheets() {
   const activeCat = cat || books[0]?.id
 
   const openChapter = cid => {
+    markSheetOpened(cid)
     setOpen(cid)
     setChapter(null)
     loadHistoryChapter(cid).then(setChapter)
