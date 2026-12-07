@@ -73,9 +73,15 @@ export async function fetchDailyQuiz(count = 3, subject = null) {
   return { data: shuffled.slice(0, count), error: null }
 }
 
-export async function fetchFlashcards(topic = null, limit = 30) {
+export async function fetchFlashcards(topic = null, limit = 30, subjectKey = null) {
   let q = supabase.from('flashcards').select('id, topic, front, back, order_num')
   if (topic) q = q.eq('topic', topic)
+  /* deck keys repeat across subjects (History and Political Science both use
+     'b1c1'…), so a deck fetch must be scoped to its subject */
+  if (subjectKey) {
+    const { data: subj } = await supabase.from('subjects').select('id').eq('key', subjectKey).single()
+    if (subj) q = q.eq('subject_id', subj.id)
+  }
   q = q.order('order_num').limit(limit)
   const { data, error } = await q
   return { data, error }
@@ -137,6 +143,25 @@ const FLASHCARD_TOPICS = [
   { topic: 'literary-devices', name: 'Literary Devices' },
 ]
 
+/* Political Science decks — one per chapter (15 chapters, 430 cards). */
+const POLSCI_DECKS = [
+  { topic: 'b1c1', name: 'The End of Bipolarity' },
+  { topic: 'b1c2', name: 'Contemporary Centres of Power' },
+  { topic: 'b1c3', name: 'Contemporary South Asia' },
+  { topic: 'b1c4', name: 'International Organisations' },
+  { topic: 'b1c5', name: 'Security in the Contemporary World' },
+  { topic: 'b1c6', name: 'Environment and Natural Resources' },
+  { topic: 'b1c7', name: 'Globalisation' },
+  { topic: 'b2c1', name: 'Challenges of Nation Building' },
+  { topic: 'b2c2', name: 'Era of One-Party Dominance' },
+  { topic: 'b2c3', name: 'Politics of Planned Development' },
+  { topic: 'b2c4', name: 'India’s External Relations' },
+  { topic: 'b2c5', name: 'Challenges to and Restoration of the Congress System' },
+  { topic: 'b2c6', name: 'The Crisis of Democratic Order' },
+  { topic: 'b2c7', name: 'Regional Aspirations' },
+  { topic: 'b2c8', name: 'Recent Developments in Indian Politics' },
+]
+
 /* History decks — one per chapter (topic key = chapter id, cards come from
    the notes data: 5 per topic, 360 in all). Order follows the three books. */
 const HISTORY_DECKS = [
@@ -168,6 +193,15 @@ export async function fetchFlashcardTopics(subject = null) {
     const counts = {}
     for (const r of cards || []) counts[r.topic] = (counts[r.topic] || 0) + 1
     return { data: topics.map(t => ({ topic: t.key, name: t.name, section: t.section || null, n: counts[t.key] || 0 })), error: null }
+  }
+  if (subject === 'Political Science') {
+    const { data: subj, error: se } = await supabase.from('subjects').select('id').eq('key', 'political-science').single()
+    if (se || !subj) return { data: [], error: se }
+    const { data: cards, error } = await supabase.from('flashcards').select('topic').eq('subject_id', subj.id)
+    if (error || !cards) return { data: POLSCI_DECKS, error }
+    const counts = {}
+    for (const r of cards) counts[r.topic] = (counts[r.topic] || 0) + 1
+    return { data: POLSCI_DECKS.map(d => ({ ...d, n: counts[d.topic] || 0 })), error: null }
   }
   if (subject === 'History') {
     const { data: subj, error: se } = await supabase.from('subjects').select('id').eq('key', 'history').single()

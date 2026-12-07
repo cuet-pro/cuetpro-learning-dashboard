@@ -132,7 +132,8 @@ export default function StudyKit({ onNavigate }) {
     .filter(t => !flagFor(t).blocked)
   const cheatsProgress = subject === 'History' ? { done: 0, total: 12, label: 'sheets' }
     : subject === 'Political Science' ? { done: 0, total: 15, label: 'sheets' } : null
-  const flashProgress = subject === 'History' ? { done: 0, total: 360, label: 'cards' } : null
+  const flashProgress = subject === 'History' ? { done: 0, total: 360, label: 'cards' }
+    : subject === 'Political Science' ? { done: 0, total: 430, label: 'cards' } : null
   const progFor = t => (t.id === 'notes' ? notesProgress
     : (t.id === 'cheats' && cheatsProgress) ? cheatsProgress
     : (t.id === 'flashcards' && flashProgress) ? flashProgress
@@ -836,7 +837,8 @@ function FlashView({ record, subject }) {
   useEffect(() => {
     if (!topic) return
     let alive = true
-    fetchFlashcards(topic, 200).then(({ data }) => {
+    const deckSubject = subject === 'History' ? 'history' : subject === 'Political Science' ? 'political-science' : null
+    fetchFlashcards(topic, 200, deckSubject).then(({ data }) => {
       if (alive && data && data.length) {
         setCards(data)
         setOrder(data.map((_, i) => i))
