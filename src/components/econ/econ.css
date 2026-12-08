@@ -293,3 +293,21 @@
   .ec-learn { grid-template-columns: 1fr; }
   .ec-classic { padding: 15px 15px; font-size: 13.5px; }
 }
+
+/* cheat-sheet subject / chapter chips (Economics) */
+.hn-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.hn-pill-btn {
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+  padding: 7px 13px; border-radius: 999px; cursor: pointer;
+  font: 600 12px var(--font-head); transition: background .15s ease, border-color .15s ease;
+}
+.hn-pill-btn:hover { background: var(--surface-2); }
+.hn-pill-btn.sm { font-size: 11.5px; padding: 5px 11px; }
+.hn-pill-btn.on {
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  border-color: color-mix(in srgb, var(--primary) 45%, transparent);
+  color: var(--ink);
+}
+.ec-cheat .cs-sheet { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+.ec-cheat .cs-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; }
+.ec-cheat .cs-head .hn-h2 { margin: 4px 0 2px; }
