@@ -65,7 +65,7 @@ export default function EconChapter({ chapter, index, onOpenTopic, onBack, onSta
             <div className="hy-list">
               {ranked.map((t, i) => {
                 const ratio = (t.frequency || 0) / maxFreq
-                const colour = ratio >= 0.7 ? 'var(--error)' : ratio >= 0.4 ? 'var(--warning)' : 'var(--teal)'
+                const colour = ratio >= 0.7 ? '#E63946' : ratio >= 0.4 ? '#FF8C42' : '#00A878'
                 return (
                   <button className="hy-row" key={t.id} onClick={() => onOpenTopic(t.id)}>
                     <span className="hy-rank">{String(i + 1).padStart(2, '0')}</span>
