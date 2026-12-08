@@ -45,10 +45,13 @@
 @media (max-width: 1024px) {
   .ec-shell { grid-template-columns: minmax(0, 1fr); }
   .ec-tree {
-    position: fixed; inset: 0 auto 0 0; width: min(320px, 86vw); z-index: 60; border-radius: 0 16px 16px 0;
-    transform: translateX(-102%); transition: transform .22s ease; max-height: none; padding: 14px;
+    position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 60;
+    width: 100%; max-height: 78vh; border-radius: 18px 18px 0 0; padding: 8px 14px 20px;
+    transform: translateY(102%); transition: transform .24s ease; box-shadow: 0 -12px 32px rgba(14,27,48,.18);
   }
   .ec-tree.open { transform: none; }
+  .ec-tree-head { position: sticky; top: 0; background: var(--surface); padding-top: 10px; }
+  .ec-tree-head::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 42px; height: 4px; border-radius: 4px; background: var(--border); }
   .ec-tree-x { display: block; }
   .ec-scrim { position: fixed; inset: 0; background: rgba(10, 16, 28, .42); z-index: 55; }
   .ec-tree-toggle {
