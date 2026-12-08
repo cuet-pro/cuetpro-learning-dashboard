@@ -1,17 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
-import { Tabs } from '../history/ui'
+import EconTabs from './EconTabs'
 import { loadInx, markTopicDone, patchTopic, sanitizeRich, topicState } from '../../lib/econNotes'
 import InxRenderer from './InxRenderer'
 import EconPractice from './EconPractice'
 import PdfFrame from './PdfFrame'
+import EconSprite from './EconSprite'
 
 const TABS = [
-  { id: 'notes', label: 'Notes' },
-  { id: 'ncert', label: 'Marked NCERT' },
-  { id: 'practice', label: 'Practice' },
+  { id: 'notes', label: 'Notes', icon: 'book-open' },
+  { id: 'ncert', label: 'Marked NCERT', icon: 'highlighter' },
+  { id: 'practice', label: 'Practice', icon: 'target' },
 ]
 
-export default function EconTopic({ chapter, topic, onBack, onPrev, onNext, hasPrev, hasNext }) {
+export default function EconTopic({ chapter, topic, unit, allTopics, onBack, onOpenTopic, onPrev, onNext, hasPrev, hasNext }) {
   const [tab, setTab] = useState('notes')
   const [st, setSt] = useState(() => topicState(topic.id))
   const [inx, setInx] = useState(null)
@@ -83,55 +84,64 @@ export default function EconTopic({ chapter, topic, onBack, onPrev, onNext, hasP
   const doneCount = st.done.filter(d => d !== '__topic__').length
 
   return (
-    <div className="hn-page">
-      <header className="hn-page-head">
-        <div>
+    <div className="hn-page ec-notes">
+      <EconSprite />
+      <div className="wrap ec-wrap">
+        <header className="masthead">
           <button className="hn-back" onClick={onBack}>← {chapter.title}</button>
-          <span className="hn-kicker">Chapter {String(chapter.num).padStart(2, '0')}</span>
-          <h2 className="hn-h2">{topic.num}. {topic.title}</h2>
-        </div>
-      </header>
+          <p className="kicker">{unit?.title || 'Economics'} · Chapter {String(chapter.num).padStart(2, '0')}</p>
+          <h1 className="title">{topic.num}. {topic.title}</h1>
+          <p className="subtitle">{chapter.desc}</p>
+        </header>
 
-      <Tabs tabs={TABS} value={tab} onChange={setTab} />
-
-      {tab === 'notes' && (
-        <div className="hn-stack">
-          <div className="ec-modebar">
-            <div className="ec-switch" role="tablist" aria-label="Notes mode">
-              <button className={mode === 'interactive' ? 'on' : ''} onClick={() => setMode('interactive')}>Interactive</button>
-              <button className={mode === 'classic' ? 'on' : ''} onClick={() => setMode('classic')}>Classic notes</button>
-            </div>
-            {mode === 'interactive' && activities > 0 && (
-              <span className="hn-meter">{doneCount}/{activities} activities done</span>
-            )}
+        {(allTopics || []).length > 1 && (
+          <div className="topic-select-wrap">
+            <svg className="ico topic-select-ic" aria-hidden="true"><use href="#ec-i-book-open" /></svg>
+            <select className="topic-select" value={topic.id} onChange={e => onOpenTopic && onOpenTopic(e.target.value)}>
+              {allTopics.map(t => <option key={t.id} value={t.id}>{t.num} · {t.title}</option>)}
+            </select>
+            <svg className="ico topic-select-chevron" aria-hidden="true"><use href="#ec-i-chevron-down" /></svg>
           </div>
+        )}
 
-          {mode === 'interactive' ? (
-            loading ? <p className="muted-empty">Loading interactive notes…</p>
-              : <InxRenderer topic={topic} data={inx} />
-          ) : (
-            <div className="ec-classic ec-notes" ref={classicRef} dangerouslySetInnerHTML={{ __html: sanitizeRich(topic.notesHtml) }} />
-          )}
+        <EconTabs tabs={TABS} value={tab} onChange={setTab} />
 
-          <footer className="hn-topicnav">
-            <button className="hn-btn ghost" disabled={!hasPrev} onClick={onPrev}>← Previous topic</button>
-            <button className="hn-btn ghost" onClick={() => { markTopicDone(topic.id); setSt(topicState(topic.id)) }}>Mark as done</button>
-            <button className="hn-btn" disabled={!hasNext} onClick={onNext}>Next topic →</button>
-          </footer>
-        </div>
-      )}
+        {tab === 'notes' && (
+          <>
+            <div className="ec-modebar">
+              <div className="ec-switch" role="tablist" aria-label="Notes mode">
+                <button className={mode === 'interactive' ? 'on' : ''} onClick={() => setMode('interactive')}>Interactive</button>
+                <button className={mode === 'classic' ? 'on' : ''} onClick={() => setMode('classic')}>Classic notes</button>
+              </div>
+              {mode === 'interactive' && activities > 0 && (
+                <span className="hn-meter">{doneCount}/{activities} activities done</span>
+              )}
+            </div>
 
-      {tab === 'ncert' && (
-        <div className="hn-stack">
-          <section className="hn-card">
-            <h3 className="hn-h3">{topic.ncert?.label || chapter.ncert?.label || 'Marked NCERT'}</h3>
-            <p className="hn-note">Opens the marked NCERT chapter at this topic's page.</p>
+            {mode === 'interactive' ? (
+              loading ? <p className="muted-empty">Loading interactive notes…</p>
+                : <InxRenderer topic={topic} data={inx} />
+            ) : (
+              <div ref={classicRef} dangerouslySetInnerHTML={{ __html: sanitizeRich(topic.notesHtml) }} />
+            )}
+
+            <footer className="hn-topicnav">
+              <button className="hn-btn ghost" disabled={!hasPrev} onClick={onPrev}>← Previous topic</button>
+              <button className="hn-btn ghost" onClick={() => { markTopicDone(topic.id); setSt(topicState(topic.id)) }}>Mark as done</button>
+              <button className="hn-btn" disabled={!hasNext} onClick={onNext}>Next topic →</button>
+            </footer>
+          </>
+        )}
+
+        {tab === 'ncert' && (
+          <section>
+            <h2 className="h2"><svg className="ico ico-lg" aria-hidden="true"><use href="#ec-i-book-open" /></svg> {topic.ncert?.label || chapter.ncert?.label || 'Marked NCERT'}</h2>
             <PdfFrame src={topic.ncert?.iframeSrc || topic.ncert?.href || chapter.ncert?.iframeSrc} title={topic.ncert?.label} label="The marked NCERT PDF for this topic" />
           </section>
-        </div>
-      )}
+        )}
 
-      {tab === 'practice' && <EconPractice topic={topic} chapter={chapter} />}
+        {tab === 'practice' && <EconPractice topic={topic} chapter={chapter} />}
+      </div>
     </div>
   )
 }

@@ -140,11 +140,6 @@ export default function EconNotes({ record }) {
 
         {route.chapterId && !route.topicId && chapter && (
           <>
-            <nav className="hn-crumb">
-              <button onClick={() => setRoute({ chapterId: null, topicId: null })}>Economics</button>
-              <span>›</span><span>{curUnit?.title}</span>
-              <span>›</span><b>{chapter.title}</b>
-            </nav>
             <EconChapter chapter={chapter} index={index} onOpenTopic={id => openTopic(route.chapterId, id)}
               onBack={() => setRoute({ chapterId: null, topicId: null })}
               onStart={() => chapter.topics[0] && openTopic(route.chapterId, chapter.topics[0].id)} />
@@ -153,13 +148,9 @@ export default function EconNotes({ record }) {
 
         {currentTopic && (
           <>
-            <nav className="hn-crumb">
-              <button onClick={() => setRoute({ chapterId: null, topicId: null })}>Economics</button>
-              <span>›</span>
-              <button onClick={() => setRoute({ chapterId: route.chapterId, topicId: null })}>{chapter.title}</button>
-              <span>›</span><b>{currentTopic.title}</b>
-            </nav>
             <EconTopic chapter={chapter} topic={currentTopic}
+              unit={curUnit} allTopics={chapter.topics}
+              onOpenTopic={id => openTopic(route.chapterId, id)}
               onBack={() => setRoute({ chapterId: route.chapterId, topicId: null })}
               onPrev={goPrev} onNext={goNext} hasPrev={pos > 0} hasNext={pos >= 0 && pos < flat.length - 1} />
           </>

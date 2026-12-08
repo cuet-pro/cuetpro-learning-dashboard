@@ -1,12 +1,12 @@
 import { useState } from 'react'
-import { Tabs } from '../history/ui'
+import EconTabs from './EconTabs'
 import { sanitizeRich } from '../../lib/econNotes'
 import PdfFrame from './PdfFrame'
 
 const TABS = [
-  { id: 'pattern', label: 'Pattern breakdown' },
-  { id: 'chapters', label: 'Chapters' },
-  { id: 'syllabus', label: 'Syllabus' },
+  { id: 'pattern', label: 'Pattern breakdown', icon: 'target' },
+  { id: 'chapters', label: 'Chapters', icon: 'grid' },
+  { id: 'syllabus', label: 'Syllabus', icon: 'book-open' },
 ]
 
 const TONE = { pos: 'up', neg: 'down' }
@@ -26,7 +26,7 @@ export default function EconOverview({ index, onOpenChapter, onStart }) {
         </div>
       </header>
 
-      <Tabs tabs={TABS} value={tab} onChange={setTab} />
+      <EconTabs tabs={TABS} value={tab} onChange={setTab} />
 
       {tab === 'pattern' && (
         <div className="hn-stack">

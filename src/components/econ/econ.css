@@ -311,3 +311,23 @@
 .ec-cheat .cs-sheet { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
 .ec-cheat .cs-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; }
 .ec-cheat .cs-head .hn-h2 { margin: 4px 0 2px; }
+
+/* portal page rhythm inside the dashboard frame */
+.ec-wrap { max-width: 880px; padding: 4px 0 48px; }
+.ec-notes .hn-back {
+  display: inline-flex; align-items: center; gap: 6px; margin-bottom: 10px;
+  background: none; border: 0; padding: 0; cursor: pointer;
+  font: 600 12.5px var(--font-head); color: var(--ink-3);
+}
+.ec-notes .hn-back:hover { color: var(--ink); }
+.ec-notes .masthead .title { margin: 2px 0 6px; }
+.ec-notes .content-tabbar { margin: 6px 0 20px; }
+.ec-notes .ec-modebar { margin: 4px 0 16px; }
+.ec-cheat-sheet { background: none; border: 0; padding: 0; }
+.ec-cheat .hn-pills { margin-bottom: 2px; }
+.ec-notes .hy-row { cursor: pointer; width: 100%; text-align: left; font: inherit; color: inherit; }
+.ec-notes .hy-row:hover { border-color: color-mix(in srgb, var(--primary) 45%, transparent); }
+.ec-notes .tips-list { list-style: none; margin: 0 0 22px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.ec-notes .tips-list li { display: flex; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 0.9rem; }
+.ec-notes .tips-list .tip-body { flex: 1; min-width: 0; }
+.ec-notes .tips-list b { color: var(--ink); }

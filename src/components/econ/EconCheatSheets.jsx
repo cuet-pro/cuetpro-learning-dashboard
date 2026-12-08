@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { loadEconChapter, loadEconIndex, markSheetOpened, sanitizeRich } from '../../lib/econNotes'
 import './econ.css'
 import './economics-notes.css'
@@ -9,6 +9,7 @@ export default function EconCheatSheets() {
   const [unit, setUnit] = useState(null)
   const [chapterId, setChapterId] = useState(null)
   const [chapter, setChapter] = useState(null)
+  const sheetRef = useRef(null)
 
   useEffect(() => { loadEconIndex().then(i => { setIndex(i); setUnit(i.units[0].id); setChapterId(i.units[0].chapterIds[0]) }) }, [])
   useEffect(() => {
@@ -17,6 +18,17 @@ export default function EconCheatSheets() {
     loadEconChapter(chapterId).then(c => { if (alive) { setChapter(c); markSheetOpened(chapterId) } })
     return () => { alive = false }
   }, [chapterId])
+
+  /* the JSON ships the portal's own Download PDF button — wire it */
+  useEffect(() => {
+    const root = sheetRef.current
+    if (!root) return
+    const btn = root.querySelector('#cheatPdfBtn, .cheat-pdf-btn')
+    if (!btn) return
+    const onClick = () => window.print()
+    btn.addEventListener('click', onClick)
+    return () => btn.removeEventListener('click', onClick)
+  }, [chapter])
 
   if (!index) return <p className="muted-empty">Loading cheat sheets…</p>
 
@@ -44,17 +56,8 @@ export default function EconCheatSheets() {
       </div>
 
       {chapter && (
-        <section className="cs-sheet" id="ec-cheat-sheet">
-          <header className="cs-head">
-            <div>
-              <span className="hn-kicker">Last-minute revision</span>
-              <h2 className="hn-h2">Cheat sheet and mnemonics</h2>
-              <p className="hn-note">{chapter.title}</p>
-            </div>
-            <button className="hn-btn ghost" onClick={() => window.print()}>Download PDF</button>
-          </header>
-          <div className="ec-classic cs-doc ec-notes" dangerouslySetInnerHTML={{ __html: sanitizeRich(chapter.cheatSheetHtml) }} />
-        </section>
+        <section className="ec-notes ec-cheat-sheet" ref={sheetRef}
+          dangerouslySetInnerHTML={{ __html: sanitizeRich(chapter.cheatSheetHtml) }} />
       )}
     </div>
   )

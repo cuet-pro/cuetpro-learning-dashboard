@@ -1,10 +1,11 @@
 import { useState } from 'react'
-import { Tabs } from '../history/ui'
+import EconTabs from './EconTabs'
 import PdfFrame from './PdfFrame'
+import EconSprite from './EconSprite'
 
 const TABS = [
-  { id: 'breakdown', label: 'Breakdown' },
-  { id: 'ncert', label: 'Marked NCERT' },
+  { id: 'breakdown', label: 'Breakdown', icon: 'grid' },
+  { id: 'ncert', label: 'Marked NCERT', icon: 'highlighter' },
 ]
 
 function chapterStats(ch) {
@@ -15,11 +16,12 @@ function chapterStats(ch) {
     }
   }
   const vals = Object.values(years)
-  if (!vals.length) return { avg: null, qpy: null }
-  const qpy = vals.reduce((a, b) => a + b, 0) / vals.length
-  return { avg: Math.round(qpy), qpy: Math.round(qpy) }
+  if (!vals.length) return { avg: null }
+  return { avg: Math.round(vals.reduce((a, b) => a + b, 0) / vals.length) }
 }
 
+/* Markup follows the portal's chapter breakdown (overview-stats / hy-list), so the
+   ported stylesheet — including the tier gradients — applies unchanged. */
 export default function EconChapter({ chapter, index, onOpenTopic, onBack, onStart }) {
   const [tab, setTab] = useState('breakdown')
   const { avg } = chapterStats(chapter)
@@ -29,78 +31,86 @@ export default function EconChapter({ chapter, index, onOpenTopic, onBack, onSta
   const ranked = [...chapter.topics].sort((a, b) => (b.frequency || 0) - (a.frequency || 0))
 
   return (
-    <div className="hn-page">
-      <header className="hn-page-head">
-        <div>
+    <div className="hn-page ec-notes">
+      <EconSprite />
+      <div className="wrap ec-wrap">
+        <header className="masthead">
           <button className="hn-back" onClick={onBack}>← Economics notes</button>
-          <span className="hn-kicker">Chapter {String(chapter.num).padStart(2, '0')}</span>
-          <h2 className="hn-h2">{chapter.title}</h2>
-          <p className="hn-lede">{chapter.desc}</p>
-        </div>
-        <button className="hn-btn" onClick={onStart}>Start first topic →</button>
-      </header>
+          <p className="kicker">Chapter {String(chapter.num).padStart(2, '0')} · {labels[tier] || 'Breakdown'}</p>
+          <h1 className="title">{chapter.title}</h1>
+          <p className="subtitle">{chapter.desc}</p>
+        </header>
 
-      <Tabs tabs={TABS} value={tab} onChange={setTab} />
+        <EconTabs tabs={TABS} value={tab} onChange={setTab} />
 
-      {tab === 'breakdown' && (
-        <div className="hn-stack">
-          <p className="hn-note">Weightage and average questions/year are computed from real CUET Economics papers we have on file (2022, 2023, 2025 and 2026 — 44 shift papers, 2024 not yet available); tips and difficulty notes below remain our own editorial judgement. Not official NTA statistics.</p>
+        {tab === 'breakdown' && (
+          <>
+            <p className="disclaimer-note">
+              Weightage and average questions/year are computed from real CUET Economics papers we have on file (2022, 2023, 2025 and 2026 — 44 shift papers, 2024 not yet available); tips and difficulty notes below remain our own editorial judgement. Not official NTA statistics.
+            </p>
 
-          <div className="hn-stats">
-            <div className={'hn-stat ' + (tier || '')}>
-              <b>{avg == null ? '—' : avg}</b>
-              <span>Avg. questions / year</span>
-              <em>{tier ? (labels[tier] || tier) : 'Not yet rated'}</em>
+            <div className="overview-stats">
+              <div className={'ov-stat-card weightage' + (tier ? ' tier-' + tier : '')}>
+                <div className="osv">{tier ? (labels[tier] || tier) : 'Not yet rated'}</div>
+                <div className="osl">Average weightage</div>
+              </div>
+              <div className="ov-stat-card">
+                <div className="osv">{avg == null ? '—' : avg}</div>
+                <div className="osl">Avg. questions / year</div>
+              </div>
             </div>
-            <div className={'hn-stat ' + (tier || '')}>
-              <b>{avg == null ? '—' : `${Math.round((avg / 50) * 100)}%`}</b>
-              <span>Share of a 50-question paper</span>
-              <em>{chapter.topics.length} topics</em>
-            </div>
-          </div>
 
-          <section>
-            <h3 className="hn-h3">Topic heat map</h3>
-            <div className="hn-heat">
+            <h2 className="h2"><svg className="ico ico-lg"><use href="#ec-i-grid" /></svg> Topic heat map</h2>
+            <p className="section-lede">Topics ranked by how often CUET has actually asked them. Tap a row to open its notes.</p>
+            <div className="hy-list">
               {ranked.map((t, i) => {
-                const dots = Math.round(((t.frequency || 0) / maxFreq) * 9)
                 const ratio = (t.frequency || 0) / maxFreq
-                const cls = ratio >= 0.7 ? 'hi' : ratio >= 0.4 ? 'md' : 'lo'
+                const colour = ratio >= 0.7 ? 'var(--danger)' : ratio >= 0.4 ? 'var(--warning)' : 'var(--success)'
                 return (
-                  <button className="hn-heatrow" key={t.id} onClick={() => onOpenTopic(t.id)}>
-                    <span className="hn-rank">{String(i + 1).padStart(2, '0')}</span>
-                    <span className="hn-heat-title">{t.title}</span>
-                    <span className={'hn-dots ' + cls}>{Array.from({ length: 9 }, (_, k) => <i key={k} className={k < dots ? 'on' : ''} />)}</span>
-                    <span className="hn-freq">{t.frequency == null ? '—' : t.frequency}</span>
-                    <span className="hn-arrow">→</span>
+                  <button className="hy-row" key={t.id} onClick={() => onOpenTopic(t.id)}>
+                    <span className="hy-rank">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="hy-name">{t.title}</span>
+                    <span className="hy-bar"><i style={{ width: Math.max(4, Math.round(ratio * 100)) + '%', background: colour }} /></span>
+                    <span className="hy-val">{t.frequency == null ? '—' : t.frequency}</span>
+                    <svg className="ico ico-sm" aria-hidden="true"><use href="#ec-i-arrow-right" /></svg>
                   </button>
                 )
               })}
             </div>
-          </section>
 
-          <section>
-            <h3 className="hn-h3">Tips and tricks for this chapter</h3>
+            <h2 className="h2"><svg className="ico ico-lg"><use href="#ec-i-lightbulb" /></svg> Tips and tricks for this chapter</h2>
             {chapter.insights?.tips?.length
-              ? <ul className="hn-tips">{chapter.insights.tips.map((t, i) => <li key={i}><b>{t.title}</b><span>{t.detail}</span></li>)}</ul>
-              : <p className="hn-note">Tips &amp; tricks for this chapter are coming soon.</p>}
-          </section>
+              ? <ul className="tips-list">{chapter.insights.tips.map((t, i) => (
+                <li key={i}>
+                  <svg className="ico" aria-hidden="true"><use href="#ec-i-lightbulb" /></svg>
+                  <span className="tip-body"><b>{t.title}</b> {t.detail}</span>
+                </li>
+              ))}</ul>
+              : <p className="section-lede">Tips &amp; tricks for this chapter are coming soon.</p>}
 
-          <section>
-            <h3 className="hn-h3">Most difficult sections and questions</h3>
+            <h2 className="h2"><svg className="ico ico-lg"><use href="#ec-i-alert-triangle" /></svg> Most difficult sections and questions</h2>
             {chapter.insights?.difficult?.length
-              ? <ul className="hn-tips">{chapter.insights.difficult.map((t, i) => <li key={i}><b>{t.title}</b><span>{t.why}</span></li>)}</ul>
-              : <p className="hn-note">Coming soon for this chapter.</p>}
-          </section>
-        </div>
-      )}
+              ? <ul className="tips-list">{chapter.insights.difficult.map((t, i) => (
+                <li key={i}>
+                  <svg className="ico" aria-hidden="true"><use href="#ec-i-alert-triangle" /></svg>
+                  <span className="tip-body"><b>{t.title}</b> {t.why}</span>
+                </li>
+              ))}</ul>
+              : <p className="section-lede">Coming soon for this chapter.</p>}
 
-      {tab === 'ncert' && (
-        <section className="hn-card">
-          <h3 className="hn-h3">{chapter.ncert?.label || 'Marked NCERT'}</h3>
-          <PdfFrame src={chapter.ncert?.iframeSrc || chapter.ncert?.href} title={chapter.ncert?.label} label="The marked NCERT chapter PDF" />
-        </section>
-      )}
+            <button className="letsgo-btn" onClick={onStart}>
+              Start first topic <svg className="ico" aria-hidden="true"><use href="#ec-i-arrow-right" /></svg>
+            </button>
+          </>
+        )}
+
+        {tab === 'ncert' && (
+          <section>
+            <h2 className="h2"><svg className="ico ico-lg"><use href="#ec-i-book-open" /></svg> {chapter.ncert?.label || 'Marked NCERT'}</h2>
+            <PdfFrame src={chapter.ncert?.iframeSrc || chapter.ncert?.href} title={chapter.ncert?.label} label="The marked NCERT chapter PDF" />
+          </section>
+        )}
+      </div>
     </div>
   )
 }
