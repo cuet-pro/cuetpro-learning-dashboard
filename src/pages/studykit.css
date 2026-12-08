@@ -133,8 +133,11 @@
 
 /* the flip card — the back sits in normal flow so the card grows to fit
    long answers (word lists, multi-line rules) instead of clipping them */
-.fc-card { perspective: 1200px; width: 100%; max-width: 640px; margin: 0 auto; min-height: 320px; cursor: pointer; }
-.fc-inner { position: relative; width: 100%; height: auto; min-height: inherit; transition: transform .5s cubic-bezier(.2, .7, .3, 1); transform-style: preserve-3d; }
+.fc-card {
+  perspective: 1200px; width: 100%; max-width: 640px; margin: 0 auto;
+  height: 380px; min-height: 380px; cursor: pointer;
+}
+.fc-inner { position: relative; width: 100%; height: 100%; transition: transform .5s cubic-bezier(.2, .7, .3, 1); transform-style: preserve-3d; }
 .fc-card.flip .fc-inner { transform: rotateY(180deg); }
 .fc-face {
   position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
@@ -159,12 +162,20 @@
   margin-top: 2px;
 }
 .fc-front .hint { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: rgba(255, 255, 255, 0.78); }
-.fc-back { position: relative; inset: auto; background: var(--surface); border: 1px solid var(--border); transform: rotateY(180deg); align-items: flex-start; gap: 14px; }
+.fc-back {
+  position: absolute; inset: 0; background: var(--surface); border: 1px solid var(--border);
+  transform: rotateY(180deg); align-items: center; justify-content: center; gap: 12px; text-align: center;
+}
 .fc-back .tag { color: var(--primary); background: var(--primary-soft); }
-.fc-back .a { flex: 1; min-height: 0; width: 100%; font-size: 15.5px; line-height: 1.7; color: var(--text); white-space: pre-wrap; padding-right: 4px; }
+.fc-back .a {
+  flex: 0 1 auto; min-height: 0; max-height: 100%; width: 100%; overflow-y: auto;
+  font-size: 15.5px; line-height: 1.7; color: var(--text); white-space: pre-wrap;
+  padding: 0 6px; text-align: center; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 2px;
+}
 /* the answer line is stored as **answer** — bold and a step larger, the
    explanation under it stays normal text so the two are easy to tell apart */
-.fc-back .a strong { display: block; font-size: 19px; font-weight: 800; line-height: 1.45; color: var(--text); margin-bottom: 7px; }
+.fc-back .a strong { display: block; font-size: 19px; font-weight: 800; line-height: 1.45; color: var(--text); margin-bottom: 6px; text-align: center; }
 .fc-back .a.muted { color: var(--text-muted); }
 .fc-back .hint { font-size: 11.5px; color: var(--text-muted); }
 
@@ -282,7 +293,7 @@
 .fc-done p { font-size: 14px; color: var(--text-secondary); margin: 6px 0 18px; }
 
 @media (max-width: 620px) {
-  .fc-card { min-height: 300px; }
+  .fc-card { height: 340px; min-height: 340px; }
   .fc-front .q { font-size: 18px; }
   .fc-front .q-word { font-size: 30px; }
 }

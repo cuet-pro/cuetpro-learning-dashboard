@@ -87,7 +87,8 @@ export default function StudyKit({ onNavigate }) {
     const fromUrl = p.get('subject')
     if (fromUrl && (STREAMS[profile.stream] || []).includes(fromUrl)) return fromUrl
     const dl = notesDeepLink()
-    return (dl && (STREAMS[profile.stream] || []).includes(dl.subject)) ? dl.subject : 'all'
+    if (dl && (STREAMS[profile.stream] || []).includes(dl.subject)) return dl.subject
+    return (STREAMS[profile.stream] || [])[0] || 'all'
   })
   const [selected, setSelected] = useState(() => {
     const tool = takeStudyKitTool()
@@ -235,7 +236,6 @@ export default function StudyKit({ onNavigate }) {
 
       {/* Subject pills — single scrolling line */}
       <div className="sk-pillsline">
-        <button className={'subj-pill' + (subject === 'all' ? ' on' : '')} onClick={() => setSubject('all')}>All subjects</button>
         {STREAMS[stream].map(s => (
           <button key={s} className={'subj-pill' + (subject === s ? ' on' : '')} onClick={() => setSubject(s)}>{s}</button>
         ))}
