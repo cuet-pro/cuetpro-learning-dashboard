@@ -94,7 +94,8 @@ export function flatEconTopics(index) {
 /* Sanitiser: notes/cheat-sheet HTML contains <strong>, tables, and inline SVG
    (chain diagrams, circular flow). Allow a fixed tag list, strip everything else
    and any on* handler. */
-const OK = new Set(['strong', 'b', 'em', 'i', 'br', 'span', 'div', 'p', 'ul', 'ol', 'li', 'sub', 'sup',
+const OK = new Set(['h1', 'section', 'article', 'header', 'footer', 'nav', 'aside', 'main', 'a', 'button',
+  'select', 'option', 'label', 'input', 'hr', 'strong', 'b', 'em', 'i', 'br', 'span', 'div', 'p', 'ul', 'ol', 'li', 'sub', 'sup',
   'table', 'thead', 'tbody', 'tr', 'th', 'td', 'caption', 'details', 'summary', 'code', 'pre', 'small',
   'h2', 'h3', 'h4', 'h5', 'blockquote', 'figure', 'figcaption', 'img', 'hr',
   'svg', 'g', 'path', 'circle', 'rect', 'line', 'polyline', 'polygon', 'text', 'tspan', 'defs',
