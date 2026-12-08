@@ -87,7 +87,7 @@ export default function EconTopic({ chapter, topic, onBack, onPrev, onNext, hasP
       <header className="hn-page-head">
         <div>
           <button className="hn-back" onClick={onBack}>← {chapter.title}</button>
-          <span className="hn-kicker">{chapter.title}</span>
+          <span className="hn-kicker">Chapter {String(chapter.num).padStart(2, '0')}</span>
           <h2 className="hn-h2">{topic.num}. {topic.title}</h2>
         </div>
       </header>
