@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Layers, BookOpen, Highlighter } from 'lucide-react'
 import { loadEconChapter, loadEconIndex, markSheetOpened, sanitizeRich } from '../../lib/econNotes'
+import { writeNotesProgress } from '../../lib/notesProgress'
 import './econ.css'
 import './economics-notes.css'
 
@@ -33,6 +34,9 @@ export default function EconCheatSheets() {
   const [chapterId, setChapterId] = useState(null)
   const [chapter, setChapter] = useState(null)
   const sheetRef = useRef(null)
+
+  /* remember Economics as the last-read subject so ?tab= deep links reopen here */
+  useEffect(() => { writeNotesProgress('Economics', { tool: 'cheats', ts: Date.now() }) }, [])
 
   useEffect(() => {
     loadEconIndex().then(i => {
