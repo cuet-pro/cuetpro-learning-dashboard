@@ -424,5 +424,5 @@
 }
 
 /* active tab: white pill + green label (matches "pill + green active") */
-.ec-tabs button.on { color: var(--primary); }
-.ec-tabs button.on svg { color: var(--primary); }
+.ec-tabs.an-tabs button.on { color: var(--primary); }
+.ec-tabs.an-tabs button.on svg { color: var(--primary); }
