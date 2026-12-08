@@ -422,3 +422,7 @@
 @media (max-width: 640px) {
   .ec-tabstrips { gap: 6px; }
 }
+
+/* active tab: white pill + green label (matches "pill + green active") */
+.ec-tabs button.on { color: var(--primary); }
+.ec-tabs button.on svg { color: var(--primary); }
