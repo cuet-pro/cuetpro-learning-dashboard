@@ -503,3 +503,21 @@
   color: var(--primary); border-color: color-mix(in srgb, var(--primary) 35%, transparent);
   background: color-mix(in srgb, var(--primary) 10%, transparent);
 }
+
+/* chapter rows: readable by default (only the number stays muted),
+   the active row is the one that turns green + bold */
+.ec-tree .ec-topic-btn,
+.ec-tree .ec-cheat-row {
+  color: var(--text); font-weight: 500; font-size: 12.5px;
+}
+.ec-tree .ec-topic-btn:hover,
+.ec-tree .ec-cheat-row:hover { color: var(--primary); background: color-mix(in srgb, var(--primary) 7%, transparent); }
+.ec-tree .ec-topic-btn.active,
+.ec-tree .ec-cheat-row.active {
+  color: var(--primary); font-weight: 700;
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+}
+.ec-tree .ec-t-num { color: var(--text-muted); font-weight: 600; }
+.ec-tree .ec-topic-btn.active .ec-t-num,
+.ec-tree .ec-cheat-row.active .ec-t-num { color: color-mix(in srgb, var(--primary) 75%, var(--text-muted)); }
+.ec-tree .ec-cheat-row-t { color: inherit; }
