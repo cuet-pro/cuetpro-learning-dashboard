@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import EconTabs from './EconTabs'
 import PdfFrame from './PdfFrame'
-import EconSprite from './EconSprite'
+import { LayoutGrid, Lightbulb, AlertTriangle, BookOpen, ArrowRight } from 'lucide-react'
 
 const TABS = [
   { id: 'breakdown', label: 'Breakdown', icon: 'grid' },
@@ -32,8 +32,7 @@ export default function EconChapter({ chapter, index, onOpenTopic, onBack, onSta
 
   return (
     <div className="hn-page ec-notes">
-      <EconSprite />
-      <div className="wrap ec-wrap">
+            <div className="wrap ec-wrap">
         <header className="masthead">
           <button className="hn-back" onClick={onBack}>← Economics notes</button>
           <p className="kicker">Chapter {String(chapter.num).padStart(2, '0')} · {labels[tier] || 'Breakdown'}</p>
@@ -60,7 +59,7 @@ export default function EconChapter({ chapter, index, onOpenTopic, onBack, onSta
               </div>
             </div>
 
-            <h2 className="h2"><svg className="ico ico-lg"><use href="#ec-i-grid" /></svg> Topic heat map</h2>
+            <h2 className="h2"><LayoutGrid size={20} strokeWidth={2} /> Topic heat map</h2>
             <p className="section-lede">Topics ranked by how often CUET has actually asked them. Tap a row to open its notes.</p>
             <div className="hy-list">
               {ranked.map((t, i) => {
@@ -72,41 +71,41 @@ export default function EconChapter({ chapter, index, onOpenTopic, onBack, onSta
                     <span className="hy-name">{t.title}</span>
                     <span className="hy-bar"><i style={{ width: Math.max(4, Math.round(ratio * 100)) + '%', background: colour }} /></span>
                     <span className="hy-val">{t.frequency == null ? '—' : t.frequency}</span>
-                    <svg className="ico ico-sm" aria-hidden="true"><use href="#ec-i-arrow-right" /></svg>
+                    <ArrowRight size={15} strokeWidth={2} />
                   </button>
                 )
               })}
             </div>
 
-            <h2 className="h2"><svg className="ico ico-lg"><use href="#ec-i-lightbulb" /></svg> Tips and tricks for this chapter</h2>
+            <h2 className="h2"><Lightbulb size={20} strokeWidth={2} /> Tips and tricks for this chapter</h2>
             {chapter.insights?.tips?.length
               ? <ul className="tips-list">{chapter.insights.tips.map((t, i) => (
                 <li key={i}>
-                  <svg className="ico" aria-hidden="true"><use href="#ec-i-lightbulb" /></svg>
+                  <Lightbulb size={16} strokeWidth={2} />
                   <span className="tip-body"><b>{t.title}</b> {t.detail}</span>
                 </li>
               ))}</ul>
               : <p className="section-lede">Tips &amp; tricks for this chapter are coming soon.</p>}
 
-            <h2 className="h2"><svg className="ico ico-lg"><use href="#ec-i-alert-triangle" /></svg> Most difficult sections and questions</h2>
+            <h2 className="h2"><AlertTriangle size={20} strokeWidth={2} /> Most difficult sections and questions</h2>
             {chapter.insights?.difficult?.length
               ? <ul className="tips-list">{chapter.insights.difficult.map((t, i) => (
                 <li key={i}>
-                  <svg className="ico" aria-hidden="true"><use href="#ec-i-alert-triangle" /></svg>
+                  <AlertTriangle size={16} strokeWidth={2} />
                   <span className="tip-body"><b>{t.title}</b> {t.why}</span>
                 </li>
               ))}</ul>
               : <p className="section-lede">Coming soon for this chapter.</p>}
 
             <button className="letsgo-btn" onClick={onStart}>
-              Start first topic <svg className="ico" aria-hidden="true"><use href="#ec-i-arrow-right" /></svg>
+              Start first topic
             </button>
           </>
         )}
 
         {tab === 'ncert' && (
           <section>
-            <h2 className="h2"><svg className="ico ico-lg"><use href="#ec-i-book-open" /></svg> {chapter.ncert?.label || 'Marked NCERT'}</h2>
+            <h2 className="h2"><BookOpen size={20} strokeWidth={2} /> {chapter.ncert?.label || 'Marked NCERT'}</h2>
             <PdfFrame src={chapter.ncert?.iframeSrc || chapter.ncert?.href} title={chapter.ncert?.label} label="The marked NCERT chapter PDF" />
           </section>
         )}

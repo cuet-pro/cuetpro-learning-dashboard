@@ -331,3 +331,81 @@
 .ec-notes .tips-list li { display: flex; gap: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 0.9rem; }
 .ec-notes .tips-list .tip-body { flex: 1; min-width: 0; }
 .ec-notes .tips-list b { color: var(--text); }
+
+/* ── overview: exam facts (3 on mobile, 6 on desktop) ─────────────── */
+.ec-facts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 1100px) { .ec-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .ec-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ec-fact {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 12px 10px; display: flex; flex-direction: column; gap: 3px; text-align: center;
+}
+.ec-fact b { font: 700 18px/1.15 var(--font-display); color: var(--text); }
+.ec-fact span { font: 500 11px/1.3 var(--font-body); color: var(--text-muted); }
+.ec-fact.up b { color: var(--success); }
+.ec-fact.down b { color: var(--error); }
+
+/* ── difficulty trend rows ────────────────────────────────────────── */
+.ec-trends { display: flex; flex-direction: column; gap: 12px; margin: 6px 0 4px; }
+.ec-trend { display: grid; grid-template-columns: 52px minmax(0, 1fr) 96px; gap: 12px; align-items: center; min-height: 26px; }
+.ec-trend-y { font: 600 13px var(--font-display); color: var(--text-secondary); }
+.ec-trend-bar { display: flex; height: 16px; border-radius: 20px; overflow: hidden; background: var(--border); }
+.ec-trend-bar i { display: block; height: 100%; }
+.ec-trend-bar .e, .hn-legend i.e { background: var(--success); }
+.ec-trend-bar .m, .hn-legend i.m { background: var(--warning); }
+.ec-trend-bar .h, .hn-legend i.h { background: var(--error); }
+.ec-trend-v { font: 600 12.5px var(--font-body); color: var(--text-secondary); text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) {
+  .ec-trend { grid-template-columns: 44px minmax(0, 1fr); row-gap: 4px; }
+  .ec-trend-v { grid-column: 2; text-align: left; font-size: 12px; }
+}
+
+/* ── chart labels ─────────────────────────────────────────────────── */
+.ec-point-lbl { font-size: 9.5px; font-weight: 600; fill: var(--text-secondary); }
+.ec-scorenotes { margin-top: 10px; }
+.ec-scorenotes li { margin-bottom: 6px; }
+
+/* ── chapters tab: card grid ──────────────────────────────────────── */
+.ec-chgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
+@media (max-width: 900px) { .ec-chgrid { grid-template-columns: minmax(0, 1fr); } }
+.ec-chcard {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 10px 12px; transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+.ec-chcard:hover { border-color: color-mix(in srgb, var(--primary) 45%, var(--border)); box-shadow: 0 4px 14px rgba(14,27,48,.07); }
+.ec-chcard:focus-within { outline: 2px solid color-mix(in srgb, var(--primary) 55%, transparent); outline-offset: 2px; }
+.ec-chcard-main {
+  flex: 1; min-width: 0; display: flex; gap: 10px; align-items: flex-start;
+  background: none; border: 0; padding: 0; cursor: pointer; text-align: left; color: inherit;
+}
+.ec-chnum { font: 600 11.5px var(--font-mono, monospace); color: var(--text-muted); padding-top: 2px; }
+.ec-chtext { display: flex; flex-direction: column; gap: 5px; align-items: flex-start; min-width: 0; }
+.ec-chtitle { font: 600 13.5px/1.35 var(--font-body); color: var(--text); }
+.ec-chstart {
+  flex: none; display: inline-flex; align-items: center; gap: 5px;
+  background: var(--primary-soft); color: var(--primary);
+  border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+  border-radius: 9px; padding: 7px 11px; cursor: pointer;
+  font: 700 12px var(--font-display); white-space: nowrap;
+}
+.ec-chstart:hover { background: var(--primary); color: #fff; }
+@media (max-width: 640px) {
+  .ec-chcard { flex-direction: column; align-items: stretch; }
+  .ec-chstart { width: 100%; justify-content: center; }
+}
+
+/* ── tabs: sticky, horizontally scrollable (Analysis .an-tabs look) ─ */
+.ec-tabs { position: sticky; top: 0; z-index: 15; width: fit-content; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.ec-tabs::-webkit-scrollbar { display: none; }
+.ec-tabs button svg { flex: none; }
+
+/* ── pdf block ────────────────────────────────────────────────────── */
+.ec-pdf { display: flex; flex-direction: column; gap: 10px; }
+.ec-pdf-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.ec-pdf-empty {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+  background: var(--surface); border: 1px dashed var(--border); border-radius: 12px; padding: 14px 16px;
+  color: var(--text-secondary);
+}
+.ec-pdf-empty p { margin: 0; font-size: 13px; line-height: 1.55; }

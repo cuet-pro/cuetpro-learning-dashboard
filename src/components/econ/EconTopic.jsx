@@ -4,7 +4,7 @@ import { loadInx, markTopicDone, patchTopic, sanitizeRich, topicState } from '..
 import InxRenderer from './InxRenderer'
 import EconPractice from './EconPractice'
 import PdfFrame from './PdfFrame'
-import EconSprite from './EconSprite'
+import { BookOpen, ChevronDown } from 'lucide-react'
 
 const TABS = [
   { id: 'notes', label: 'Notes', icon: 'book-open' },
@@ -85,8 +85,7 @@ export default function EconTopic({ chapter, topic, unit, allTopics, onBack, onO
 
   return (
     <div className="hn-page ec-notes">
-      <EconSprite />
-      <div className="wrap ec-wrap">
+            <div className="wrap ec-wrap">
         <header className="masthead">
           <button className="hn-back" onClick={onBack}>← {chapter.title}</button>
           <p className="kicker">{unit?.title || 'Economics'} · Chapter {String(chapter.num).padStart(2, '0')}</p>
@@ -96,11 +95,11 @@ export default function EconTopic({ chapter, topic, unit, allTopics, onBack, onO
 
         {(allTopics || []).length > 1 && (
           <div className="topic-select-wrap">
-            <svg className="ico topic-select-ic" aria-hidden="true"><use href="#ec-i-book-open" /></svg>
+            <BookOpen size={15} strokeWidth={2} className="topic-select-ic" />
             <select className="topic-select" value={topic.id} onChange={e => onOpenTopic && onOpenTopic(e.target.value)}>
               {allTopics.map(t => <option key={t.id} value={t.id}>{t.num} · {t.title}</option>)}
             </select>
-            <svg className="ico topic-select-chevron" aria-hidden="true"><use href="#ec-i-chevron-down" /></svg>
+            <ChevronDown size={16} strokeWidth={2} className="topic-select-chevron" />
           </div>
         )}
 
@@ -135,7 +134,7 @@ export default function EconTopic({ chapter, topic, unit, allTopics, onBack, onO
 
         {tab === 'ncert' && (
           <section>
-            <h2 className="h2"><svg className="ico ico-lg" aria-hidden="true"><use href="#ec-i-book-open" /></svg> {topic.ncert?.label || chapter.ncert?.label || 'Marked NCERT'}</h2>
+            <h2 className="h2"><BookOpen size={20} strokeWidth={2} /> {topic.ncert?.label || chapter.ncert?.label || 'Marked NCERT'}</h2>
             <PdfFrame src={topic.ncert?.iframeSrc || topic.ncert?.href || chapter.ncert?.iframeSrc} title={topic.ncert?.label} label="The marked NCERT PDF for this topic" />
           </section>
         )}
