@@ -46,7 +46,14 @@ export default function EconCheatSheets() {
     if (!root) return
     const btn = root.querySelector('#cheatPdfBtn, .cheat-pdf-btn')
     if (!btn) return
-    const onClick = () => window.print()
+    const onClick = () => {
+      /* print every collapsible open, then restore */
+      const closed = [...root.querySelectorAll('details:not([open])')]
+      closed.forEach(d => { d.open = true })
+      const restore = () => { closed.forEach(d => { d.open = false }); window.removeEventListener('afterprint', restore) }
+      window.addEventListener('afterprint', restore)
+      window.print()
+    }
     btn.addEventListener('click', onClick)
     return () => btn.removeEventListener('click', onClick)
   }, [chapter])
@@ -144,7 +151,7 @@ export default function EconCheatSheets() {
           </p>
         )}
         {chapter && (
-          <section className="ec-notes ec-cheat-sheet" ref={sheetRef}
+          <section className="ec-notes ec-cheat-sheet ec-printable" ref={sheetRef}
             dangerouslySetInnerHTML={{ __html: sanitizeRich(chapter.cheatSheetHtml) }} />
         )}
       </main>

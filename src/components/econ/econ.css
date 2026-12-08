@@ -521,3 +521,38 @@
 .ec-tree .ec-topic-btn.active .ec-t-num,
 .ec-tree .ec-cheat-row.active .ec-t-num { color: color-mix(in srgb, var(--primary) 75%, var(--text-muted)); }
 .ec-tree .ec-cheat-row-t { color: inherit; }
+
+/* ── print: only the cheat sheet, nothing of the app chrome ───────── */
+@media print {
+  @page { size: A4 portrait; margin: 12mm; }
+  html, body { height: auto !important; overflow: visible !important; background: #fff !important; }
+  body * { visibility: hidden !important; }
+  .ec-printable, .ec-printable * { visibility: visible !important; }
+  .ec-printable {
+    position: absolute !important; left: 0 !important; top: 0 !important;
+    width: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important;
+    background: #fff !important; border: 0 !important;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .ec-printable::before {
+    content: 'CUET Pro — Economics';
+    display: block; font: 700 12pt var(--font-display); color: #1A2C49; margin: 0 0 8mm;
+  }
+  .ec-printable .cheat-pdf-btn,
+  .ec-printable .ec-cheat-crumb,
+  .ec-printable .hn-back { display: none !important; }
+  .ec-printable .wrap { max-width: none !important; padding: 0 !important; }
+  .ec-printable .masthead { margin-bottom: 6mm !important; }
+  .ec-printable .masthead .title { font-size: 22pt !important; }
+  .ec-printable .box,
+  .ec-printable .formula-pure,
+  .ec-printable table,
+  .ec-printable .number-card,
+  .ec-printable .def,
+  .ec-printable .mnemonic { break-inside: avoid; page-break-inside: avoid; }
+  .ec-printable h2.h2, .ec-printable h3, .ec-printable h4 { break-after: avoid; page-break-after: avoid; }
+  .ec-printable details > summary { list-style: none; }
+  .ec-printable details[open] > .collapsible-body { display: block !important; }
+  .ec-printable a { color: inherit; text-decoration: none; }
+  .ec-printable .table-wrap, .ec-printable table { width: 100% !important; }
+}
