@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Tabs } from '../history/ui'
+import PdfFrame from './PdfFrame'
 
 const TABS = [
   { id: 'breakdown', label: 'Breakdown' },
@@ -97,12 +98,7 @@ export default function EconChapter({ chapter, index, onOpenTopic, onBack, onSta
       {tab === 'ncert' && (
         <section className="hn-card">
           <h3 className="hn-h3">{chapter.ncert?.label || 'Marked NCERT'}</h3>
-          <div className="ps-pdf-actions">
-            {chapter.ncert?.href && <a className="hn-btn" href={chapter.ncert.href} target="_blank" rel="noreferrer">Open in new tab ↗</a>}
-          </div>
-          {chapter.ncert?.iframeSrc
-            ? <iframe className="ps-pdf" src={chapter.ncert.iframeSrc} title={chapter.ncert.label || 'NCERT'} loading="lazy" />
-            : <p className="hn-note">The marked PDF for this chapter has not been uploaded yet.</p>}
+          <PdfFrame src={chapter.ncert?.iframeSrc || chapter.ncert?.href} title={chapter.ncert?.label} label="The marked NCERT chapter PDF" />
         </section>
       )}
     </div>

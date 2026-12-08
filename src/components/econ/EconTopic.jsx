@@ -3,6 +3,7 @@ import { Tabs } from '../history/ui'
 import { loadInx, markTopicDone, patchTopic, sanitizeRich, topicState } from '../../lib/econNotes'
 import InxRenderer from './InxRenderer'
 import EconPractice from './EconPractice'
+import PdfFrame from './PdfFrame'
 
 const TABS = [
   { id: 'notes', label: 'Notes' },
@@ -125,13 +126,7 @@ export default function EconTopic({ chapter, topic, onBack, onPrev, onNext, hasP
           <section className="hn-card">
             <h3 className="hn-h3">{topic.ncert?.label || chapter.ncert?.label || 'Marked NCERT'}</h3>
             <p className="hn-note">Opens the marked NCERT chapter at this topic's page.</p>
-            <div className="ps-pdf-actions">
-              {topic.ncert?.href && <a className="hn-btn" href={topic.ncert.href} target="_blank" rel="noreferrer">Open in new tab ↗</a>}
-              {chapter.ncert?.href && <a className="hn-btn ghost" href={chapter.ncert.href} target="_blank" rel="noreferrer">Full chapter PDF</a>}
-            </div>
-            {topic.ncert?.iframeSrc
-              ? <iframe className="ps-pdf" src={topic.ncert.iframeSrc} title={topic.ncert.label || 'NCERT'} loading="lazy" />
-              : <p className="hn-note">The marked PDF for this topic has not been uploaded yet.</p>}
+            <PdfFrame src={topic.ncert?.iframeSrc || topic.ncert?.href || chapter.ncert?.iframeSrc} title={topic.ncert?.label} label="The marked NCERT PDF for this topic" />
           </section>
         </div>
       )}

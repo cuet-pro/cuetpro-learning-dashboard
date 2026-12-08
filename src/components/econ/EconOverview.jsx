@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Tabs } from '../history/ui'
 import { sanitizeRich } from '../../lib/econNotes'
+import PdfFrame from './PdfFrame'
 
 const TABS = [
   { id: 'pattern', label: 'Pattern breakdown' },
@@ -143,10 +144,7 @@ export default function EconOverview({ index, onOpenChapter, onStart }) {
           {h.syllabusPdf && (
             <section className="hn-card">
               <h3 className="hn-h3">CUET Economics syllabus 2026</h3>
-              <div className="ps-pdf-actions">
-                <a className="hn-btn" href={h.syllabusPdf} target="_blank" rel="noreferrer">Open in new tab ↗</a>
-              </div>
-              <iframe className="ps-pdf" src={h.syllabusPdf} title="CUET Economics syllabus" loading="lazy" />
+              <PdfFrame src={h.syllabusPdf} title="CUET Economics syllabus 2026" label="The CUET Economics syllabus PDF" />
             </section>
           )}
           <section>
