@@ -21,7 +21,7 @@ export default function EconTopic({ chapter, topic, onBack, onPrev, onNext, hasP
      because the HTML is injected (same behaviour as the portal). */
   useEffect(() => {
     const root = classicRef.current
-    if (!root || mode !== 'classic') return
+    if (!root || st.mode !== 'classic') return
     const cleanups = []
 
     root.querySelectorAll('.classify-activity').forEach(act => {
@@ -62,7 +62,7 @@ export default function EconTopic({ chapter, topic, onBack, onPrev, onNext, hasP
     })
 
     return () => cleanups.forEach(fn => fn())
-  }, [mode, topic.id, loading])
+  }, [st.mode, topic.id, loading])
 
   useEffect(() => {
     let alive = true
