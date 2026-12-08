@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { NotebookText, Layers, Timer, FileQuestion, Archive, ArrowLeft, ArrowRight, PlayCircle, Video, Sigma, Zap, ChevronRight, ChevronDown, Search, GraduationCap, Highlighter, FlaskConical, Settings, Shuffle, Sun, Moon, Lightbulb, AlertTriangle, RotateCcw, Clock, XCircle, Trophy, CheckCircle2 } from 'lucide-react'
-import { ECON_UNITS } from '../data/econNotes'
 import { GEO_UNITS } from '../data/geoNotes'
 import { useProfile, STREAMS } from '../lib/profile'
 import { notesDeepLink, readNotesProgress, writeNotesProgress, lastReadSubject } from '../lib/notesProgress'
@@ -15,6 +14,8 @@ import { startExam } from '../lib/examSession'
 import HistoryNotes from '../components/history/HistoryNotes'
 import HistoryCheatSheets from '../components/history/HistoryCheatSheets'
 import PolSciNotes from '../components/polsci/PolSciNotes'
+import EconNotes from '../components/econ/EconNotes'
+import EconCheatSheets from '../components/econ/EconCheatSheets'
 import PolSciCheatSheets from '../components/polsci/PolSciCheatSheets'
 import { readPolsciProgress } from '../lib/polsciNotes'
 import { readHistoryProgress } from '../lib/historyNotes'
@@ -721,7 +722,7 @@ function NotesView({ stream, subject, record }) {
     return <PolSciNotes record={record} />
   }
   if (subject === 'Economics') {
-    return <NotesBreakdown units={ECON_UNITS} base="/econ-notes/index.html" label="Economics" record={record} />
+    return <EconNotes record={record} />
   }
   if (subject === 'Geography') {
     return <NotesBreakdown units={GEO_UNITS} base="/geo-notes/index.html" label="Geography" record={record} />
@@ -839,7 +840,7 @@ function FlashView({ record, subject }) {
   useEffect(() => {
     if (!topic) return
     let alive = true
-    const deckSubject = subject === 'History' ? 'history' : subject === 'Political Science' ? 'political-science' : null
+    const deckSubject = subject === 'History' ? 'history' : subject === 'Political Science' ? 'political-science' : subject === 'Economics' ? 'economics' : null
     fetchFlashcards(topic, 200, deckSubject).then(({ data }) => {
       if (alive && data && data.length) {
         setCards(data)
@@ -1163,6 +1164,7 @@ function CheatSheetView({ record, subject }) {
   if (subject === 'English') return <EnglishCheatSheets />
   if (subject === 'History') return <HistoryCheatSheets />
   if (subject === 'Political Science') return <PolSciCheatSheets />
+  if (subject === 'Economics') return <EconCheatSheets />
   const [sheets, setSheets] = useState([])
   const [cat, setCat] = useState(null)
   const [open, setOpen] = useState(null)

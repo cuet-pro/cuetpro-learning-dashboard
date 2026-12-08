@@ -179,7 +179,40 @@ const HISTORY_DECKS = [
   { topic: 'b3c4', name: 'Framing the Constitution' },
 ]
 
+/* Economics decks — one per chapter, keyed by chapter id (same table the
+   other subjects use). Order follows the portal: Micro, Macro, IED. */
+const ECON_DECKS = [
+  { topic: 'intro-microeconomics', name: 'Introduction to Microeconomics' },
+  { topic: 'consumer-behaviour', name: 'Theory of Consumer Behaviour' },
+  { topic: 'production-costs', name: 'Production and Costs' },
+  { topic: 'perfect-competition', name: 'The Theory of the Firm Under Perfect Competition' },
+  { topic: 'market-equilibrium', name: 'Market Equilibrium: Applications' },
+  { topic: 'intro-macroeconomics', name: 'Introduction to Macroeconomics' },
+  { topic: 'national-income', name: 'National Income Accounting' },
+  { topic: 'money-banking', name: 'Money and Banking' },
+  { topic: 'income-employment', name: 'Determination of Income and Employment' },
+  { topic: 'govt-budget', name: 'Government Budget and the Economy' },
+  { topic: 'open-economy', name: 'Open Economy Macroeconomics' },
+  { topic: 'eve-of-independence', name: 'Indian Economy on the Eve of Independence' },
+  { topic: 'economy-1950-1990', name: 'Indian Economy 1950–1990' },
+  { topic: 'lpg-appraisal', name: 'Liberalisation, Privatisation and Globalisation' },
+  { topic: 'human-capital', name: 'Human Capital Formation in India' },
+  { topic: 'rural-development', name: 'Rural Development' },
+  { topic: 'employment-growth', name: 'Employment: Growth, Informality and Issues' },
+  { topic: 'environment-sustainable-dev', name: 'Environment and Sustainable Development' },
+  { topic: 'comparative-development', name: 'Comparative Development Experience' },
+]
+
 export async function fetchFlashcardTopics(subject = null) {
+  if (subject === 'Economics') {
+    const { data: subj, error: se } = await supabase.from('subjects').select('id').eq('key', 'economics').single()
+    if (se || !subj) return { data: [], error: se }
+    const { data: cards, error } = await supabase.from('flashcards').select('topic').eq('subject_id', subj.id)
+    if (error || !cards) return { data: ECON_DECKS, error }
+    const counts = {}
+    for (const r of cards) counts[r.topic] = (counts[r.topic] || 0) + 1
+    return { data: ECON_DECKS.map(d => ({ ...d, n: counts[d.topic] || 0 })), error: null }
+  }
   /* General Aptitude Test (GAT) has its own topic set — read it live from the syllabus
      tree + flashcard counts, keyed by the topic `key`. */
   if (subject === 'General Aptitude Test') {
