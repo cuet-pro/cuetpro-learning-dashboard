@@ -17,8 +17,6 @@
   --ink: var(--text);
   --ink-soft: var(--text-secondary);
   --ink-faint: var(--text-muted);
-  --bg: var(--bg);
-  --surface: var(--surface);
   --surface-raised: var(--surface);
   --line: var(--border);
   --line-soft: var(--border);
