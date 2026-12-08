@@ -459,3 +459,47 @@
   .ec-cheat-shell { grid-template-columns: minmax(0, 1fr); }
   .ec-tree-collapse { display: none; }
 }
+
+/* ── tab strip: full styling inside Study Kit (analysis.css is route-split,
+   so .an-tabs had no styles here and the tabs read as plain dull text) ── */
+.ec-tabs.an-tabs {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px; border-radius: 12px; width: fit-content; max-width: 100%;
+  background: var(--gray-100, #EDF0F3);
+  border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+  box-shadow: inset 0 1px 2px rgba(14, 27, 48, .04);
+  overflow-x: auto; scrollbar-width: none;
+  position: sticky; top: 0; z-index: 15;
+}
+.ec-tabs.an-tabs::-webkit-scrollbar { display: none; }
+.ec-tabs.an-tabs button {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 9px 16px; border: 0; border-radius: 9px; background: none; cursor: pointer;
+  font: 700 12.5px var(--font-display); color: var(--text-muted); white-space: nowrap;
+  transition: color .15s ease, background .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+.ec-tabs.an-tabs button:hover { color: var(--text); background: color-mix(in srgb, var(--surface) 55%, transparent); }
+.ec-tabs.an-tabs button:focus-visible { outline: 2px solid color-mix(in srgb, var(--primary) 55%, transparent); outline-offset: 1px; }
+.ec-tabs.an-tabs button.on {
+  color: var(--primary);
+  background: linear-gradient(180deg, var(--surface), color-mix(in srgb, var(--surface) 86%, var(--primary) 14%));
+  box-shadow: 0 1px 4px rgba(14, 27, 48, .16), inset 0 -2px 0 color-mix(in srgb, var(--primary) 45%, transparent);
+}
+.ec-tabs.an-tabs button.on svg { color: var(--primary); }
+
+/* ── accordion group headers: stronger, not grey-mush ─────────────── */
+.ec-tree .ec-unit-btn {
+  padding: 10px 8px; border-radius: 9px; margin-top: 2px;
+  font: 700 12.5px/1.3 var(--font-display); color: var(--text);
+}
+.ec-tree .ec-unit-btn:hover { background: var(--surface); }
+.ec-tree .ec-unit-btn[aria-expanded="true"] { color: var(--primary); }
+.ec-tree .ec-unit-btn em {
+  font: 700 10.5px var(--font-display); color: var(--text-muted);
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 999px; padding: 1px 7px;
+}
+.ec-tree .ec-unit-btn[aria-expanded="true"] em {
+  color: var(--primary); border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
+}
