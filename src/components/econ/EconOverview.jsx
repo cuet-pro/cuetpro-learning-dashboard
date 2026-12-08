@@ -165,7 +165,7 @@ export default function EconOverview({ index, onOpenChapter, onStart }) {
           {h.syllabusPdf && (
             <section className="hn-card">
               <h3 className="hn-h3"><BookOpen size={16} strokeWidth={2} /> CUET Economics syllabus 2026</h3>
-              <PdfFrame src={h.syllabusPdf} title="CUET Economics syllabus 2026" label="The CUET Economics syllabus PDF" />
+              <PdfFrame src={h.syllabusPdf} title="CUET Economics syllabus 2026" label="The CUET Economics syllabus 2026 PDF" />
             </section>
           )}
           <section>
