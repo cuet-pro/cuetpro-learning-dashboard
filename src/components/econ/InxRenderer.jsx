@@ -142,6 +142,7 @@ function Calc({ c }) {
         {(c.outs || []).map((o, i) => {
           let v = ''
           try { v = o.f ? o.f(P) : '' } catch { v = '—' }
+          if (typeof v === 'number' && isFinite(v)) v = String(Math.round(v * 100) / 100)
           return <div className="ec-out" key={i}><span>{o.label}</span><b>{v}</b></div>
         })}
       </div>
