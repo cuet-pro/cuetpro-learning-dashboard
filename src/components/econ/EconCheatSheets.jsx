@@ -1,52 +1,35 @@
 import { useEffect, useRef, useState } from 'react'
-import { Layers, BookOpen, Highlighter } from 'lucide-react'
+import { ChevronDown, PanelLeftClose, BookOpen } from 'lucide-react'
 import { loadEconChapter, loadEconIndex, markSheetOpened, sanitizeRich } from '../../lib/econNotes'
 import { writeNotesProgress } from '../../lib/notesProgress'
+import EconSprite from './EconSprite'
 import './econ.css'
 import './economics-notes.css'
 
-/* Two Analysis-style tab strips (same .an-tabs component as the notes page):
-   units on top, chapters underneath — horizontal, scrollable, sticky, and
-   reflected in the URL as ?unit=…&tab=<chapterId>. */
-function TabStrip({ items, value, onPick, icon: Icon }) {
-  return (
-    <div className="an-tabs ec-tabs" role="tablist">
-      {items.map(it => (
-        <button
-          key={it.id}
-          type="button"
-          role="tab"
-          aria-selected={value === it.id}
-          className={value === it.id ? 'on' : ''}
-          onClick={() => onPick(it.id)}
-        >
-          {Icon && <Icon size={14} strokeWidth={2} />}
-          {it.label}
-        </button>
-      ))}
-    </div>
-  )
-}
-
+/* Cheat Sheets: left accordion chapter panel (3 units → 19 chapters), same
+   interaction as the notes tree. Mobile falls back to a bottom sheet.
+   URL: ?unit=<unitId>&chapter=<chapterId> (also accepts ?tab= for old links). */
 export default function EconCheatSheets() {
   const [index, setIndex] = useState(null)
-  const [unit, setUnit] = useState(null)
   const [chapterId, setChapterId] = useState(null)
   const [chapter, setChapter] = useState(null)
+  const [open, setOpen] = useState({})
+  const [mobile, setMobile] = useState(false)
+  const [collapsed, setCollapsed] = useState(false)
   const sheetRef = useRef(null)
 
-  /* remember Economics as the last-read subject so ?tab= deep links reopen here */
   useEffect(() => { writeNotesProgress('Economics', { tool: 'cheats', ts: Date.now() }) }, [])
 
   useEffect(() => {
     loadEconIndex().then(i => {
       setIndex(i)
       const p = new URLSearchParams(window.location.search)
-      const wanted = p.get('tab')
+      const wanted = p.get('chapter') || p.get('tab')
       const found = wanted && i.chapters[wanted] ? i.chapters[wanted] : null
-      const u = found ? found.unit : i.units[0].id
-      setUnit(u)
-      setChapterId(found ? found.id : i.units[0].chapterIds[0])
+      const cid = found ? found.id : i.units[0].chapterIds[0]
+      setChapterId(cid)
+      const unit = found ? found.unit : i.units[0].id
+      setOpen({ [unit]: true })
     })
   }, [])
 
@@ -68,47 +51,100 @@ export default function EconCheatSheets() {
     return () => btn.removeEventListener('click', onClick)
   }, [chapter])
 
-  const pushUrl = (nextUnit, nextChapter) => {
+  const pickChapter = (cid, unitId) => {
+    setChapterId(cid)
+    setOpen(o => ({ ...o, [unitId]: true }))
+    setMobile(false)
     try {
       const p = new URLSearchParams(window.location.search)
-      p.set('unit', nextUnit)
-      p.set('tab', nextChapter)
+      p.set('unit', unitId)
+      p.set('chapter', cid)
+      p.delete('tab')
       window.history.replaceState(null, '', window.location.pathname + '?' + p.toString() + window.location.hash)
     } catch { /* ignore */ }
-  }
-
-  const pickUnit = id => {
-    const u = index.units.find(x => x.id === id)
-    if (!u) return
-    setUnit(id)
-    setChapterId(u.chapterIds[0])
-    pushUrl(id, u.chapterIds[0])
-  }
-  const pickChapter = id => {
-    setChapterId(id)
-    pushUrl(unit, id)
+    window.scrollTo({ top: 0 })
   }
 
   if (!index) return <p className="muted-empty">Loading cheat sheets…</p>
 
-  const u = index.units.find(x => x.id === unit) || index.units[0]
-  const unitItems = index.units.map(x => ({ id: x.id, label: x.title }))
-  const chapterItems = u.chapterIds.map(cid => {
-    const c = index.chapters[cid]
-    return c ? { id: cid, label: c.title } : null
-  }).filter(Boolean)
+  const current = index.chapters[chapterId]
+  const currentUnit = current ? index.units.find(u => u.id === current.unit) : index.units[0]
 
   return (
-    <div className="hn-stack ec-cheat">
-      <div className="ec-tabstrips">
-        <TabStrip items={unitItems} value={unit} onPick={pickUnit} icon={Layers} />
-        <TabStrip items={chapterItems} value={chapterId} onPick={pickChapter} icon={Highlighter} />
-      </div>
+    <div className={'ec-shell ec-cheat-shell' + (collapsed ? ' rail' : '')}>
+      <EconSprite />
 
-      {chapter && (
-        <section className="ec-notes ec-cheat-sheet" ref={sheetRef}
-          dangerouslySetInnerHTML={{ __html: sanitizeRich(chapter.cheatSheetHtml) }} />
-      )}
+      <button className="ec-tree-toggle" onClick={() => setMobile(true)}>
+        Chapters {current ? '· ' + current.title.slice(0, 24) : ''}
+      </button>
+
+      <aside className={'ec-tree' + (mobile ? ' open' : '')} aria-label="Cheat sheet chapters">
+        <div className="ec-tree-head">
+          <b>CUET Economics</b>
+          <span>{Object.keys(index.chapters).length} cheat sheets</span>
+          <button className="ec-tree-x" onClick={() => setMobile(false)} aria-label="Close chapters">×</button>
+        </div>
+
+        <nav>
+          {index.units.map(u => {
+            const isOpen = !!open[u.id]
+            const activeUnit = current && current.unit === u.id
+            return (
+              <div className="ec-unit" key={u.id}>
+                <button
+                  className={'ec-unit-btn' + (activeUnit ? ' active' : '')}
+                  aria-expanded={isOpen}
+                  onClick={() => setOpen(o => ({ ...o, [u.id]: !isOpen }))}
+                >
+                  <ChevronDown size={14} strokeWidth={2} className={'ec-chev' + (isOpen ? ' open' : '')} />
+                  <span>{u.title}</span>
+                  <em>{u.chapterIds.length}</em>
+                </button>
+                {isOpen && (
+                  <ul className="ec-topics">
+                    {u.chapterIds.map(cid => {
+                      const c = index.chapters[cid]
+                      if (!c) return null
+                      return (
+                        <li key={cid}>
+                          <button
+                            className={'ec-topic-btn ec-cheat-row' + (cid === chapterId ? ' active' : '')}
+                            aria-current={cid === chapterId ? 'true' : undefined}
+                            onClick={() => pickChapter(cid, u.id)}
+                          >
+                            <span className="ec-t-num">{String(c.num).padStart(2, '0')}</span>
+                            <span className="ec-cheat-row-t">{c.title}</span>
+                          </button>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                )}
+              </div>
+            )
+          })}
+        </nav>
+
+        <button className="ec-tree-collapse" onClick={() => setCollapsed(c => !c)} aria-label="Collapse chapter panel">
+          <PanelLeftClose size={15} strokeWidth={2} />
+          <span>Collapse panel</span>
+        </button>
+      </aside>
+
+      {mobile && <div className="ec-scrim" onClick={() => setMobile(false)} />}
+
+      <main className="ec-main">
+        {current && (
+          <p className="ec-cheat-crumb">
+            <BookOpen size={14} strokeWidth={2} />
+            {currentUnit?.title} · Chapter {String(current.num).padStart(2, '0')}
+          </p>
+        )}
+        {chapter && (
+          <section className="ec-notes ec-cheat-sheet" ref={sheetRef}
+            dangerouslySetInnerHTML={{ __html: sanitizeRich(chapter.cheatSheetHtml) }} />
+        )}
+      </main>
     </div>
   )
 }

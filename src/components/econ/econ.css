@@ -426,3 +426,36 @@
 /* active tab: white pill + green label (matches "pill + green active") */
 .ec-tabs.an-tabs button.on { color: var(--primary); }
 .ec-tabs.an-tabs button.on svg { color: var(--primary); }
+
+/* ── cheat sheets: accordion chapter panel ───────────────────────── */
+.ec-cheat-shell { grid-template-columns: 276px minmax(0, 1fr); }
+.ec-cheat-shell.rail { grid-template-columns: minmax(0, 1fr); }
+.ec-cheat-shell.rail .ec-tree { display: none; }
+.ec-tree-head span { display: block; font: 500 11px var(--font-body); color: var(--text-muted); margin-top: 2px; }
+.ec-unit-btn { align-items: center; }
+.ec-unit-btn .ec-chev { flex: none; color: var(--text-muted); transition: transform .18s ease; }
+.ec-unit-btn .ec-chev.open { transform: rotate(180deg); }
+.ec-unit-btn.active { color: var(--text); }
+.ec-unit-btn span { flex: 1; min-width: 0; text-align: left; }
+.ec-cheat-row { align-items: flex-start; }
+.ec-cheat-row-t {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden; line-height: 1.35; white-space: normal;
+}
+.ec-cheat-row.active .ec-cheat-row-t { color: var(--text); font-weight: 600; }
+.ec-tree-collapse {
+  display: flex; align-items: center; gap: 7px; width: 100%;
+  margin-top: 8px; padding: 9px 8px; border: 0; border-top: 1px solid var(--border);
+  background: none; cursor: pointer; color: var(--text-muted);
+  font: 600 11.5px var(--font-display);
+}
+.ec-tree-collapse:hover { color: var(--text); }
+.ec-cheat-crumb {
+  display: inline-flex; align-items: center; gap: 7px; margin: 0 0 10px;
+  font: 600 11.5px var(--font-display); color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: .06em;
+}
+@media (max-width: 1024px) {
+  .ec-cheat-shell { grid-template-columns: minmax(0, 1fr); }
+  .ec-tree-collapse { display: none; }
+}
