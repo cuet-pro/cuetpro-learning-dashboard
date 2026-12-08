@@ -83,12 +83,17 @@ export default function StudyKit({ onNavigate }) {
   const toast = useToast()
   const stream = profile.stream
   const [subject, setSubject] = useState(() => {
+    const p = new URLSearchParams(window.location.search)
+    const fromUrl = p.get('subject')
+    if (fromUrl && (STREAMS[profile.stream] || []).includes(fromUrl)) return fromUrl
     const dl = notesDeepLink()
     return (dl && (STREAMS[profile.stream] || []).includes(dl.subject)) ? dl.subject : 'all'
   })
   const [selected, setSelected] = useState(() => {
     const tool = takeStudyKitTool()
     if (tool) return tool
+    const t = new URLSearchParams(window.location.search).get('tool')
+    if (t && ALL_TOOLS.some(x => x.id === t)) return t
     return notesDeepLink() ? 'notes' : null
   })
   const [query, setQuery] = useState('')
@@ -97,6 +102,16 @@ export default function StudyKit({ onNavigate }) {
   const [lastActivity, setLastActivity] = useState(() => {
     try { return JSON.parse(localStorage.getItem('cp_last') || 'null') } catch { return null }
   })
+
+  /* keep the open tool + subject in the URL so refresh and Back restore them */
+  useEffect(() => {
+    try {
+      const p = new URLSearchParams(window.location.search)
+      if (selected) p.set('tool', selected); else p.delete('tool')
+      if (subject && subject !== 'all') p.set('subject', subject); else p.delete('subject')
+      window.history.replaceState(null, '', window.location.pathname + '?' + p.toString() + window.location.hash)
+    } catch { /* ignore */ }
+  }, [selected, subject])
 
   const record = item => {
     const v = { ...item, ts: Date.now() }

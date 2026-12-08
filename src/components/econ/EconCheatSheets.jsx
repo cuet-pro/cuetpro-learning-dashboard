@@ -24,7 +24,7 @@ export default function EconCheatSheets() {
     loadEconIndex().then(i => {
       setIndex(i)
       const p = new URLSearchParams(window.location.search)
-      const wanted = p.get('chapter') || p.get('tab')
+      const wanted = p.get('sheet') || p.get('chapter') || p.get('tab')
       const found = wanted && i.chapters[wanted] ? i.chapters[wanted] : null
       const cid = found ? found.id : i.units[0].chapterIds[0]
       setChapterId(cid)
@@ -57,8 +57,11 @@ export default function EconCheatSheets() {
     setMobile(false)
     try {
       const p = new URLSearchParams(window.location.search)
+      p.set('tool', 'cheats')
+      p.set('subject', 'Economics')
       p.set('unit', unitId)
-      p.set('chapter', cid)
+      p.set('sheet', cid)
+      p.delete('chapter')
       p.delete('tab')
       window.history.replaceState(null, '', window.location.pathname + '?' + p.toString() + window.location.hash)
     } catch { /* ignore */ }
