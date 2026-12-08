@@ -102,12 +102,19 @@ const OK = new Set(['strong', 'b', 'em', 'i', 'br', 'span', 'div', 'p', 'ul', 'o
 
 export function sanitizeRich(html) {
   if (!html) return ''
-  return String(html).replace(/<[^>]*>/g, tag => {
+  return String(html)
+    /* the sprite symbols live under ec-i-* so they cannot clash with the
+       dashboard's own icon sprite */
+    .replace(/(href|xlink:href)="#i-/g, '$1="#ec-i-')
+    .replace(/<[^>]*>/g, tag => {
     const m = tag.match(/^<\/?\s*([a-zA-Z][\w:-]*)/)
     if (!m) return ''
     const name = m[1]
     if (!OK.has(name) && !OK.has(name.toLowerCase())) return ''
-    return tag.replace(/\son\w+\s*=\s*("[^"]*"|'[^']*')/gi, '')
+    return tag
+      .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*')/gi, '')
+      .replace(/(href|xlink:href)\s*=\s*("|')(?!#)[^"']*\2/gi, '')
       .replace(/javascript:/gi, '')
+      .replace(/style\s*=\s*("|')[^"']*url\s*\([^"']*\1/gi, '')
   })
 }

@@ -110,7 +110,7 @@ export default function EconTopic({ chapter, topic, onBack, onPrev, onNext, hasP
             loading ? <p className="muted-empty">Loading interactive notes…</p>
               : <InxRenderer topic={topic} data={inx} />
           ) : (
-            <div className="ec-classic" ref={classicRef} dangerouslySetInnerHTML={{ __html: sanitizeRich(topic.notesHtml) }} />
+            <div className="ec-classic ec-notes" ref={classicRef} dangerouslySetInnerHTML={{ __html: sanitizeRich(topic.notesHtml) }} />
           )}
 
           <footer className="hn-topicnav">

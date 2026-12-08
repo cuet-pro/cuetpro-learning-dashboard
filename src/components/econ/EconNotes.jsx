@@ -4,6 +4,8 @@ import EconOverview from './EconOverview'
 import EconChapter from './EconChapter'
 import EconTopic from './EconTopic'
 import './econ.css'
+import './economics-notes.css'
+import EconSprite from './EconSprite'
 
 export default function EconNotes({ record }) {
   const [index, setIndex] = useState(null)
@@ -75,6 +77,7 @@ export default function EconNotes({ record }) {
 
   return (
     <div className="ec-shell">
+      <EconSprite />
       <button className="ec-tree-toggle" onClick={() => setMobile(true)}>
         Chapters {curChapterMeta ? '· ' + curChapterMeta.title.slice(0, 26) : ''}
       </button>

@@ -361,7 +361,7 @@ export default function InxRenderer({ topic, data }) {
   const tables = data.tables || (data.table ? [data.table] : [])
 
   return (
-    <div className="ec-inx">
+    <div className="ec-inx ec-notes">
       {data.hook && (
         <section className="ec-hero">
           <span className="hn-kicker">Topic snapshot · NCERT-based · no need to read the book</span>

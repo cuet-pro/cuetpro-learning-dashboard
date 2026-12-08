@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { loadEconChapter, loadEconIndex, markSheetOpened, sanitizeRich } from '../../lib/econNotes'
 import './econ.css'
+import './economics-notes.css'
+import EconSprite from './EconSprite'
 
 export default function EconCheatSheets() {
   const [index, setIndex] = useState(null)
@@ -22,6 +24,7 @@ export default function EconCheatSheets() {
 
   return (
     <div className="hn-stack ec-cheat">
+      <EconSprite />
       <div className="hn-pills">
         {index.units.map(x => (
           <button key={x.id} className={'hn-pill-btn' + (x.id === unit ? ' on' : '')}
@@ -50,7 +53,7 @@ export default function EconCheatSheets() {
             </div>
             <button className="hn-btn ghost" onClick={() => window.print()}>Download PDF</button>
           </header>
-          <div className="ec-classic cs-doc" dangerouslySetInnerHTML={{ __html: sanitizeRich(chapter.cheatSheetHtml) }} />
+          <div className="ec-classic cs-doc ec-notes" dangerouslySetInnerHTML={{ __html: sanitizeRich(chapter.cheatSheetHtml) }} />
         </section>
       )}
     </div>
