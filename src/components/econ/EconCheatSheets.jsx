@@ -1,8 +1,31 @@
 import { useEffect, useRef, useState } from 'react'
+import { Layers, BookOpen, Highlighter } from 'lucide-react'
 import { loadEconChapter, loadEconIndex, markSheetOpened, sanitizeRich } from '../../lib/econNotes'
 import './econ.css'
 import './economics-notes.css'
-import EconSprite from './EconSprite'
+
+/* Two Analysis-style tab strips (same .an-tabs component as the notes page):
+   units on top, chapters underneath — horizontal, scrollable, sticky, and
+   reflected in the URL as ?unit=…&tab=<chapterId>. */
+function TabStrip({ items, value, onPick, icon: Icon }) {
+  return (
+    <div className="an-tabs ec-tabs" role="tablist">
+      {items.map(it => (
+        <button
+          key={it.id}
+          type="button"
+          role="tab"
+          aria-selected={value === it.id}
+          className={value === it.id ? 'on' : ''}
+          onClick={() => onPick(it.id)}
+        >
+          {Icon && <Icon size={14} strokeWidth={2} />}
+          {it.label}
+        </button>
+      ))}
+    </div>
+  )
+}
 
 export default function EconCheatSheets() {
   const [index, setIndex] = useState(null)
@@ -11,7 +34,18 @@ export default function EconCheatSheets() {
   const [chapter, setChapter] = useState(null)
   const sheetRef = useRef(null)
 
-  useEffect(() => { loadEconIndex().then(i => { setIndex(i); setUnit(i.units[0].id); setChapterId(i.units[0].chapterIds[0]) }) }, [])
+  useEffect(() => {
+    loadEconIndex().then(i => {
+      setIndex(i)
+      const p = new URLSearchParams(window.location.search)
+      const wanted = p.get('tab')
+      const found = wanted && i.chapters[wanted] ? i.chapters[wanted] : null
+      const u = found ? found.unit : i.units[0].id
+      setUnit(u)
+      setChapterId(found ? found.id : i.units[0].chapterIds[0])
+    })
+  }, [])
+
   useEffect(() => {
     if (!chapterId) return
     let alive = true
@@ -30,29 +64,41 @@ export default function EconCheatSheets() {
     return () => btn.removeEventListener('click', onClick)
   }, [chapter])
 
+  const pushUrl = (nextUnit, nextChapter) => {
+    try {
+      const p = new URLSearchParams(window.location.search)
+      p.set('unit', nextUnit)
+      p.set('tab', nextChapter)
+      window.history.replaceState(null, '', window.location.pathname + '?' + p.toString() + window.location.hash)
+    } catch { /* ignore */ }
+  }
+
+  const pickUnit = id => {
+    const u = index.units.find(x => x.id === id)
+    if (!u) return
+    setUnit(id)
+    setChapterId(u.chapterIds[0])
+    pushUrl(id, u.chapterIds[0])
+  }
+  const pickChapter = id => {
+    setChapterId(id)
+    pushUrl(unit, id)
+  }
+
   if (!index) return <p className="muted-empty">Loading cheat sheets…</p>
 
   const u = index.units.find(x => x.id === unit) || index.units[0]
+  const unitItems = index.units.map(x => ({ id: x.id, label: x.title }))
+  const chapterItems = u.chapterIds.map(cid => {
+    const c = index.chapters[cid]
+    return c ? { id: cid, label: c.title } : null
+  }).filter(Boolean)
 
   return (
     <div className="hn-stack ec-cheat">
-      <EconSprite />
-      <div className="hn-pills">
-        {index.units.map(x => (
-          <button key={x.id} className={'hn-pill-btn' + (x.id === unit ? ' on' : '')}
-            onClick={() => { setUnit(x.id); setChapterId(x.chapterIds[0]) }}>{x.title}</button>
-        ))}
-      </div>
-
-      <div className="hn-pills">
-        {u.chapterIds.map(cid => {
-          const c = index.chapters[cid]
-          if (!c) return null
-          return (
-            <button key={cid} className={'hn-pill-btn sm' + (cid === chapterId ? ' on' : '')}
-              onClick={() => setChapterId(cid)}>{c.title}</button>
-          )
-        })}
+      <div className="ec-tabstrips">
+        <TabStrip items={unitItems} value={unit} onPick={pickUnit} icon={Layers} />
+        <TabStrip items={chapterItems} value={chapterId} onPick={pickChapter} icon={Highlighter} />
       </div>
 
       {chapter && (

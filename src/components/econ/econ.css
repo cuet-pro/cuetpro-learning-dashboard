@@ -411,3 +411,14 @@
   color: var(--text-secondary);
 }
 .ec-pdf-empty p { margin: 0; font-size: 13px; line-height: 1.55; }
+
+/* cheat sheets: two Analysis-style strips, sticky together */
+.ec-tabstrips {
+  position: sticky; top: 0; z-index: 16; display: flex; flex-direction: column; gap: 8px;
+  padding: 6px 0 8px; margin-bottom: 6px; background: var(--bg);
+}
+.ec-tabstrips .ec-tabs { position: static; }
+.ec-tabstrips .an-tabs { margin-bottom: 0; }
+@media (max-width: 640px) {
+  .ec-tabstrips { gap: 6px; }
+}
