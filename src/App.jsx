@@ -20,6 +20,7 @@ import { showResult } from './lib/resultStore'
 import PyqExam from './pages/PyqExam.jsx'
 import './tokens.css'
 import './shell.css'
+import { startAttemptSync } from './lib/attemptSync'
 
 const PAGES = {
   dashboard: Dashboard,
@@ -45,6 +46,8 @@ export default function App() {
   const { admin } = useIsAdmin()
   /* tell the flag store who is looking, so admins keep access to dark features */
   useEffect(() => { setAdminIdentity(admin) }, [admin])
+  /* flush any queued attempts + import the pre-sync localStorage history once */
+  useEffect(() => { startAttemptSync() }, [])
   const pageGate = useFeatureGate('page.' + page)
   const Page = PAGES[page]
   const navigate = p => { consumeNotesDeepLink(); setPage(p) }

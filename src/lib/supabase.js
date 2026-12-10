@@ -3,8 +3,11 @@
    (Supabase dashboard + Management API), never in the frontend. */
 import { createClient } from '@supabase/supabase-js'
 
-const SUPABASE_URL = 'https://ymrymcottiipiuiqmnvt.supabase.co'
-const SUPABASE_ANON_KEY = 'sb_publishable_sAkXaFf95PsuIpxHEsro6Q_6FCLZjz5'
+/* VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY let a build point at the test
+   project without editing this file; both are public values. Production keeps
+   the defaults below when the env vars are absent. */
+const SUPABASE_URL = import.meta.env?.VITE_SUPABASE_URL || 'https://ymrymcottiipiuiqmnvt.supabase.co'
+const SUPABASE_ANON_KEY = import.meta.env?.VITE_SUPABASE_ANON_KEY || 'sb_publishable_sAkXaFf95PsuIpxHEsro6Q_6FCLZjz5'
 
 /* Google OAuth configured in Supabase dashboard. true → the Google buttons
    trigger a real OAuth redirect to Google and back. */

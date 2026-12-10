@@ -17,6 +17,7 @@ import {
 } from '../lib/examEngine'
 import PyqResult from './PyqResult'
 import { addMistakes } from '../lib/mistakes'
+import { attemptPayload, enqueueAttempt, newClientId } from '../lib/attemptSync'
 import './exam.css'
 import './studykit.css'
 
@@ -68,17 +69,21 @@ export default function PyqExam({ paper, onFinish }) {
   /* One place that persists a finished attempt: the local history list plus
      Smart Revision's Mistake Replay. Used by both the manual submit and the
      expired-on-reopen auto-submit so the two paths cannot drift apart. */
-  const commitAttempt = ({ answers: a, marked: m, timeTaken: tt, summary, submittedAt }) => {
+  const commitAttempt = ({ answers: a, marked: m, timeTaken: tt, summary, submittedAt, startedAt: sa, autoSubmitted }) => {
     const attempt = {
       id: Date.now(),
+      client_attempt_id: newClientId(),
       paperId: paper?.id, paperName: paper?.name, year: paper?.year, date: paper?.date,
       shift: paper?.shift, subject: paper?.subject,
       answers: a || {}, marked: m || [], timeTaken: tt || {}, summary, submittedAt,
+      startedAt: sa || null, autoSubmitted: !!autoSubmitted,
     }
     const list = loadPyqAttempts()
     list.unshift(attempt)
     savePyqAttempts(list.slice(0, 30))
     clearAttemptState(paper?.id)
+    /* offline-first: queue for the server (guests are ignored inside) */
+    enqueueAttempt(attemptPayload(attempt, paper))
     const wrong = (paper?.questions || []).filter(q => {
       const sel = attempt.answers[q.num]
       return sel != null && PQ_LETTERS.indexOf(sel) !== q.answer_index
@@ -128,6 +133,8 @@ export default function PyqExam({ paper, onFinish }) {
         timeTaken: st.timeTaken || {},
         summary: { ...computeSummary(qs, st.answers || {}, scheme), timeTaken: duration },
         submittedAt: Date.now(),
+        startedAt: st.startedAt || null,
+        autoSubmitted: true,
       })
       if (onFinish) onFinish({ ...attempt, paper })
       else { setSubmitted(attempt); setPhase('result') }
@@ -218,7 +225,7 @@ export default function PyqExam({ paper, onFinish }) {
     }
     const s = computeSummary(qs, answers, scheme)
     const summary = { ...s, timeTaken: Math.min(duration, Math.max(0, startedAt ? Math.floor((at - startedAt) / 1000) : duration)) }
-    const attempt = commitAttempt({ answers, marked, timeTaken: finalTime, summary, submittedAt: at })
+    const attempt = commitAttempt({ answers, marked, timeTaken: finalTime, summary, submittedAt: at, startedAt, autoSubmitted: auto })
     setShowSubmit(false)
     const done = () => {
       if (onFinish) onFinish({ ...attempt, paper })
