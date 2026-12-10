@@ -16,6 +16,7 @@ import {
   loadPyqAttempts, savePyqAttempts,
 } from '../lib/examEngine'
 import PyqResult from './PyqResult'
+import { addMistakes } from '../lib/mistakes'
 import './exam.css'
 import './studykit.css'
 
@@ -62,6 +63,38 @@ export default function PyqExam({ paper, onFinish }) {
   const enterAtRef = useRef(Date.now())
   const finishingRef = useRef(false)
   const finishRef = useRef(null)
+  const expiredHandledRef = useRef(false)
+
+  /* One place that persists a finished attempt: the local history list plus
+     Smart Revision's Mistake Replay. Used by both the manual submit and the
+     expired-on-reopen auto-submit so the two paths cannot drift apart. */
+  const commitAttempt = ({ answers: a, marked: m, timeTaken: tt, summary, submittedAt }) => {
+    const attempt = {
+      id: Date.now(),
+      paperId: paper?.id, paperName: paper?.name, year: paper?.year, date: paper?.date,
+      shift: paper?.shift, subject: paper?.subject,
+      answers: a || {}, marked: m || [], timeTaken: tt || {}, summary, submittedAt,
+    }
+    const list = loadPyqAttempts()
+    list.unshift(attempt)
+    savePyqAttempts(list.slice(0, 30))
+    clearAttemptState(paper?.id)
+    const wrong = (paper?.questions || []).filter(q => {
+      const sel = attempt.answers[q.num]
+      return sel != null && PQ_LETTERS.indexOf(sel) !== q.answer_index
+    })
+    /* When the app owns the result (onFinish), Study Kit records the mistakes
+       and shows its toast — adding them here too would swallow that toast
+       (addMistakes dedupes and would report 0 new). */
+    if (!onFinish && wrong.length) {
+      addMistakes(wrong.map(q => ({
+        paperId: paper.id, paperName: paper.name, num: q.num, topic: q.topic, section: q.section,
+        question: q.question, options: q.options, answer_index: q.answer_index,
+        explanation: q.explanation, difficulty: q.difficulty, selected: attempt.answers[q.num],
+      })))
+    }
+    return attempt
+  }
 
   const markedSet = useMemo(() => new Set(marked), [marked])
   const visitedSet = useMemo(() => new Set(visited), [visited])
@@ -83,15 +116,21 @@ export default function PyqExam({ paper, onFinish }) {
       setResumeInfo({ ...st, remaining: rem })
       setPhase('resume')
     } else {
-      // expired → auto-submit the saved answers
-      const s = computeSummary(qs, st.answers || {}, scheme)
-      const summary = { ...s, timeTaken: duration }
-      const list = loadPyqAttempts()
-      list.unshift({ id: Date.now(), paperId: paper.id, paperName: paper.name, year: paper.year, date: paper.date, shift: paper.shift, answers: st.answers || {}, marked: st.marked || [], summary, submittedAt: Date.now() })
-      savePyqAttempts(list.slice(0, 30))
-      clearAttemptState(paper.id)
-      setSubmitted(summary)
-      setPhase('result')
+      /* guard against a second run (StrictMode dev double-invoke) */
+      if (expiredHandledRef.current) return
+      expiredHandledRef.current = true
+      /* Expired while closed → auto-submit the saved answers. Build the same
+         attempt object the manual submit builds, so the result page gets real
+         answers/summary and the wrong ones reach Mistake Replay. */
+      const attempt = commitAttempt({
+        answers: st.answers || {},
+        marked: st.marked || [],
+        timeTaken: st.timeTaken || {},
+        summary: { ...computeSummary(qs, st.answers || {}, scheme), timeTaken: duration },
+        submittedAt: Date.now(),
+      })
+      if (onFinish) onFinish({ ...attempt, paper })
+      else { setSubmitted(attempt); setPhase('result') }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [paper?.id])
@@ -179,18 +218,11 @@ export default function PyqExam({ paper, onFinish }) {
     }
     const s = computeSummary(qs, answers, scheme)
     const summary = { ...s, timeTaken: Math.min(duration, Math.max(0, startedAt ? Math.floor((at - startedAt) / 1000) : duration)) }
-    const attempt = {
-      id: Date.now(), paperId: paper.id, paperName: paper.name, year: paper.year, date: paper.date, shift: paper.shift,
-      answers, marked, timeTaken: finalTime, summary, submittedAt: at,
-    }
-    const list = loadPyqAttempts()
-    list.unshift(attempt)
-    savePyqAttempts(list.slice(0, 30))
-    clearAttemptState(paper.id)
+    const attempt = commitAttempt({ answers, marked, timeTaken: finalTime, summary, submittedAt: at })
     setShowSubmit(false)
     const done = () => {
       if (onFinish) onFinish({ ...attempt, paper })
-      else { setSubmitted(summary); setPhase('result'); setTimeUp(false) }
+      else { setSubmitted(attempt); setPhase('result'); setTimeUp(false) }
     }
     if (auto) {
       // short "time is up, submitting" state before the result renders
@@ -314,7 +346,7 @@ export default function PyqExam({ paper, onFinish }) {
           </div>
         </header>
         <div className="ex-result-scroll">
-          <PyqResult paper={paper} answers={answers} summary={submitted}
+          <PyqResult paper={paper} attempt={submitted} scheme={scheme}
             onBack={endExam}
             onRetry={() => { start() }} />
         </div>

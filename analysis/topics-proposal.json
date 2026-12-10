@@ -1,0 +1,5803 @@
+{
+ "English": {
+  "topics": [
+   "Passage",
+   "Grammar",
+   "Antonyms",
+   "Rearrangement",
+   "Word Usage",
+   "Synonyms",
+   "Idioms",
+   "Phrasal Verbs",
+   "Literary Devices",
+   "Analogies",
+   "Spelling",
+   "Foreign Words",
+   "Poem",
+   "direct-indirect-speech",
+   "One-Word Substitution"
+  ],
+  "detail": [
+   {
+    "topic": "Passage",
+    "questions": 638,
+    "variants": [
+     {
+      "text": "Passage",
+      "questions": 638,
+      "tables": {
+       "pyq_papers": 638
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 638
+    }
+   },
+   {
+    "topic": "Grammar",
+    "questions": 443,
+    "variants": [
+     {
+      "text": "Grammar",
+      "questions": 443,
+      "tables": {
+       "pyq_papers": 443
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 443
+    }
+   },
+   {
+    "topic": "Antonyms",
+    "questions": 296,
+    "variants": [
+     {
+      "text": "Antonyms",
+      "questions": 201,
+      "tables": {
+       "pyq_papers": 201
+      }
+     },
+     {
+      "text": "antonyms",
+      "questions": 95,
+      "tables": {
+       "quiz_questions": 95
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 201,
+     "quiz_questions": 95
+    }
+   },
+   {
+    "topic": "Rearrangement",
+    "questions": 280,
+    "variants": [
+     {
+      "text": "Rearrangement",
+      "questions": 280,
+      "tables": {
+       "pyq_papers": 280
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 280
+    }
+   },
+   {
+    "topic": "Word Usage",
+    "questions": 278,
+    "variants": [
+     {
+      "text": "Word Usage",
+      "questions": 278,
+      "tables": {
+       "pyq_papers": 278
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 278
+    }
+   },
+   {
+    "topic": "Synonyms",
+    "questions": 271,
+    "variants": [
+     {
+      "text": "Synonyms",
+      "questions": 221,
+      "tables": {
+       "pyq_papers": 221
+      }
+     },
+     {
+      "text": "synonyms",
+      "questions": 50,
+      "tables": {
+       "quiz_questions": 50
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 221,
+     "quiz_questions": 50
+    }
+   },
+   {
+    "topic": "Idioms",
+    "questions": 154,
+    "variants": [
+     {
+      "text": "Idioms",
+      "questions": 154,
+      "tables": {
+       "pyq_papers": 154
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 154
+    }
+   },
+   {
+    "topic": "Phrasal Verbs",
+    "questions": 83,
+    "variants": [
+     {
+      "text": "Phrasal Verbs",
+      "questions": 83,
+      "tables": {
+       "pyq_papers": 83
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 83
+    }
+   },
+   {
+    "topic": "Literary Devices",
+    "questions": 45,
+    "variants": [
+     {
+      "text": "Literary Devices",
+      "questions": 45,
+      "tables": {
+       "pyq_papers": 45
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 45
+    }
+   },
+   {
+    "topic": "Analogies",
+    "questions": 40,
+    "variants": [
+     {
+      "text": "Analogies",
+      "questions": 40,
+      "tables": {
+       "pyq_papers": 40
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 40
+    }
+   },
+   {
+    "topic": "Spelling",
+    "questions": 35,
+    "variants": [
+     {
+      "text": "Spelling",
+      "questions": 35,
+      "tables": {
+       "pyq_papers": 35
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 35
+    }
+   },
+   {
+    "topic": "Foreign Words",
+    "questions": 31,
+    "variants": [
+     {
+      "text": "Foreign Words",
+      "questions": 31,
+      "tables": {
+       "pyq_papers": 31
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 31
+    }
+   },
+   {
+    "topic": "Poem",
+    "questions": 29,
+    "variants": [
+     {
+      "text": "Poem",
+      "questions": 29,
+      "tables": {
+       "pyq_papers": 29
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 29
+    }
+   },
+   {
+    "topic": "direct-indirect-speech",
+    "questions": 25,
+    "variants": [
+     {
+      "text": "direct-indirect-speech",
+      "questions": 25,
+      "tables": {
+       "quiz_questions": 25
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 25
+    }
+   },
+   {
+    "topic": "One-Word Substitution",
+    "questions": 4,
+    "variants": [
+     {
+      "text": "One-Word Substitution",
+      "questions": 4,
+      "tables": {
+       "pyq_papers": 4
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 4
+    }
+   }
+  ],
+  "needs_review": []
+ },
+ "General Aptitude Test": {
+  "topics": [
+   "Science & Technology",
+   "Visual Reasoning",
+   "Geography",
+   "Miscellaneous",
+   "History",
+   "Culture & Literature",
+   "Clocks & Calendar",
+   "Sequence & Series",
+   "Number System",
+   "reasoning",
+   "Polity",
+   "gk",
+   "Central Tendency",
+   "Coding & Decoding",
+   "numerical",
+   "Solids",
+   "Ratio, Proportion & Variation",
+   "Time & Work",
+   "Time, Speed & Distance",
+   "Economy",
+   "Ranking",
+   "Odd One Out",
+   "Linear Equation",
+   "Blood Relations",
+   "Directions",
+   "Profit & Loss",
+   "Simple & Compound Interest",
+   "Probability",
+   "Percentages",
+   "Trigonometry",
+   "Analogy",
+   "2025",
+   "science",
+   "Quadrilaterals",
+   "General Science",
+   "Permutation & Combination",
+   "Current Affairs & Polity",
+   "Percentages, Ratio, Profit & Loss and Mixtures",
+   "environment",
+   "Triangles",
+   "Environment Literacy",
+   "current-affairs",
+   "Progression & Series",
+   "Geometry and Mensuration",
+   "Number and Letter Series",
+   "Number System and Simplification",
+   "Analogy, Classification and Word-based Reasoning",
+   "Circles",
+   "Indian Art, Culture, Literature and Media",
+   "United Nations and International Organisations",
+   "Firsts in the World and in India",
+   "Coding–Decoding and Symbol Operations",
+   "Geography of India",
+   "Ranking, Arrangement, Direction and Arithmetical Reasoning",
+   "Space, Defence and Atomic Energy of India",
+   "2024",
+   "Sobriquets, Nicknames and Famous Personalities",
+   "The World of Sports",
+   "Time, Speed, Distance, Work and Boats",
+   "World Geography",
+   "Averages, Ages and Miscellaneous Arithmetic",
+   "Awards, Honours and Prizes",
+   "Blood Relations and Family Puzzles",
+   "Countries, Capitals, Currencies, Parliaments and Emblems",
+   "gk-c1",
+   "gk-c2",
+   "gk-c3",
+   "log-c1",
+   "log-c2",
+   "log-c3",
+   "num-c1",
+   "num-c2",
+   "num-c3",
+   "quant-c1",
+   "quant-c2",
+   "quant-c3",
+   "sci-c1",
+   "sci-c2",
+   "sci-c3",
+   "Statistics, Probability and Sets",
+   "Important Days and Dates",
+   "Logical Deduction and Statements",
+   "Odd One Out & Analogy",
+   "Simple Interest, Compound Interest and Partnership",
+   "Social Reform Movements, Wonders and Miscellaneous",
+   "Algebra and Equations",
+   "Mensuration",
+   "Geometry",
+   "Match the Following (Reasoning)",
+   "Ranking & Order",
+   "Syllogism"
+  ],
+  "detail": [
+   {
+    "topic": "Science & Technology",
+    "questions": 240,
+    "variants": [
+     {
+      "text": "Science & Technology",
+      "questions": 240,
+      "tables": {
+       "pyq_papers": 240
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 240
+    }
+   },
+   {
+    "topic": "Visual Reasoning",
+    "questions": 239,
+    "variants": [
+     {
+      "text": "Visual Reasoning",
+      "questions": 239,
+      "tables": {
+       "pyq_papers": 209,
+       "mock_tests": 30
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 209,
+     "mock_tests": 30
+    }
+   },
+   {
+    "topic": "Geography",
+    "questions": 158,
+    "variants": [
+     {
+      "text": "Geography",
+      "questions": 158,
+      "tables": {
+       "pyq_papers": 158
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 158
+    }
+   },
+   {
+    "topic": "Miscellaneous",
+    "questions": 149,
+    "variants": [
+     {
+      "text": "Miscellaneous",
+      "questions": 149,
+      "tables": {
+       "pyq_papers": 149
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 149
+    }
+   },
+   {
+    "topic": "History",
+    "questions": 144,
+    "variants": [
+     {
+      "text": "History",
+      "questions": 144,
+      "tables": {
+       "pyq_papers": 144
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 144
+    }
+   },
+   {
+    "topic": "Culture & Literature",
+    "questions": 115,
+    "variants": [
+     {
+      "text": "Culture & Literature",
+      "questions": 115,
+      "tables": {
+       "pyq_papers": 115
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 115
+    }
+   },
+   {
+    "topic": "Clocks & Calendar",
+    "questions": 99,
+    "variants": [
+     {
+      "text": "Clocks & Calendar",
+      "questions": 86,
+      "tables": {
+       "pyq_papers": 81,
+       "mock_tests": 5
+      }
+     },
+     {
+      "text": "Clocks and Calendar",
+      "questions": 13,
+      "tables": {
+       "mock_tests": 13
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 81,
+     "mock_tests": 18
+    }
+   },
+   {
+    "topic": "Sequence & Series",
+    "questions": 98,
+    "variants": [
+     {
+      "text": "Sequence & Series",
+      "questions": 98,
+      "tables": {
+       "pyq_papers": 97,
+       "mock_tests": 1
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 97,
+     "mock_tests": 1
+    }
+   },
+   {
+    "topic": "Number System",
+    "questions": 92,
+    "variants": [
+     {
+      "text": "Number System",
+      "questions": 92,
+      "tables": {
+       "pyq_papers": 86,
+       "mock_tests": 6
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 86,
+     "mock_tests": 6
+    }
+   },
+   {
+    "topic": "reasoning",
+    "questions": 90,
+    "variants": [
+     {
+      "text": "reasoning",
+      "questions": 90,
+      "tables": {
+       "quiz_questions": 90
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 90
+    }
+   },
+   {
+    "topic": "Polity",
+    "questions": 80,
+    "variants": [
+     {
+      "text": "Polity",
+      "questions": 80,
+      "tables": {
+       "pyq_papers": 80
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 80
+    }
+   },
+   {
+    "topic": "gk",
+    "questions": 69,
+    "variants": [
+     {
+      "text": "gk",
+      "questions": 69,
+      "tables": {
+       "quiz_questions": 69
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 69
+    }
+   },
+   {
+    "topic": "Central Tendency",
+    "questions": 65,
+    "variants": [
+     {
+      "text": "Central Tendency",
+      "questions": 65,
+      "tables": {
+       "pyq_papers": 63,
+       "mock_tests": 2
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 63,
+     "mock_tests": 2
+    }
+   },
+   {
+    "topic": "Coding & Decoding",
+    "questions": 60,
+    "variants": [
+     {
+      "text": "Coding & Decoding",
+      "questions": 60,
+      "tables": {
+       "pyq_papers": 60
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 60
+    }
+   },
+   {
+    "topic": "numerical",
+    "questions": 60,
+    "variants": [
+     {
+      "text": "numerical",
+      "questions": 60,
+      "tables": {
+       "quiz_questions": 60
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 60
+    }
+   },
+   {
+    "topic": "Solids",
+    "questions": 60,
+    "variants": [
+     {
+      "text": "Solids",
+      "questions": 60,
+      "tables": {
+       "pyq_papers": 60
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 60
+    }
+   },
+   {
+    "topic": "Ratio, Proportion & Variation",
+    "questions": 58,
+    "variants": [
+     {
+      "text": "Ratio, Proportion & Variation",
+      "questions": 58,
+      "tables": {
+       "pyq_papers": 58
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 58
+    }
+   },
+   {
+    "topic": "Time & Work",
+    "questions": 52,
+    "variants": [
+     {
+      "text": "Time & Work",
+      "questions": 52,
+      "tables": {
+       "pyq_papers": 49,
+       "mock_tests": 3
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 49,
+     "mock_tests": 3
+    }
+   },
+   {
+    "topic": "Time, Speed & Distance",
+    "questions": 52,
+    "variants": [
+     {
+      "text": "Time, Speed & Distance",
+      "questions": 52,
+      "tables": {
+       "pyq_papers": 50,
+       "mock_tests": 2
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 50,
+     "mock_tests": 2
+    }
+   },
+   {
+    "topic": "Economy",
+    "questions": 50,
+    "variants": [
+     {
+      "text": "Economy",
+      "questions": 50,
+      "tables": {
+       "pyq_papers": 50
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 50
+    }
+   },
+   {
+    "topic": "Ranking",
+    "questions": 50,
+    "variants": [
+     {
+      "text": "Ranking",
+      "questions": 50,
+      "tables": {
+       "pyq_papers": 50
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 50
+    }
+   },
+   {
+    "topic": "Odd One Out",
+    "questions": 49,
+    "variants": [
+     {
+      "text": "Odd One Out",
+      "questions": 49,
+      "tables": {
+       "pyq_papers": 49
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 49
+    }
+   },
+   {
+    "topic": "Linear Equation",
+    "questions": 48,
+    "variants": [
+     {
+      "text": "Linear Equation",
+      "questions": 48,
+      "tables": {
+       "pyq_papers": 47,
+       "mock_tests": 1
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 47,
+     "mock_tests": 1
+    }
+   },
+   {
+    "topic": "Blood Relations",
+    "questions": 47,
+    "variants": [
+     {
+      "text": "Blood Relations",
+      "questions": 47,
+      "tables": {
+       "pyq_papers": 44,
+       "mock_tests": 3
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 44,
+     "mock_tests": 3
+    }
+   },
+   {
+    "topic": "Directions",
+    "questions": 47,
+    "variants": [
+     {
+      "text": "Directions",
+      "questions": 47,
+      "tables": {
+       "pyq_papers": 44,
+       "mock_tests": 3
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 44,
+     "mock_tests": 3
+    }
+   },
+   {
+    "topic": "Profit & Loss",
+    "questions": 43,
+    "variants": [
+     {
+      "text": "Profit & Loss",
+      "questions": 43,
+      "tables": {
+       "pyq_papers": 41,
+       "mock_tests": 2
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 41,
+     "mock_tests": 2
+    }
+   },
+   {
+    "topic": "Simple & Compound Interest",
+    "questions": 42,
+    "variants": [
+     {
+      "text": "Simple & Compound Interest",
+      "questions": 42,
+      "tables": {
+       "pyq_papers": 42
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 42
+    }
+   },
+   {
+    "topic": "Probability",
+    "questions": 39,
+    "variants": [
+     {
+      "text": "Probability",
+      "questions": 39,
+      "tables": {
+       "pyq_papers": 38,
+       "mock_tests": 1
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 38,
+     "mock_tests": 1
+    }
+   },
+   {
+    "topic": "Percentages",
+    "questions": 38,
+    "variants": [
+     {
+      "text": "Percentages",
+      "questions": 38,
+      "tables": {
+       "pyq_papers": 35,
+       "mock_tests": 3
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 35,
+     "mock_tests": 3
+    }
+   },
+   {
+    "topic": "Trigonometry",
+    "questions": 36,
+    "variants": [
+     {
+      "text": "Trigonometry",
+      "questions": 36,
+      "tables": {
+       "pyq_papers": 36
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 36
+    }
+   },
+   {
+    "topic": "Analogy",
+    "questions": 35,
+    "variants": [
+     {
+      "text": "Analogy",
+      "questions": 35,
+      "tables": {
+       "pyq_papers": 35
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 35
+    }
+   },
+   {
+    "topic": "2025",
+    "questions": 34,
+    "variants": [
+     {
+      "text": "2025",
+      "questions": 34,
+      "tables": {
+       "pyq_papers": 34
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 34
+    }
+   },
+   {
+    "topic": "science",
+    "questions": 34,
+    "variants": [
+     {
+      "text": "science",
+      "questions": 34,
+      "tables": {
+       "quiz_questions": 34
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 34
+    }
+   },
+   {
+    "topic": "Quadrilaterals",
+    "questions": 32,
+    "variants": [
+     {
+      "text": "Quadrilaterals",
+      "questions": 32,
+      "tables": {
+       "pyq_papers": 32
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 32
+    }
+   },
+   {
+    "topic": "General Science",
+    "questions": 31,
+    "variants": [
+     {
+      "text": "General Science",
+      "questions": 31,
+      "tables": {
+       "mock_tests": 31
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 31
+    }
+   },
+   {
+    "topic": "Permutation & Combination",
+    "questions": 30,
+    "variants": [
+     {
+      "text": "Permutation & Combination",
+      "questions": 30,
+      "tables": {
+       "pyq_papers": 30
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 30
+    }
+   },
+   {
+    "topic": "Current Affairs & Polity",
+    "questions": 29,
+    "variants": [
+     {
+      "text": "Current Affairs & Polity",
+      "questions": 29,
+      "tables": {
+       "mock_tests": 29
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 29
+    }
+   },
+   {
+    "topic": "Percentages, Ratio, Profit & Loss and Mixtures",
+    "questions": 29,
+    "variants": [
+     {
+      "text": "Percentages, Ratio, Profit & Loss and Mixtures",
+      "questions": 29,
+      "tables": {
+       "mock_tests": 29
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 29
+    }
+   },
+   {
+    "topic": "environment",
+    "questions": 26,
+    "variants": [
+     {
+      "text": "environment",
+      "questions": 26,
+      "tables": {
+       "quiz_questions": 26
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 26
+    }
+   },
+   {
+    "topic": "Triangles",
+    "questions": 24,
+    "variants": [
+     {
+      "text": "Triangles",
+      "questions": 24,
+      "tables": {
+       "pyq_papers": 24
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 24
+    }
+   },
+   {
+    "topic": "Environment Literacy",
+    "questions": 23,
+    "variants": [
+     {
+      "text": "Environment Literacy",
+      "questions": 23,
+      "tables": {
+       "mock_tests": 23
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 23
+    }
+   },
+   {
+    "topic": "current-affairs",
+    "questions": 21,
+    "variants": [
+     {
+      "text": "current-affairs",
+      "questions": 21,
+      "tables": {
+       "quiz_questions": 21
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 21
+    }
+   },
+   {
+    "topic": "Progression & Series",
+    "questions": 19,
+    "variants": [
+     {
+      "text": "Progression & Series",
+      "questions": 19,
+      "tables": {
+       "pyq_papers": 19
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 19
+    }
+   },
+   {
+    "topic": "Geometry and Mensuration",
+    "questions": 17,
+    "variants": [
+     {
+      "text": "Geometry and Mensuration",
+      "questions": 17,
+      "tables": {
+       "mock_tests": 17
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 17
+    }
+   },
+   {
+    "topic": "Number and Letter Series",
+    "questions": 17,
+    "variants": [
+     {
+      "text": "Number and Letter Series",
+      "questions": 13,
+      "tables": {
+       "mock_tests": 13
+      }
+     },
+     {
+      "text": "Number & Letter Series",
+      "questions": 4,
+      "tables": {
+       "mock_tests": 4
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 17
+    }
+   },
+   {
+    "topic": "Number System and Simplification",
+    "questions": 17,
+    "variants": [
+     {
+      "text": "Number System and Simplification",
+      "questions": 17,
+      "tables": {
+       "mock_tests": 17
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 17
+    }
+   },
+   {
+    "topic": "Analogy, Classification and Word-based Reasoning",
+    "questions": 15,
+    "variants": [
+     {
+      "text": "Analogy, Classification and Word-based Reasoning",
+      "questions": 15,
+      "tables": {
+       "mock_tests": 15
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 15
+    }
+   },
+   {
+    "topic": "Circles",
+    "questions": 14,
+    "variants": [
+     {
+      "text": "Circles",
+      "questions": 14,
+      "tables": {
+       "pyq_papers": 14
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 14
+    }
+   },
+   {
+    "topic": "Indian Art, Culture, Literature and Media",
+    "questions": 14,
+    "variants": [
+     {
+      "text": "Indian Art, Culture, Literature and Media",
+      "questions": 14,
+      "tables": {
+       "mock_tests": 14
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 14
+    }
+   },
+   {
+    "topic": "United Nations and International Organisations",
+    "questions": 14,
+    "variants": [
+     {
+      "text": "United Nations and International Organisations",
+      "questions": 14,
+      "tables": {
+       "mock_tests": 14
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 14
+    }
+   },
+   {
+    "topic": "Firsts in the World and in India",
+    "questions": 13,
+    "variants": [
+     {
+      "text": "Firsts in the World and in India",
+      "questions": 13,
+      "tables": {
+       "mock_tests": 13
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 13
+    }
+   },
+   {
+    "topic": "Coding–Decoding and Symbol Operations",
+    "questions": 12,
+    "variants": [
+     {
+      "text": "Coding–Decoding and Symbol Operations",
+      "questions": 12,
+      "tables": {
+       "mock_tests": 12
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 12
+    }
+   },
+   {
+    "topic": "Geography of India",
+    "questions": 12,
+    "variants": [
+     {
+      "text": "Geography of India",
+      "questions": 12,
+      "tables": {
+       "mock_tests": 12
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 12
+    }
+   },
+   {
+    "topic": "Ranking, Arrangement, Direction and Arithmetical Reasoning",
+    "questions": 12,
+    "variants": [
+     {
+      "text": "Ranking, Arrangement, Direction and Arithmetical Reasoning",
+      "questions": 12,
+      "tables": {
+       "mock_tests": 12
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 12
+    }
+   },
+   {
+    "topic": "Space, Defence and Atomic Energy of India",
+    "questions": 12,
+    "variants": [
+     {
+      "text": "Space, Defence and Atomic Energy of India",
+      "questions": 12,
+      "tables": {
+       "mock_tests": 12
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 12
+    }
+   },
+   {
+    "topic": "2024",
+    "questions": 11,
+    "variants": [
+     {
+      "text": "2024",
+      "questions": 11,
+      "tables": {
+       "pyq_papers": 11
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 11
+    }
+   },
+   {
+    "topic": "Sobriquets, Nicknames and Famous Personalities",
+    "questions": 11,
+    "variants": [
+     {
+      "text": "Sobriquets, Nicknames and Famous Personalities",
+      "questions": 11,
+      "tables": {
+       "mock_tests": 11
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 11
+    }
+   },
+   {
+    "topic": "The World of Sports",
+    "questions": 11,
+    "variants": [
+     {
+      "text": "The World of Sports",
+      "questions": 11,
+      "tables": {
+       "mock_tests": 11
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 11
+    }
+   },
+   {
+    "topic": "Time, Speed, Distance, Work and Boats",
+    "questions": 10,
+    "variants": [
+     {
+      "text": "Time, Speed, Distance, Work and Boats",
+      "questions": 10,
+      "tables": {
+       "mock_tests": 10
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 10
+    }
+   },
+   {
+    "topic": "World Geography",
+    "questions": 10,
+    "variants": [
+     {
+      "text": "World Geography",
+      "questions": 10,
+      "tables": {
+       "mock_tests": 10
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 10
+    }
+   },
+   {
+    "topic": "Averages, Ages and Miscellaneous Arithmetic",
+    "questions": 9,
+    "variants": [
+     {
+      "text": "Averages, Ages and Miscellaneous Arithmetic",
+      "questions": 9,
+      "tables": {
+       "mock_tests": 9
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 9
+    }
+   },
+   {
+    "topic": "Awards, Honours and Prizes",
+    "questions": 9,
+    "variants": [
+     {
+      "text": "Awards, Honours and Prizes",
+      "questions": 9,
+      "tables": {
+       "mock_tests": 9
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 9
+    }
+   },
+   {
+    "topic": "Blood Relations and Family Puzzles",
+    "questions": 9,
+    "variants": [
+     {
+      "text": "Blood Relations and Family Puzzles",
+      "questions": 9,
+      "tables": {
+       "mock_tests": 9
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 9
+    }
+   },
+   {
+    "topic": "Countries, Capitals, Currencies, Parliaments and Emblems",
+    "questions": 9,
+    "variants": [
+     {
+      "text": "Countries, Capitals, Currencies, Parliaments and Emblems",
+      "questions": 9,
+      "tables": {
+       "mock_tests": 9
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 9
+    }
+   },
+   {
+    "topic": "gk-c1",
+    "questions": 7,
+    "variants": [
+     {
+      "text": "gk-c1",
+      "questions": 7,
+      "tables": {
+       "quiz_questions": 7
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 7
+    }
+   },
+   {
+    "topic": "gk-c2",
+    "questions": 7,
+    "variants": [
+     {
+      "text": "gk-c2",
+      "questions": 7,
+      "tables": {
+       "quiz_questions": 7
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 7
+    }
+   },
+   {
+    "topic": "gk-c3",
+    "questions": 7,
+    "variants": [
+     {
+      "text": "gk-c3",
+      "questions": 7,
+      "tables": {
+       "quiz_questions": 7
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 7
+    }
+   },
+   {
+    "topic": "log-c1",
+    "questions": 7,
+    "variants": [
+     {
+      "text": "log-c1",
+      "questions": 7,
+      "tables": {
+       "quiz_questions": 7
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 7
+    }
+   },
+   {
+    "topic": "log-c2",
+    "questions": 7,
+    "variants": [
+     {
+      "text": "log-c2",
+      "questions": 7,
+      "tables": {
+       "quiz_questions": 7
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 7
+    }
+   },
+   {
+    "topic": "log-c3",
+    "questions": 7,
+    "variants": [
+     {
+      "text": "log-c3",
+      "questions": 7,
+      "tables": {
+       "quiz_questions": 7
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 7
+    }
+   },
+   {
+    "topic": "num-c1",
+    "questions": 7,
+    "variants": [
+     {
+      "text": "num-c1",
+      "questions": 7,
+      "tables": {
+       "quiz_questions": 7
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 7
+    }
+   },
+   {
+    "topic": "num-c2",
+    "questions": 7,
+    "variants": [
+     {
+      "text": "num-c2",
+      "questions": 7,
+      "tables": {
+       "quiz_questions": 7
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 7
+    }
+   },
+   {
+    "topic": "num-c3",
+    "questions": 7,
+    "variants": [
+     {
+      "text": "num-c3",
+      "questions": 7,
+      "tables": {
+       "quiz_questions": 7
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 7
+    }
+   },
+   {
+    "topic": "quant-c1",
+    "questions": 7,
+    "variants": [
+     {
+      "text": "quant-c1",
+      "questions": 7,
+      "tables": {
+       "quiz_questions": 7
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 7
+    }
+   },
+   {
+    "topic": "quant-c2",
+    "questions": 7,
+    "variants": [
+     {
+      "text": "quant-c2",
+      "questions": 7,
+      "tables": {
+       "quiz_questions": 7
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 7
+    }
+   },
+   {
+    "topic": "quant-c3",
+    "questions": 7,
+    "variants": [
+     {
+      "text": "quant-c3",
+      "questions": 7,
+      "tables": {
+       "quiz_questions": 7
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 7
+    }
+   },
+   {
+    "topic": "sci-c1",
+    "questions": 7,
+    "variants": [
+     {
+      "text": "sci-c1",
+      "questions": 7,
+      "tables": {
+       "quiz_questions": 7
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 7
+    }
+   },
+   {
+    "topic": "sci-c2",
+    "questions": 7,
+    "variants": [
+     {
+      "text": "sci-c2",
+      "questions": 7,
+      "tables": {
+       "quiz_questions": 7
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 7
+    }
+   },
+   {
+    "topic": "sci-c3",
+    "questions": 7,
+    "variants": [
+     {
+      "text": "sci-c3",
+      "questions": 7,
+      "tables": {
+       "quiz_questions": 7
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 7
+    }
+   },
+   {
+    "topic": "Statistics, Probability and Sets",
+    "questions": 7,
+    "variants": [
+     {
+      "text": "Statistics, Probability and Sets",
+      "questions": 7,
+      "tables": {
+       "mock_tests": 7
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 7
+    }
+   },
+   {
+    "topic": "Important Days and Dates",
+    "questions": 6,
+    "variants": [
+     {
+      "text": "Important Days and Dates",
+      "questions": 6,
+      "tables": {
+       "mock_tests": 6
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 6
+    }
+   },
+   {
+    "topic": "Logical Deduction and Statements",
+    "questions": 6,
+    "variants": [
+     {
+      "text": "Logical Deduction and Statements",
+      "questions": 6,
+      "tables": {
+       "mock_tests": 6
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 6
+    }
+   },
+   {
+    "topic": "Odd One Out & Analogy",
+    "questions": 6,
+    "variants": [
+     {
+      "text": "Odd One Out & Analogy",
+      "questions": 6,
+      "tables": {
+       "mock_tests": 6
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 6
+    }
+   },
+   {
+    "topic": "Simple Interest, Compound Interest and Partnership",
+    "questions": 6,
+    "variants": [
+     {
+      "text": "Simple Interest, Compound Interest and Partnership",
+      "questions": 6,
+      "tables": {
+       "mock_tests": 6
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 6
+    }
+   },
+   {
+    "topic": "Social Reform Movements, Wonders and Miscellaneous",
+    "questions": 6,
+    "variants": [
+     {
+      "text": "Social Reform Movements, Wonders and Miscellaneous",
+      "questions": 6,
+      "tables": {
+       "mock_tests": 6
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 6
+    }
+   },
+   {
+    "topic": "Algebra and Equations",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "Algebra and Equations",
+      "questions": 5,
+      "tables": {
+       "mock_tests": 5
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 5
+    }
+   },
+   {
+    "topic": "Mensuration",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "Mensuration",
+      "questions": 5,
+      "tables": {
+       "mock_tests": 5
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 5
+    }
+   },
+   {
+    "topic": "Geometry",
+    "questions": 3,
+    "variants": [
+     {
+      "text": "Geometry",
+      "questions": 3,
+      "tables": {
+       "mock_tests": 3
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 3
+    }
+   },
+   {
+    "topic": "Match the Following (Reasoning)",
+    "questions": 3,
+    "variants": [
+     {
+      "text": "Match the Following (Reasoning)",
+      "questions": 3,
+      "tables": {
+       "mock_tests": 3
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 3
+    }
+   },
+   {
+    "topic": "Ranking & Order",
+    "questions": 3,
+    "variants": [
+     {
+      "text": "Ranking & Order",
+      "questions": 3,
+      "tables": {
+       "mock_tests": 3
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 3
+    }
+   },
+   {
+    "topic": "Syllogism",
+    "questions": 3,
+    "variants": [
+     {
+      "text": "Syllogism",
+      "questions": 3,
+      "tables": {
+       "mock_tests": 3
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 3
+    }
+   }
+  ],
+  "needs_review": [
+   {
+    "topic": "Alphabetical / Logical Order",
+    "questions": 2,
+    "variants": [
+     {
+      "text": "Alphabetical / Logical Order",
+      "questions": 2,
+      "tables": {
+       "mock_tests": 2
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 2
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "Coding–Decoding",
+    "questions": 2,
+    "variants": [
+     {
+      "text": "Coding–Decoding",
+      "questions": 2,
+      "tables": {
+       "mock_tests": 2
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 2
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "Ratio & Proportion",
+    "questions": 2,
+    "variants": [
+     {
+      "text": "Ratio & Proportion",
+      "questions": 2,
+      "tables": {
+       "mock_tests": 2
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 2
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "Simple Interest",
+    "questions": 2,
+    "variants": [
+     {
+      "text": "Simple Interest",
+      "questions": 2,
+      "tables": {
+       "mock_tests": 2
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 2
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "Simplification",
+    "questions": 2,
+    "variants": [
+     {
+      "text": "Simplification",
+      "questions": 2,
+      "tables": {
+       "mock_tests": 2
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 2
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "Statement & Assumption",
+    "questions": 2,
+    "variants": [
+     {
+      "text": "Statement & Assumption",
+      "questions": 2,
+      "tables": {
+       "mock_tests": 2
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 2
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "2026",
+    "questions": 1,
+    "variants": [
+     {
+      "text": "2026",
+      "questions": 1,
+      "tables": {
+       "pyq_papers": 1
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 1
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "Age Puzzle",
+    "questions": 1,
+    "variants": [
+     {
+      "text": "Age Puzzle",
+      "questions": 1,
+      "tables": {
+       "mock_tests": 1
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 1
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "Ages",
+    "questions": 1,
+    "variants": [
+     {
+      "text": "Ages",
+      "questions": 1,
+      "tables": {
+       "mock_tests": 1
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 1
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "Algebra",
+    "questions": 1,
+    "variants": [
+     {
+      "text": "Algebra",
+      "questions": 1,
+      "tables": {
+       "mock_tests": 1
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 1
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "Averages",
+    "questions": 1,
+    "variants": [
+     {
+      "text": "Averages",
+      "questions": 1,
+      "tables": {
+       "mock_tests": 1
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 1
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "Compound Interest",
+    "questions": 1,
+    "variants": [
+     {
+      "text": "Compound Interest",
+      "questions": 1,
+      "tables": {
+       "mock_tests": 1
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 1
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "Inequality",
+    "questions": 1,
+    "variants": [
+     {
+      "text": "Inequality",
+      "questions": 1,
+      "tables": {
+       "mock_tests": 1
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 1
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "Logical Reasoning",
+    "questions": 1,
+    "variants": [
+     {
+      "text": "Logical Reasoning",
+      "questions": 1,
+      "tables": {
+       "mock_tests": 1
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 1
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "Mathematical Operations",
+    "questions": 1,
+    "variants": [
+     {
+      "text": "Mathematical Operations",
+      "questions": 1,
+      "tables": {
+       "mock_tests": 1
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 1
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "Sets",
+    "questions": 1,
+    "variants": [
+     {
+      "text": "Sets",
+      "questions": 1,
+      "tables": {
+       "mock_tests": 1
+      }
+     }
+    ],
+    "tables": {
+     "mock_tests": 1
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   }
+  ]
+ },
+ "Economics": {
+  "topics": [
+   "National Income",
+   "Income & Employment",
+   "Production & Costs",
+   "Money & Banking",
+   "General",
+   "Balance of Payments",
+   "Government Budget",
+   "Consumer Behaviour",
+   "Introduction",
+   "Market Equilibrium",
+   "Development Experience (1947-90)",
+   "Sustainable Economic Development",
+   "Development Experience of India",
+   "Forms of Market",
+   "Human Capital Formation",
+   "Economic Reforms (1991)",
+   "Employment",
+   "Rural Development"
+  ],
+  "detail": [
+   {
+    "topic": "National Income",
+    "questions": 286,
+    "variants": [
+     {
+      "text": "National Income",
+      "questions": 286,
+      "tables": {
+       "pyq_papers": 286
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 286
+    }
+   },
+   {
+    "topic": "Income & Employment",
+    "questions": 284,
+    "variants": [
+     {
+      "text": "Income & Employment",
+      "questions": 284,
+      "tables": {
+       "pyq_papers": 284
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 284
+    }
+   },
+   {
+    "topic": "Production & Costs",
+    "questions": 214,
+    "variants": [
+     {
+      "text": "Production & Costs",
+      "questions": 214,
+      "tables": {
+       "pyq_papers": 214
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 214
+    }
+   },
+   {
+    "topic": "Money & Banking",
+    "questions": 205,
+    "variants": [
+     {
+      "text": "Money & Banking",
+      "questions": 205,
+      "tables": {
+       "pyq_papers": 205
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 205
+    }
+   },
+   {
+    "topic": "General",
+    "questions": 200,
+    "variants": [
+     {
+      "text": "General",
+      "questions": 200,
+      "tables": {
+       "pyq_papers": 200
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 200
+    }
+   },
+   {
+    "topic": "Balance of Payments",
+    "questions": 193,
+    "variants": [
+     {
+      "text": "Balance of Payments",
+      "questions": 193,
+      "tables": {
+       "pyq_papers": 193
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 193
+    }
+   },
+   {
+    "topic": "Government Budget",
+    "questions": 178,
+    "variants": [
+     {
+      "text": "Government Budget",
+      "questions": 178,
+      "tables": {
+       "pyq_papers": 178
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 178
+    }
+   },
+   {
+    "topic": "Consumer Behaviour",
+    "questions": 155,
+    "variants": [
+     {
+      "text": "Consumer Behaviour",
+      "questions": 155,
+      "tables": {
+       "pyq_papers": 155
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 155
+    }
+   },
+   {
+    "topic": "Introduction",
+    "questions": 100,
+    "variants": [
+     {
+      "text": "Introduction",
+      "questions": 100,
+      "tables": {
+       "pyq_papers": 100
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 100
+    }
+   },
+   {
+    "topic": "Market Equilibrium",
+    "questions": 98,
+    "variants": [
+     {
+      "text": "Market Equilibrium",
+      "questions": 98,
+      "tables": {
+       "pyq_papers": 98
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 98
+    }
+   },
+   {
+    "topic": "Development Experience (1947-90)",
+    "questions": 77,
+    "variants": [
+     {
+      "text": "Development Experience (1947-90)",
+      "questions": 77,
+      "tables": {
+       "pyq_papers": 77
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 77
+    }
+   },
+   {
+    "topic": "Sustainable Economic Development",
+    "questions": 73,
+    "variants": [
+     {
+      "text": "Sustainable Economic Development",
+      "questions": 73,
+      "tables": {
+       "pyq_papers": 73
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 73
+    }
+   },
+   {
+    "topic": "Development Experience of India",
+    "questions": 71,
+    "variants": [
+     {
+      "text": "Development Experience of India",
+      "questions": 71,
+      "tables": {
+       "pyq_papers": 71
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 71
+    }
+   },
+   {
+    "topic": "Forms of Market",
+    "questions": 68,
+    "variants": [
+     {
+      "text": "Forms of Market",
+      "questions": 68,
+      "tables": {
+       "pyq_papers": 68
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 68
+    }
+   },
+   {
+    "topic": "Human Capital Formation",
+    "questions": 59,
+    "variants": [
+     {
+      "text": "Human Capital Formation",
+      "questions": 59,
+      "tables": {
+       "pyq_papers": 59
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 59
+    }
+   },
+   {
+    "topic": "Economic Reforms (1991)",
+    "questions": 47,
+    "variants": [
+     {
+      "text": "Economic Reforms (1991)",
+      "questions": 47,
+      "tables": {
+       "pyq_papers": 47
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 47
+    }
+   },
+   {
+    "topic": "Employment",
+    "questions": 45,
+    "variants": [
+     {
+      "text": "Employment",
+      "questions": 45,
+      "tables": {
+       "pyq_papers": 45
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 45
+    }
+   },
+   {
+    "topic": "Rural Development",
+    "questions": 43,
+    "variants": [
+     {
+      "text": "Rural Development",
+      "questions": 43,
+      "tables": {
+       "pyq_papers": 43
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 43
+    }
+   }
+  ],
+  "needs_review": [
+   {
+    "topic": "Poverty",
+    "questions": 1,
+    "variants": [
+     {
+      "text": "Poverty",
+      "questions": 1,
+      "tables": {
+       "pyq_papers": 1
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 1
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   }
+  ]
+ },
+ "Political Science": {
+  "topics": [
+   "Politics in India Since Independence",
+   "Contemporary World Politics",
+   "Congress Split",
+   "Shastri Era"
+  ],
+  "detail": [
+   {
+    "topic": "Politics in India Since Independence",
+    "questions": 33,
+    "variants": [
+     {
+      "text": "Politics in India Since Independence",
+      "questions": 33,
+      "tables": {
+       "pyq_papers": 33
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 33
+    }
+   },
+   {
+    "topic": "Contemporary World Politics",
+    "questions": 16,
+    "variants": [
+     {
+      "text": "Contemporary World Politics",
+      "questions": 16,
+      "tables": {
+       "pyq_papers": 16
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 16
+    }
+   },
+   {
+    "topic": "Congress Split",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "Congress Split",
+      "questions": 5,
+      "tables": {
+       "pyq_papers": 5
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 5
+    }
+   },
+   {
+    "topic": "Shastri Era",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "Shastri Era",
+      "questions": 5,
+      "tables": {
+       "pyq_papers": 5
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 5
+    }
+   }
+  ],
+  "needs_review": [
+   {
+    "topic": "Political Science",
+    "questions": 100,
+    "variants": [
+     {
+      "text": "Political Science",
+      "questions": 100,
+      "tables": {
+       "pyq_papers": 100
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 100
+    },
+    "reasons": [
+     "same as the subject name"
+    ]
+   },
+   {
+    "topic": "day-01",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-01",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-02",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-02",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-03",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-03",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-04",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-04",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-05",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-05",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-06",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-06",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-07",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-07",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-08",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-08",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-09",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-09",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-10",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-10",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-11",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-11",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-12",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-12",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-13",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-13",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-14",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-14",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-15",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-15",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-16",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-16",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-17",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-17",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-18",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-18",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-19",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-19",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-20",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-20",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-21",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-21",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-22",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-22",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-23",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-23",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-24",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-24",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-25",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-25",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-26",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-26",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-27",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-27",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-28",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-28",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-29",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-29",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-30",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-30",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-31",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-31",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-32",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-32",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-33",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-33",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-34",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-34",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-35",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-35",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-36",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-36",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-37",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-37",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-38",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-38",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-39",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-39",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-40",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-40",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-41",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-41",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-42",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-42",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-43",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-43",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-44",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-44",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-45",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-45",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-46",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-46",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-47",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-47",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-48",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-48",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-49",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-49",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-50",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-50",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-51",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-51",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-52",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-52",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-53",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-53",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-54",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-54",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-55",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-55",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-56",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-56",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-57",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-57",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-58",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-58",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-59",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-59",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-60",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-60",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "Global Institutions",
+    "questions": 2,
+    "variants": [
+     {
+      "text": "Global Institutions",
+      "questions": 2,
+      "tables": {
+       "pyq_papers": 2
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 2
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "Globalisation",
+    "questions": 2,
+    "variants": [
+     {
+      "text": "Globalisation",
+      "questions": 2,
+      "tables": {
+       "pyq_papers": 2
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 2
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "Indian Politics",
+    "questions": 2,
+    "variants": [
+     {
+      "text": "Indian Politics",
+      "questions": 2,
+      "tables": {
+       "pyq_papers": 2
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 2
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "Planning in India",
+    "questions": 2,
+    "variants": [
+     {
+      "text": "Planning in India",
+      "questions": 2,
+      "tables": {
+       "pyq_papers": 2
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 2
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "Political Parties",
+    "questions": 2,
+    "variants": [
+     {
+      "text": "Political Parties",
+      "questions": 2,
+      "tables": {
+       "pyq_papers": 2
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 2
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "Regional Organisations",
+    "questions": 2,
+    "variants": [
+     {
+      "text": "Regional Organisations",
+      "questions": 2,
+      "tables": {
+       "pyq_papers": 2
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 2
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "Social Movements",
+    "questions": 2,
+    "variants": [
+     {
+      "text": "Social Movements",
+      "questions": 2,
+      "tables": {
+       "pyq_papers": 2
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 2
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "US Hegemony",
+    "questions": 2,
+    "variants": [
+     {
+      "text": "US Hegemony",
+      "questions": 2,
+      "tables": {
+       "pyq_papers": 2
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 2
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "Arms Control",
+    "questions": 1,
+    "variants": [
+     {
+      "text": "Arms Control",
+      "questions": 1,
+      "tables": {
+       "pyq_papers": 1
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 1
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "Backward Classes",
+    "questions": 1,
+    "variants": [
+     {
+      "text": "Backward Classes",
+      "questions": 1,
+      "tables": {
+       "pyq_papers": 1
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 1
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "Coalition Politics",
+    "questions": 1,
+    "variants": [
+     {
+      "text": "Coalition Politics",
+      "questions": 1,
+      "tables": {
+       "pyq_papers": 1
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 1
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "Cold War",
+    "questions": 1,
+    "variants": [
+     {
+      "text": "Cold War",
+      "questions": 1,
+      "tables": {
+       "pyq_papers": 1
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 1
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "Cold War History",
+    "questions": 1,
+    "variants": [
+     {
+      "text": "Cold War History",
+      "questions": 1,
+      "tables": {
+       "pyq_papers": 1
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 1
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "Electoral Reforms",
+    "questions": 1,
+    "variants": [
+     {
+      "text": "Electoral Reforms",
+      "questions": 1,
+      "tables": {
+       "pyq_papers": 1
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 1
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "Electoral System",
+    "questions": 1,
+    "variants": [
+     {
+      "text": "Electoral System",
+      "questions": 1,
+      "tables": {
+       "pyq_papers": 1
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 1
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "Emergency in India",
+    "questions": 1,
+    "variants": [
+     {
+      "text": "Emergency in India",
+      "questions": 1,
+      "tables": {
+       "pyq_papers": 1
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 1
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "Environment Politics",
+    "questions": 1,
+    "variants": [
+     {
+      "text": "Environment Politics",
+      "questions": 1,
+      "tables": {
+       "pyq_papers": 1
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 1
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "Foreign Policy",
+    "questions": 1,
+    "variants": [
+     {
+      "text": "Foreign Policy",
+      "questions": 1,
+      "tables": {
+       "pyq_papers": 1
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 1
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "Global Commons",
+    "questions": 1,
+    "variants": [
+     {
+      "text": "Global Commons",
+      "questions": 1,
+      "tables": {
+       "pyq_papers": 1
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 1
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "Global Security and Environment",
+    "questions": 1,
+    "variants": [
+     {
+      "text": "Global Security and Environment",
+      "questions": 1,
+      "tables": {
+       "pyq_papers": 1
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 1
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "India Foreign Policy",
+    "questions": 1,
+    "variants": [
+     {
+      "text": "India Foreign Policy",
+      "questions": 1,
+      "tables": {
+       "pyq_papers": 1
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 1
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "India Pakistan",
+    "questions": 1,
+    "variants": [
+     {
+      "text": "India Pakistan",
+      "questions": 1,
+      "tables": {
+       "pyq_papers": 1
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 1
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "Indian Elections",
+    "questions": 1,
+    "variants": [
+     {
+      "text": "Indian Elections",
+      "questions": 1,
+      "tables": {
+       "pyq_papers": 1
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 1
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "Indian Independence",
+    "questions": 1,
+    "variants": [
+     {
+      "text": "Indian Independence",
+      "questions": 1,
+      "tables": {
+       "pyq_papers": 1
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 1
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "Non-Aligned Movement",
+    "questions": 1,
+    "variants": [
+     {
+      "text": "Non-Aligned Movement",
+      "questions": 1,
+      "tables": {
+       "pyq_papers": 1
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 1
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "Popular Movements",
+    "questions": 1,
+    "variants": [
+     {
+      "text": "Popular Movements",
+      "questions": 1,
+      "tables": {
+       "pyq_papers": 1
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 1
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "Post Cold War",
+    "questions": 1,
+    "variants": [
+     {
+      "text": "Post Cold War",
+      "questions": 1,
+      "tables": {
+       "pyq_papers": 1
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 1
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "Regional Politics",
+    "questions": 1,
+    "variants": [
+     {
+      "text": "Regional Politics",
+      "questions": 1,
+      "tables": {
+       "pyq_papers": 1
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 1
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "Security Studies",
+    "questions": 1,
+    "variants": [
+     {
+      "text": "Security Studies",
+      "questions": 1,
+      "tables": {
+       "pyq_papers": 1
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 1
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "Social Reform",
+    "questions": 1,
+    "variants": [
+     {
+      "text": "Social Reform",
+      "questions": 1,
+      "tables": {
+       "pyq_papers": 1
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 1
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "South Asia",
+    "questions": 1,
+    "variants": [
+     {
+      "text": "South Asia",
+      "questions": 1,
+      "tables": {
+       "pyq_papers": 1
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 1
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "State Formation",
+    "questions": 1,
+    "variants": [
+     {
+      "text": "State Formation",
+      "questions": 1,
+      "tables": {
+       "pyq_papers": 1
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 1
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   },
+   {
+    "topic": "State Reorganisation",
+    "questions": 1,
+    "variants": [
+     {
+      "text": "State Reorganisation",
+      "questions": 1,
+      "tables": {
+       "pyq_papers": 1
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 1
+    },
+    "reasons": [
+     "≤2 questions"
+    ]
+   }
+  ]
+ },
+ "History": {
+  "topics": [
+   "Framing the Constitution",
+   "Rebels and the Raj",
+   "Kings, Farmers and Towns",
+   "An Imperial Capital: Vijayanagara",
+   "Colonialism and the Countryside",
+   "Bhakti-Sufi Traditions",
+   "Bricks, Beads and Bones",
+   "Kinship, Caste and Class",
+   "Mahatma Gandhi and the Nationalist Movement",
+   "Peasants, Zamindars and the State",
+   "Thinkers, Beliefs and Buildings",
+   "Through the Eyes of Travellers"
+  ],
+  "detail": [
+   {
+    "topic": "Framing the Constitution",
+    "questions": 8,
+    "variants": [
+     {
+      "text": "Framing the Constitution",
+      "questions": 8,
+      "tables": {
+       "pyq_papers": 8
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 8
+    }
+   },
+   {
+    "topic": "Rebels and the Raj",
+    "questions": 8,
+    "variants": [
+     {
+      "text": "Rebels and the Raj",
+      "questions": 8,
+      "tables": {
+       "pyq_papers": 8
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 8
+    }
+   },
+   {
+    "topic": "Kings, Farmers and Towns",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "Kings, Farmers and Towns",
+      "questions": 5,
+      "tables": {
+       "pyq_papers": 5
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 5
+    }
+   },
+   {
+    "topic": "An Imperial Capital: Vijayanagara",
+    "questions": 4,
+    "variants": [
+     {
+      "text": "An Imperial Capital: Vijayanagara",
+      "questions": 4,
+      "tables": {
+       "pyq_papers": 4
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 4
+    }
+   },
+   {
+    "topic": "Colonialism and the Countryside",
+    "questions": 4,
+    "variants": [
+     {
+      "text": "Colonialism and the Countryside",
+      "questions": 4,
+      "tables": {
+       "pyq_papers": 4
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 4
+    }
+   },
+   {
+    "topic": "Bhakti-Sufi Traditions",
+    "questions": 3,
+    "variants": [
+     {
+      "text": "Bhakti-Sufi Traditions",
+      "questions": 3,
+      "tables": {
+       "pyq_papers": 3
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 3
+    }
+   },
+   {
+    "topic": "Bricks, Beads and Bones",
+    "questions": 3,
+    "variants": [
+     {
+      "text": "Bricks, Beads and Bones",
+      "questions": 3,
+      "tables": {
+       "pyq_papers": 3
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 3
+    }
+   },
+   {
+    "topic": "Kinship, Caste and Class",
+    "questions": 3,
+    "variants": [
+     {
+      "text": "Kinship, Caste and Class",
+      "questions": 3,
+      "tables": {
+       "pyq_papers": 3
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 3
+    }
+   },
+   {
+    "topic": "Mahatma Gandhi and the Nationalist Movement",
+    "questions": 3,
+    "variants": [
+     {
+      "text": "Mahatma Gandhi and the Nationalist Movement",
+      "questions": 3,
+      "tables": {
+       "pyq_papers": 3
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 3
+    }
+   },
+   {
+    "topic": "Peasants, Zamindars and the State",
+    "questions": 3,
+    "variants": [
+     {
+      "text": "Peasants, Zamindars and the State",
+      "questions": 3,
+      "tables": {
+       "pyq_papers": 3
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 3
+    }
+   },
+   {
+    "topic": "Thinkers, Beliefs and Buildings",
+    "questions": 3,
+    "variants": [
+     {
+      "text": "Thinkers, Beliefs and Buildings",
+      "questions": 3,
+      "tables": {
+       "pyq_papers": 3
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 3
+    }
+   },
+   {
+    "topic": "Through the Eyes of Travellers",
+    "questions": 3,
+    "variants": [
+     {
+      "text": "Through the Eyes of Travellers",
+      "questions": 3,
+      "tables": {
+       "pyq_papers": 3
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 3
+    }
+   }
+  ],
+  "needs_review": [
+   {
+    "topic": "History",
+    "questions": 100,
+    "variants": [
+     {
+      "text": "History",
+      "questions": 100,
+      "tables": {
+       "pyq_papers": 100
+      }
+     }
+    ],
+    "tables": {
+     "pyq_papers": 100
+    },
+    "reasons": [
+     "same as the subject name"
+    ]
+   },
+   {
+    "topic": "day-01",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-01",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-02",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-02",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-03",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-03",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-04",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-04",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-05",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-05",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-06",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-06",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-07",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-07",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-08",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-08",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-09",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-09",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-10",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-10",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-11",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-11",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-12",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-12",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-13",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-13",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-14",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-14",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-15",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-15",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-16",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-16",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-17",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-17",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-18",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-18",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-19",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-19",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-20",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-20",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-21",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-21",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-22",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-22",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-23",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-23",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-24",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-24",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-25",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-25",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-26",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-26",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-27",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-27",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-28",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-28",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-29",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-29",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-30",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-30",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-31",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-31",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-32",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-32",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-33",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-33",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-34",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-34",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-35",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-35",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-36",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-36",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-37",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-37",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-38",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-38",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-39",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-39",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-40",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-40",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-41",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-41",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-42",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-42",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-43",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-43",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-44",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-44",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-45",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-45",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-46",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-46",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-47",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-47",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-48",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-48",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-49",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-49",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-50",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-50",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-51",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-51",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-52",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-52",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-53",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-53",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-54",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-54",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-55",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-55",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-56",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-56",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-57",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-57",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-58",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-58",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-59",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-59",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   },
+   {
+    "topic": "day-60",
+    "questions": 5,
+    "variants": [
+     {
+      "text": "day-60",
+      "questions": 5,
+      "tables": {
+       "quiz_questions": 5
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 5
+    },
+    "reasons": [
+     "quiz day bucket, not a topic"
+    ]
+   }
+  ]
+ },
+ "(none)": {
+  "topics": [
+   "synonyms",
+   "tenses",
+   "voice"
+  ],
+  "detail": [
+   {
+    "topic": "synonyms",
+    "questions": 50,
+    "variants": [
+     {
+      "text": "synonyms",
+      "questions": 50,
+      "tables": {
+       "quiz_questions": 50
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 50
+    }
+   },
+   {
+    "topic": "tenses",
+    "questions": 25,
+    "variants": [
+     {
+      "text": "tenses",
+      "questions": 25,
+      "tables": {
+       "quiz_questions": 25
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 25
+    }
+   },
+   {
+    "topic": "voice",
+    "questions": 25,
+    "variants": [
+     {
+      "text": "voice",
+      "questions": 25,
+      "tables": {
+       "quiz_questions": 25
+      }
+     }
+    ],
+    "tables": {
+     "quiz_questions": 25
+    }
+   }
+  ],
+  "needs_review": []
+ }
+}

@@ -1723,6 +1723,11 @@ function mockToPaper(mock) {
       answer_index: typeof q.answer_index === 'number' ? q.answer_index : PQ_LETTERS.indexOf(q.answer),
       passage: passage || undefined,
       figure: q.figure,
+      /* carried through only when the row actually has them — no invented
+         topic/difficulty/explanation for older mocks that never stored them */
+      ...(q.topic ? { topic: q.topic } : {}),
+      ...(q.difficulty ? { difficulty: q.difficulty } : {}),
+      ...(q.explanation ? { explanation: q.explanation } : {}),
     }
   })
   return {
@@ -1735,6 +1740,7 @@ function mockToPaper(mock) {
     correct_marks: 5,
     negative_marks: -1,
     flat: true,
+    ...(mock.subject ? { subject: mock.subject } : {}),
     questions,
   }
 }
