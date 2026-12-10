@@ -20,6 +20,27 @@ const QUEUE_KEY = 'cp_attempt_queue'
 const IMPORT_FLAG = uid => `cp_attempts_imported_${uid}`
 const LOCAL_HISTORY = 'cp_pyq_attempts'
 const MAX_QUEUE = 200
+/* Until the migrations are applied on an environment, `submit_attempt` does not
+   exist. Detect that once and back off for a few hours instead of hammering a
+   missing endpoint on every load; attempts stay in the local history. */
+const OFF_KEY = 'cp_attempt_sync_off'
+const OFF_TTL_MS = 6 * 60 * 60 * 1000
+
+function syncDisabled() {
+  try { return Number(localStorage.getItem(OFF_KEY) || 0) > Date.now() } catch { return false }
+}
+
+function disableSync() {
+  try { localStorage.setItem(OFF_KEY, String(Date.now() + OFF_TTL_MS)) } catch { /* ignore */ }
+}
+
+function isMissingRpc(error) {
+  if (!error) return false
+  const msg = String(error.message || '').toLowerCase()
+  return error.code === 'PGRST202'
+    || msg.includes('could not find the function')
+    || msg.includes('function public.submit_attempt')
+}
 const BACKOFF_MS = [0, 15_000, 60_000, 5 * 60_000, 15 * 60_000]
 
 /* ── helpers ─────────────────────────────────────────────────────────── */
@@ -104,6 +125,7 @@ let flushing = false
 export async function flushAttemptQueue() {
   if (flushing) return { sent: 0, pending: queueSize() }
   if (isGuest()) return { sent: 0, pending: queueSize() }
+  if (syncDisabled()) return { sent: 0, pending: queueSize() }
   const uid = await currentUserId()
   if (!uid) return { sent: 0, pending: queueSize() }
   if (typeof navigator !== 'undefined' && navigator.onLine === false) return { sent: 0, pending: queueSize() }
@@ -120,6 +142,7 @@ export async function flushAttemptQueue() {
       if ((item.nextAt || 0) > now) { keep.push(item); continue }
       const { error } = await supabase.rpc('submit_attempt', { p: item.payload })
       if (error) {
+        if (isMissingRpc(error)) { disableSync(); keep.push(item); break }
         const tries = (item.tries || 0) + 1
         keep.push({ ...item, tries, nextAt: Date.now() + (BACKOFF_MS[Math.min(tries, BACKOFF_MS.length - 1)] || 0) })
       } else {
@@ -139,6 +162,7 @@ export async function flushAttemptQueue() {
 export async function importLocalAttempts(userId) {
   if (!userId) return { imported: 0, skipped: true }
   if (isGuest()) return { imported: 0, skipped: true }
+  if (syncDisabled()) return { imported: 0, skipped: true }
   try {
     if (localStorage.getItem(IMPORT_FLAG(userId))) return { imported: 0, skipped: true }
   } catch { return { imported: 0, skipped: true } }
@@ -174,7 +198,10 @@ export async function importLocalAttempts(userId) {
   let imported = 0
   for (const payload of queued) {
     const { error } = await supabase.rpc('submit_attempt', { p: payload })
-    if (error) return { imported, skipped: false, error: error.message }
+    if (error) {
+      if (isMissingRpc(error)) disableSync()
+      return { imported, skipped: false, error: error.message }
+    }
     imported++
   }
   try { localStorage.setItem(IMPORT_FLAG(userId), '1') } catch { /* ignore */ }
