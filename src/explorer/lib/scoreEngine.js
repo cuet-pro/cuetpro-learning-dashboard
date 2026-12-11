@@ -129,6 +129,11 @@ const COURSE_ALIASES = {
   'bvocsoftwaredevelopment': 'bvocsofwaredevelopment', // Handles JSON typo
 }
 
+/* NOTE: course_requirements.json stores { course, combinations[] }, but this
+   function reads `entry.eligibility` — so handing it the raw file always
+   returns null and getScoreBreakdown falls back to "top 4, always eligible".
+   Analysis → DU reach maps the field first (src/lib/duReach.js). The Explorer
+   still passes the raw file, so its eligibility check keeps that fallback. */
 function findEligibility(courseName, courseRequirements) {
   let query = norm(courseName).replace(/[^a-z0-9]/g, '')
   query = COURSE_ALIASES[query] || query
