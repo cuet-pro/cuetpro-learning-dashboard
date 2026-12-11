@@ -9,7 +9,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import {
   Home, Target, FileQuestion, BookOpen, Info, RefreshCw, ChevronRight,
-  ArrowLeft, CheckCircle2, AlertTriangle, Clock, MinusCircle, WifiOff,
+  ArrowLeft, CheckCircle2, AlertTriangle, Clock, MinusCircle, WifiOff, GraduationCap,
 } from 'lucide-react'
 import { useProfile } from '../lib/profile'
 import { useAuth } from '../lib/auth'
@@ -19,6 +19,12 @@ import {
 } from '../lib/analysisQueries'
 import PyqReview from './PyqReview'
 import frequency from '../data/pyqTopicFrequency.json'
+import courseRequirements from '../explorer/data/course_requirements.json'
+import { offerings } from '../data/duData'
+import {
+  meritFor, cutoffFor, compareToCutoff, collegeOfferings, scoreableProgrammes,
+  subjectMarksFrom, CATEGORY_KEYS, MARKS_PER_SUBJECT,
+} from '../lib/duReach'
 import {
   istDayKey, rankTopics, readPlanSnapshot, writePlanSnapshot, isPlanStale, PLAN_SIZE,
 } from '../lib/todayPlan'
@@ -29,6 +35,7 @@ const TABS = [
   { id: 'focus', label: 'Strong & weak', icon: Target },
   { id: 'papers', label: 'Mock papers', icon: FileQuestion },
   { id: 'mistakes', label: 'Mistake book', icon: BookOpen },
+  { id: 'du', label: 'DU reach', icon: GraduationCap },
 ]
 
 const pct = v => (v == null ? '—' : Math.round(v) + '%')
@@ -114,6 +121,7 @@ export default function Analysis({ onNavigate }) {
           {tab === 'focus' && <FocusTab data={state.data} scope={scope} />}
           {tab === 'papers' && <PapersTab data={state.data} scope={scope} />}
           {tab === 'mistakes' && <MistakesTab data={state.data} uid={uid} onReload={load} />}
+          {tab === 'du' && <DuReachTab attempts={state.data.attempts} profile={profile} />}
         </>
       )}
     </div>
@@ -692,5 +700,176 @@ function MistakesTab({ data, uid, onReload }) {
         </section>
       )}
     </>
+  )
+}
+
+/* ═══════════ DU reach — my mocks vs last year's cutoff ═══════════ */
+
+const DU_KEY = 'cp_du_reach'
+
+function readDuChoice() {
+  try { return JSON.parse(localStorage.getItem(DU_KEY) || '{}') } catch { return {} }
+}
+function writeDuChoice(v) {
+  try { localStorage.setItem(DU_KEY, JSON.stringify(v)) } catch { /* storage blocked */ }
+}
+
+function DuReachTab({ attempts, profile }) {
+  const [choice, setChoice] = useState(readDuChoice)
+  const save = patch => setChoice(prev => {
+    const next = { ...prev, ...patch }
+    writeDuChoice(next)
+    return next
+  })
+
+  const marks = useMemo(() => subjectMarksFrom(attempts), [attempts])
+  const rows = useMemo(() => collegeOfferings(offerings, profile.dreamCollege), [profile.dreamCollege])
+  const programmes = useMemo(() => scoreableProgrammes(rows, courseRequirements), [rows])
+
+  const offering = programmes.find(p => p.programId === choice.programId) || null
+  const merit = useMemo(
+    () => (offering ? meritFor({ programName: offering.programName, marks, courseRequirements }) : null),
+    [offering, marks],
+  )
+  const cut = useMemo(
+    () => (offering ? cutoffFor(offering, choice.category, choice.gender || profile.gender) : null),
+    [offering, choice.category, choice.gender, profile.gender],
+  )
+  const cmp = useMemo(
+    () => (merit ? compareToCutoff({ merit: merit.merit, max: merit.max, cutoff: cut?.best }) : null),
+    [merit, cut],
+  )
+
+  if (!profile.dreamCollege) {
+    return (
+      <section className="an-card an-state">
+        <span className="an-state-ico"><GraduationCap size={18} /></span>
+        <b>Set a dream college first</b>
+        <p>DU reach compares your mocks with the cutoff of your chosen college and programme. Add a dream college in Profile and come back.</p>
+        <a className="btn btn-outline-sm" href="/?ch=profile">Open Profile</a>
+      </section>
+    )
+  }
+
+  if (rows.length === 0) {
+    return (
+      <section className="an-card an-state">
+        <span className="an-state-ico"><GraduationCap size={18} /></span>
+        <b>We couldn&apos;t match “{profile.dreamCollege}” to a DU college</b>
+        <p>Nothing is guessed here — pick the college from the DU Explorer and set it as your dream college.</p>
+        <a className="btn btn-outline-sm" href="/?ch=explorer">Open DU Explorer</a>
+      </section>
+    )
+  }
+
+  return (
+    <section className="an-card">
+      <div className="an-card-head">
+        <div>
+          <h3 className="an-card-title">DU reach</h3>
+          <p className="an-card-sub">
+            {rows[0].collegeName || rows[0].college} · your mocks vs the published CSAS 2026 cutoff
+          </p>
+        </div>
+      </div>
+
+      <div className="du-controls">
+        <label className="du-field">
+          <span>Programme</span>
+          <select className="du-select" value={choice.programId || ''} onChange={e => save({ programId: e.target.value })}>
+            <option value="">Choose a programme…</option>
+            {programmes.map(p => <option key={p.programId} value={p.programId}>{p.programName}</option>)}
+          </select>
+        </label>
+
+        <label className="du-field">
+          <span>Category</span>
+          <select className="du-select" value={choice.category || ''} onChange={e => save({ category: e.target.value })}>
+            <option value="">Choose your category…</option>
+            {CATEGORY_KEYS.map(c => <option key={c} value={c}>{c === 'ORPHAN' ? 'Orphan' : c}</option>)}
+          </select>
+        </label>
+
+        {choice.category === 'ORPHAN' && (
+          <label className="du-field">
+            <span>Gender (orphan quota)</span>
+            <select className="du-select" value={choice.gender || (profile.gender === 'male' || profile.gender === 'female' ? profile.gender : '')} onChange={e => save({ gender: e.target.value })}>
+              <option value="">Choose…</option>
+              <option value="female">Female</option>
+              <option value="male">Male</option>
+            </select>
+          </label>
+        )}
+      </div>
+
+      {programmes.length === 0 && (
+        <p className="muted-empty">No programme at this college has both an eligibility rule and a cutoff in our data.</p>
+      )}
+
+      {!choice.programId && programmes.length > 0 && (
+        <p className="muted-empty">Choose a programme to see where your mocks stand.</p>
+      )}
+
+      {offering && !choice.category && (
+        <p className="muted-empty">Choose your category — cutoffs differ by category and we never assume UR.</p>
+      )}
+
+      {offering && merit && !merit.hasRule && (
+        <p className="muted-empty">No eligibility rule in our data for {offering.programName}, so no merit score is shown.</p>
+      )}
+
+      {offering && merit?.hasRule && !merit.eligible && (
+        <div className="du-missing">
+          <b>You need a full mock in {merit.missing.join(' and ')}</b>
+          <p>
+            {offering.programName} requires {merit.missing.join(' and ')}. Without a full mock there,
+            the merit score cannot be built — so no comparison is shown.
+          </p>
+          <a className="btn btn-outline-sm" href="/?ch=studykit">Take that mock</a>
+        </div>
+      )}
+
+      {offering && merit?.eligible && choice.category && (
+        <div className="du-result">
+          <div className="du-merit">
+            <span className="du-merit-label">Your merit (latest full mocks)</span>
+            <b className="du-merit-value">{merit.merit}<i>/{merit.max}</i></b>
+            <span className="du-merit-sub">
+              {merit.countedLabels.map((label, i) => `${label} ${merit.subjectScores[merit.counted[i]]}`).join(' + ')}
+            </span>
+          </div>
+
+          <div className="du-cut">
+            <span className="du-merit-label">{cut?.key || '—'} cutoff · CSAS 2026</span>
+            <b className="du-merit-value">{cut?.best == null ? '—' : cut.best.toFixed(2)}</b>
+            <span className="du-merit-sub">
+              {cut?.best == null
+                ? 'no cutoff published for this category'
+                : `best of rounds 1–3 (round ${cut.bestRound})${cut.round1 != null ? ` · round 1 ${cut.round1.toFixed(2)}` : ''}`}
+            </span>
+          </div>
+
+          <div className={'du-gap ' + (cmp?.comparable ? (cmp.gap >= 0 ? 'up' : 'down') : '')}>
+            <span className="du-merit-label">Gap</span>
+            <b className="du-merit-value">
+              {cmp?.comparable ? (cmp.gap >= 0 ? '+' : '') + cmp.gap.toFixed(1) : '—'}
+            </b>
+            <span className="du-merit-sub">
+              {!cmp ? '' : cmp.comparable
+                ? (cmp.gap >= 0 ? 'above the published cutoff' : 'below the published cutoff')
+                : cmp.why === 'scale'
+                  ? 'cutoff is on a different scale than this merit — not compared'
+                  : cmp.why === 'no-cutoff' ? 'no cutoff for this category' : ''}
+            </span>
+          </div>
+        </div>
+      )}
+
+      <p className="du-note">
+        Estimate from your CUET Pro mocks against the CSAS 2026 cutoff (source: admission.uod.ac.in/2026).
+        Your merit uses the latest full mock per subject and only the subjects this programme counts
+        (max {MARKS_PER_SUBJECT} per subject). Cutoffs move every year — this is not an admission prediction.
+      </p>
+    </section>
   )
 }

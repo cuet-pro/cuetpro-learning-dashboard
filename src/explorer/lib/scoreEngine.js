@@ -1,4 +1,4 @@
-import { languages } from './constants'
+import { languages } from './constants.js'
 
 // ─── Constants (mirror Python engine) ────────────────────────────────────────
 const MARKS_PER_SUBJECT = 250   // CUET max per paper
@@ -309,4 +309,8 @@ export function computeSmartScore(subjectEntries, courseName, courseRequirements
 }
 
 export { getScoreBreakdown }
+
+/* Reused by Analysis → DU reach so eligibility is parsed exactly the same way
+   as the Explorer does (no second, drifting parser). */
+export { parseCombinationRule, findEligibility, subjectToTokens }
 

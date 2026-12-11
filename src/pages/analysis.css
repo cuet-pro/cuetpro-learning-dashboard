@@ -596,3 +596,26 @@
   .plan-row { grid-template-columns: 24px 1fr; }
   .plan-cta { grid-column: 2; justify-self: start; }
 }
+
+/* ═══ DU reach ═══ */
+.du-controls { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.du-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.du-field > span { font-size: 11px; font-weight: 600; color: var(--text-tertiary); }
+.du-select { width: 100%; padding: 9px 10px; border: 1px solid var(--gray-200); border-radius: 9px; background: var(--gray-0); color: var(--text-primary); font-size: 12.5px; }
+.du-select:focus { outline: 2px solid color-mix(in srgb, var(--primary) 45%, transparent); outline-offset: 1px; }
+.du-result { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 16px 0 4px; border-top: 1px solid var(--gray-100); }
+.du-merit, .du-cut, .du-gap { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.du-merit-label { font-size: 11px; font-weight: 600; color: var(--text-tertiary); }
+.du-merit-value { font-family: var(--font-display); font-size: 26px; color: var(--text-primary); }
+.du-merit-value i { font-style: normal; font-size: 13px; color: var(--text-tertiary); }
+.du-merit-sub { font-size: 11px; line-height: 1.5; color: var(--text-tertiary); }
+.du-gap.up .du-merit-value { color: var(--green-500); }
+.du-gap.down .du-merit-value { color: var(--red-500); }
+.du-missing { border: 1px solid color-mix(in srgb, var(--warning-500) 35%, var(--gray-200)); background: color-mix(in srgb, var(--warning-500) 7%, var(--gray-0)); border-radius: 10px; padding: 14px 16px; }
+.du-missing b { font-size: 14px; color: var(--text-primary); }
+.du-missing p { font-size: 12.5px; line-height: 1.65; color: var(--text-secondary); margin: 6px 0 10px; }
+.du-note { font-size: 11px; line-height: 1.6; color: var(--text-tertiary); margin-top: 14px; }
+@media (max-width: 760px) {
+  .du-controls { grid-template-columns: 1fr; }
+  .du-result { grid-template-columns: 1fr; }
+}
