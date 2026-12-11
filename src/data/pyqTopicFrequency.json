@@ -1,0 +1,516 @@
+{
+ "generatedAt": "2026-12-11T15:08:41.828Z",
+ "source": "public.pyq_papers",
+ "subjects": {
+  "Economics": {
+   "papers": 48,
+   "questions": 2397,
+   "topics": {
+    "National Income": {
+     "papers": 44,
+     "questions": 286
+    },
+    "Income & Employment": {
+     "papers": 44,
+     "questions": 284
+    },
+    "Production & Costs": {
+     "papers": 33,
+     "questions": 214
+    },
+    "Money & Banking": {
+     "papers": 44,
+     "questions": 205
+    },
+    "General": {
+     "papers": 4,
+     "questions": 200
+    },
+    "Balance of Payments": {
+     "papers": 43,
+     "questions": 193
+    },
+    "Government Budget": {
+     "papers": 43,
+     "questions": 178
+    },
+    "Consumer Behaviour": {
+     "papers": 44,
+     "questions": 155
+    },
+    "Introduction": {
+     "papers": 44,
+     "questions": 100
+    },
+    "Market Equilibrium": {
+     "papers": 34,
+     "questions": 98
+    },
+    "Development Experience (1947-90)": {
+     "papers": 24,
+     "questions": 77
+    },
+    "Sustainable Economic Development": {
+     "papers": 22,
+     "questions": 73
+    },
+    "Development Experience of India": {
+     "papers": 25,
+     "questions": 71
+    },
+    "Forms of Market": {
+     "papers": 30,
+     "questions": 68
+    },
+    "Human Capital Formation": {
+     "papers": 22,
+     "questions": 59
+    },
+    "Economic Reforms (1991)": {
+     "papers": 23,
+     "questions": 47
+    },
+    "Employment": {
+     "papers": 19,
+     "questions": 45
+    },
+    "Rural Development": {
+     "papers": 20,
+     "questions": 43
+    },
+    "Poverty": {
+     "papers": 1,
+     "questions": 1
+    }
+   }
+  },
+  "English": {
+   "papers": 50,
+   "questions": 2482,
+   "topics": {
+    "Passage": {
+     "papers": 50,
+     "questions": 638
+    },
+    "Grammar": {
+     "papers": 43,
+     "questions": 443
+    },
+    "Rearrangement": {
+     "papers": 50,
+     "questions": 280
+    },
+    "Word Usage": {
+     "papers": 47,
+     "questions": 278
+    },
+    "Synonyms": {
+     "papers": 49,
+     "questions": 221
+    },
+    "Antonyms": {
+     "papers": 50,
+     "questions": 201
+    },
+    "Idioms": {
+     "papers": 50,
+     "questions": 154
+    },
+    "Phrasal Verbs": {
+     "papers": 39,
+     "questions": 83
+    },
+    "Literary Devices": {
+     "papers": 15,
+     "questions": 45
+    },
+    "Analogies": {
+     "papers": 12,
+     "questions": 40
+    },
+    "Spelling": {
+     "papers": 14,
+     "questions": 35
+    },
+    "Foreign Words": {
+     "papers": 17,
+     "questions": 31
+    },
+    "Poem": {
+     "papers": 7,
+     "questions": 29
+    },
+    "One-Word Substitution": {
+     "papers": 1,
+     "questions": 4
+    }
+   }
+  },
+  "General Aptitude Test": {
+   "papers": 42,
+   "questions": 2375,
+   "topics": {
+    "2024": {
+     "papers": 7,
+     "questions": 11
+    },
+    "2025": {
+     "papers": 21,
+     "questions": 34
+    },
+    "2026": {
+     "papers": 1,
+     "questions": 1
+    },
+    "Science & Technology": {
+     "papers": 42,
+     "questions": 240
+    },
+    "Visual Reasoning": {
+     "papers": 41,
+     "questions": 209
+    },
+    "Geography": {
+     "papers": 42,
+     "questions": 158
+    },
+    "Miscellaneous": {
+     "papers": 40,
+     "questions": 149
+    },
+    "History": {
+     "papers": 42,
+     "questions": 144
+    },
+    "Culture & Literature": {
+     "papers": 42,
+     "questions": 115
+    },
+    "Sequence & Series": {
+     "papers": 39,
+     "questions": 97
+    },
+    "Number System": {
+     "papers": 42,
+     "questions": 86
+    },
+    "Clocks & Calendar": {
+     "papers": 38,
+     "questions": 81
+    },
+    "Polity": {
+     "papers": 40,
+     "questions": 80
+    },
+    "Central Tendency": {
+     "papers": 38,
+     "questions": 63
+    },
+    "Coding & Decoding": {
+     "papers": 38,
+     "questions": 60
+    },
+    "Solids": {
+     "papers": 36,
+     "questions": 60
+    },
+    "Ratio, Proportion & Variation": {
+     "papers": 36,
+     "questions": 58
+    },
+    "Time, Speed & Distance": {
+     "papers": 38,
+     "questions": 50
+    },
+    "Economy": {
+     "papers": 33,
+     "questions": 50
+    },
+    "Ranking": {
+     "papers": 32,
+     "questions": 50
+    },
+    "Odd One Out": {
+     "papers": 35,
+     "questions": 49
+    },
+    "Time & Work": {
+     "papers": 40,
+     "questions": 49
+    },
+    "Linear Equation": {
+     "papers": 36,
+     "questions": 47
+    },
+    "Blood Relations": {
+     "papers": 37,
+     "questions": 44
+    },
+    "Directions": {
+     "papers": 38,
+     "questions": 44
+    },
+    "Simple & Compound Interest": {
+     "papers": 37,
+     "questions": 42
+    },
+    "Profit & Loss": {
+     "papers": 31,
+     "questions": 41
+    },
+    "Probability": {
+     "papers": 34,
+     "questions": 38
+    },
+    "Trigonometry": {
+     "papers": 34,
+     "questions": 36
+    },
+    "Percentages": {
+     "papers": 23,
+     "questions": 35
+    },
+    "Analogy": {
+     "papers": 16,
+     "questions": 35
+    },
+    "Quadrilaterals": {
+     "papers": 19,
+     "questions": 32
+    },
+    "Permutation & Combination": {
+     "papers": 26,
+     "questions": 30
+    },
+    "Triangles": {
+     "papers": 18,
+     "questions": 24
+    },
+    "Progression & Series": {
+     "papers": 19,
+     "questions": 19
+    },
+    "Circles": {
+     "papers": 13,
+     "questions": 14
+    }
+   }
+  },
+  "History": {
+   "papers": 3,
+   "questions": 150,
+   "topics": {
+    "History": {
+     "papers": 2,
+     "questions": 100
+    },
+    "Framing the Constitution": {
+     "papers": 1,
+     "questions": 8
+    },
+    "Rebels and the Raj": {
+     "papers": 1,
+     "questions": 8
+    },
+    "Kings, Farmers and Towns": {
+     "papers": 1,
+     "questions": 5
+    },
+    "An Imperial Capital: Vijayanagara": {
+     "papers": 1,
+     "questions": 4
+    },
+    "Colonialism and the Countryside": {
+     "papers": 1,
+     "questions": 4
+    },
+    "Bricks, Beads and Bones": {
+     "papers": 1,
+     "questions": 3
+    },
+    "Kinship, Caste and Class": {
+     "papers": 1,
+     "questions": 3
+    },
+    "Mahatma Gandhi and the Nationalist Movement": {
+     "papers": 1,
+     "questions": 3
+    },
+    "Peasants, Zamindars and the State": {
+     "papers": 1,
+     "questions": 3
+    },
+    "Bhakti-Sufi Traditions": {
+     "papers": 1,
+     "questions": 3
+    },
+    "Thinkers, Beliefs and Buildings": {
+     "papers": 1,
+     "questions": 3
+    },
+    "Through the Eyes of Travellers": {
+     "papers": 1,
+     "questions": 3
+    }
+   }
+  },
+  "Political Science": {
+   "papers": 4,
+   "questions": 200,
+   "topics": {
+    "Political Science": {
+     "papers": 2,
+     "questions": 100
+    },
+    "Politics in India Since Independence": {
+     "papers": 1,
+     "questions": 33
+    },
+    "Contemporary World Politics": {
+     "papers": 1,
+     "questions": 16
+    },
+    "Shastri Era": {
+     "papers": 1,
+     "questions": 5
+    },
+    "Congress Split": {
+     "papers": 1,
+     "questions": 5
+    },
+    "Globalisation": {
+     "papers": 1,
+     "questions": 2
+    },
+    "Indian Politics": {
+     "papers": 1,
+     "questions": 2
+    },
+    "Social Movements": {
+     "papers": 1,
+     "questions": 2
+    },
+    "Global Institutions": {
+     "papers": 1,
+     "questions": 2
+    },
+    "Planning in India": {
+     "papers": 1,
+     "questions": 2
+    },
+    "Regional Organisations": {
+     "papers": 1,
+     "questions": 2
+    },
+    "Political Parties": {
+     "papers": 1,
+     "questions": 2
+    },
+    "US Hegemony": {
+     "papers": 1,
+     "questions": 2
+    },
+    "Global Security and Environment": {
+     "papers": 1,
+     "questions": 1
+    },
+    "India Foreign Policy": {
+     "papers": 1,
+     "questions": 1
+    },
+    "India Pakistan": {
+     "papers": 1,
+     "questions": 1
+    },
+    "Indian Elections": {
+     "papers": 1,
+     "questions": 1
+    },
+    "Indian Independence": {
+     "papers": 1,
+     "questions": 1
+    },
+    "Non-Aligned Movement": {
+     "papers": 1,
+     "questions": 1
+    },
+    "Coalition Politics": {
+     "papers": 1,
+     "questions": 1
+    },
+    "Backward Classes": {
+     "papers": 1,
+     "questions": 1
+    },
+    "Popular Movements": {
+     "papers": 1,
+     "questions": 1
+    },
+    "Post Cold War": {
+     "papers": 1,
+     "questions": 1
+    },
+    "Regional Politics": {
+     "papers": 1,
+     "questions": 1
+    },
+    "Security Studies": {
+     "papers": 1,
+     "questions": 1
+    },
+    "Arms Control": {
+     "papers": 1,
+     "questions": 1
+    },
+    "Social Reform": {
+     "papers": 1,
+     "questions": 1
+    },
+    "South Asia": {
+     "papers": 1,
+     "questions": 1
+    },
+    "State Formation": {
+     "papers": 1,
+     "questions": 1
+    },
+    "State Reorganisation": {
+     "papers": 1,
+     "questions": 1
+    },
+    "Cold War History": {
+     "papers": 1,
+     "questions": 1
+    },
+    "Cold War": {
+     "papers": 1,
+     "questions": 1
+    },
+    "Electoral Reforms": {
+     "papers": 1,
+     "questions": 1
+    },
+    "Electoral System": {
+     "papers": 1,
+     "questions": 1
+    },
+    "Emergency in India": {
+     "papers": 1,
+     "questions": 1
+    },
+    "Environment Politics": {
+     "papers": 1,
+     "questions": 1
+    },
+    "Foreign Policy": {
+     "papers": 1,
+     "questions": 1
+    },
+    "Global Commons": {
+     "papers": 1,
+     "questions": 1
+    }
+   }
+  }
+ }
+}

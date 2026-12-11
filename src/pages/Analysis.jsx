@@ -18,6 +18,10 @@ import {
   focusBuckets, mistakeBook, practiceHref, MIN_TOPIC_ATTEMPTS, CLEAR_STREAK,
 } from '../lib/analysisQueries'
 import PyqReview from './PyqReview'
+import frequency from '../data/pyqTopicFrequency.json'
+import {
+  istDayKey, rankTopics, readPlanSnapshot, writePlanSnapshot, isPlanStale, PLAN_SIZE,
+} from '../lib/todayPlan'
 import './analysis.css'
 
 const TABS = [
@@ -104,7 +108,7 @@ export default function Analysis({ onNavigate }) {
           {tab === 'overview' && (
             <OverviewTab
               data={state.data} profile={profile} scope={scope} summary={summary}
-              onNavigate={onNavigate} onOpenTab={setTab}
+              uid={uid} onNavigate={onNavigate} onOpenTab={setTab}
             />
           )}
           {tab === 'focus' && <FocusTab data={state.data} scope={scope} />}
@@ -167,9 +171,95 @@ function EmptyState({ onNavigate, subject }) {
   )
 }
 
+/* ═══════════ Today's plan ═══════════ */
+
+function TodayPlan({ stats, mistakes, uid, subjects, onNavigate }) {
+  const dayKey = useMemo(() => istDayKey(), [])
+  const dayLabel = useMemo(() => new Intl.DateTimeFormat('en-IN', {
+    timeZone: 'Asia/Kolkata', weekday: 'short', day: 'numeric', month: 'short',
+  }).format(new Date()), [])
+
+  const ranked = useMemo(
+    () => rankTopics({ stats, mistakes, frequency }),
+    [stats, mistakes],
+  )
+
+  const [items, setItems] = useState(() => {
+    const stored = readPlanSnapshot(uid, dayKey)
+    return stored && !isPlanStale(stored, stats) ? stored : null
+  })
+
+  useEffect(() => {
+    if (items) return                       // frozen for the rest of the IST day
+    if (!ranked.ready) { setItems([]); return }
+    setItems(ranked.items)
+    writePlanSnapshot(uid, dayKey, ranked.items)
+  }, [items, ranked, uid, dayKey])
+
+  const noPaperData = subjects.filter(s => !frequency?.subjects?.[s])
+  const plan = items || []
+
+  return (
+    <section className="an-card plan-card">
+      <div className="an-card-head">
+        <div>
+          <h3 className="an-card-title">Today&apos;s plan</h3>
+          <p className="an-card-sub">
+            {dayLabel} · ranked from your own attempts and past-paper coverage · {PLAN_SIZE} topics
+          </p>
+        </div>
+        {plan.length > 0 && <span className="plan-badge">{plan.length} to practise</span>}
+      </div>
+
+      {plan.length === 0 && (
+        <div className="plan-empty">
+          <b>Not enough data for a plan yet</b>
+          <p>
+            A topic needs {ranked.suggestion.minAttempts} attempted questions before it can be ranked.
+            {ranked.suggestion.firstMock
+              ? ' Take a mock and this fills in.'
+              : ' These are closest:'}
+          </p>
+          {!ranked.suggestion.firstMock && (
+            <div className="plan-suggest">
+              {ranked.suggestion.rows.map(r => (
+                <div className="plan-suggest-row" key={r.subject + r.topic}>
+                  <span className="plan-suggest-main"><b>{r.topic}</b><span>{r.subject}</span></span>
+                  <span className="plan-suggest-count">{r.attempted}/{ranked.suggestion.minAttempts}</span>
+                  <a className="btn btn-outline-sm" href={practiceHref(r.subject, r.topic)}>Practise</a>
+                </div>
+              ))}
+            </div>
+          )}
+          {ranked.suggestion.firstMock && (
+            <button className="btn btn-primary-sm" onClick={() => onNavigate && onNavigate('studykit')}>Take your first mock</button>
+          )}
+        </div>
+      )}
+
+      {plan.map((it, i) => (
+        <div className="plan-row" key={it.key}>
+          <span className="plan-rank">{i + 1}</span>
+          <div className="plan-main">
+            <b>{it.topic}</b>
+            <span className="plan-reason">{it.reason}</span>
+          </div>
+          <a className="btn btn-outline-sm plan-cta" href={practiceHref(it.subject, it.topic)}>Practice</a>
+        </div>
+      ))}
+
+      <p className="plan-note">
+        {plan.length > 0 && `Locked for today (IST) — it refreshes tomorrow. `}
+        Ranked only on topics with {ranked.suggestion.minAttempts}+ attempted questions.
+        {noPaperData.length > 0 && ` ${noPaperData.join(', ')}: coming soon (no past-paper data yet).`}
+      </p>
+    </section>
+  )
+}
+
 /* ═══════════ Overview ═══════════ */
 
-function OverviewTab({ data, profile, scope, summary, onNavigate, onOpenTab }) {
+function OverviewTab({ data, profile, scope, summary, uid, onNavigate, onOpenTab }) {
   const { attempts, questions } = data
   const stats = useMemo(() => topicStats(questions, attempts), [questions, attempts])
   const buckets = useMemo(() => focusBuckets(stats), [stats])
@@ -185,6 +275,11 @@ function OverviewTab({ data, profile, scope, summary, onNavigate, onOpenTab }) {
 
   return (
     <>
+      <TodayPlan
+        stats={stats} mistakes={mistakes} uid={uid} subjects={profile.subjects || []}
+        onNavigate={onNavigate}
+      />
+
       <section className="metric-strip">
         <Metric label="Latest score" value={summary.latest == null ? '—' : `${summary.latest}`} unit={`/${summary.totalMarks}`} color={scoreColor(summary.latest)} sub={summary.mocks === 1 ? '1 full mock' : `${summary.mocks} full mocks`} />
         <Metric label="Accuracy" value={pct(summary.accuracy)} color={accColor(summary.accuracy)}

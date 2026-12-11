@@ -571,3 +571,28 @@
   .paper-row { grid-template-columns: 1fr auto; }
   .paper-score, .paper-go { display: none; }
 }
+
+/* ═══ Today's plan ═══ */
+.plan-card { border-color: color-mix(in srgb, var(--primary) 26%, var(--gray-200)); }
+.plan-badge { font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, var(--gray-0)); padding: 4px 9px; border-radius: 999px; }
+.plan-row { display: grid; grid-template-columns: 26px 1fr auto; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--gray-100); }
+.plan-row:first-of-type { border-top: none; }
+.plan-rank { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 8px; background: color-mix(in srgb, var(--primary) 12%, var(--gray-0)); color: var(--primary); font-size: 12px; font-weight: 800; }
+.plan-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.plan-main b { font-size: 13.5px; color: var(--text-primary); }
+.plan-reason { font-size: 11.5px; line-height: 1.5; color: var(--text-tertiary); }
+.plan-cta { flex: 0 0 auto; }
+.plan-note { font-size: 11px; line-height: 1.6; color: var(--text-tertiary); margin-top: 12px; }
+.plan-empty b { font-size: 14px; color: var(--text-primary); }
+.plan-empty p { font-size: 12.5px; line-height: 1.65; color: var(--text-tertiary); margin: 6px 0 12px; max-width: 60ch; }
+.plan-suggest { display: flex; flex-direction: column; gap: 2px; margin-bottom: 12px; }
+.plan-suggest-row { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px solid var(--gray-100); }
+.plan-suggest-row:first-child { border-top: none; }
+.plan-suggest-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.plan-suggest-main b { font-size: 12.5px; color: var(--text-primary); }
+.plan-suggest-main span { font-size: 10.5px; color: var(--text-tertiary); }
+.plan-suggest-count { font-family: var(--font-mono, monospace); font-size: 12px; font-weight: 700; color: var(--text-secondary); }
+@media (max-width: 640px) {
+  .plan-row { grid-template-columns: 24px 1fr; }
+  .plan-cta { grid-column: 2; justify-self: start; }
+}
