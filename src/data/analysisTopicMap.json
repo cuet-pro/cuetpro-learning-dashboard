@@ -1,0 +1,188 @@
+{
+ "Economics": {
+  "Balance of Payments": {
+   "chapter": "open-economy",
+   "topic": null,
+   "how": "manual"
+  },
+  "Consumer Behaviour": {
+   "chapter": "consumer-behaviour",
+   "topic": null,
+   "how": "match"
+  },
+  "Development Experience (1947-90)": {
+   "chapter": "economy-1950-1990",
+   "topic": null,
+   "how": "manual"
+  },
+  "Development Experience of India": {
+   "chapter": "comparative-development",
+   "topic": null,
+   "how": "manual"
+  },
+  "Economic Reforms (1991)": {
+   "chapter": "lpg-appraisal",
+   "topic": null,
+   "how": "manual"
+  },
+  "Forms of Market": {
+   "chapter": "perfect-competition",
+   "topic": null,
+   "how": "manual"
+  },
+  "Government Budget": {
+   "chapter": "govt-budget",
+   "topic": null,
+   "how": "match"
+  },
+  "Human Capital Formation": {
+   "chapter": "human-capital",
+   "topic": null,
+   "how": "match"
+  },
+  "Income & Employment": {
+   "chapter": "income-employment",
+   "topic": null,
+   "how": "match"
+  },
+  "Market Equilibrium": {
+   "chapter": "market-equilibrium",
+   "topic": null,
+   "how": "match"
+  },
+  "Money & Banking": {
+   "chapter": "money-banking",
+   "topic": null,
+   "how": "match"
+  },
+  "National Income": {
+   "chapter": "national-income",
+   "topic": null,
+   "how": "match"
+  },
+  "Poverty": {
+   "chapter": "economy-1950-1990",
+   "topic": null,
+   "how": "manual"
+  },
+  "Production & Costs": {
+   "chapter": "production-costs",
+   "topic": null,
+   "how": "match"
+  },
+  "Rural Development": {
+   "chapter": "rural-development",
+   "topic": null,
+   "how": "match"
+  },
+  "Sustainable Economic Development": {
+   "chapter": "environment-sustainable-dev",
+   "topic": null,
+   "how": "manual"
+  }
+ },
+ "History": {
+  "An Imperial Capital: Vijayanagara": {
+   "chapter": "b2c3",
+   "topic": null,
+   "how": "match"
+  },
+  "Bhakti-Sufi Traditions": {
+   "chapter": "b2c2",
+   "topic": null,
+   "how": "match"
+  },
+  "Bricks, Beads and Bones": {
+   "chapter": "b1c1",
+   "topic": null,
+   "how": "match"
+  },
+  "Colonialism and the Countryside": {
+   "chapter": "b3c1",
+   "topic": null,
+   "how": "match"
+  },
+  "Framing the Constitution": {
+   "chapter": "b3c4",
+   "topic": null,
+   "how": "match"
+  },
+  "Kings, Farmers and Towns": {
+   "chapter": "b1c2",
+   "topic": null,
+   "how": "match"
+  },
+  "Kinship, Caste and Class": {
+   "chapter": "b1c3",
+   "topic": null,
+   "how": "match"
+  },
+  "Mahatma Gandhi and the Nationalist Movement": {
+   "chapter": "b3c3",
+   "topic": null,
+   "how": "match"
+  },
+  "Peasants, Zamindars and the State": {
+   "chapter": "b2c4",
+   "topic": null,
+   "how": "match"
+  },
+  "Rebels and the Raj": {
+   "chapter": "b3c2",
+   "topic": null,
+   "how": "match"
+  },
+  "Thinkers, Beliefs and Buildings": {
+   "chapter": "b1c4",
+   "topic": null,
+   "how": "match"
+  },
+  "Through the Eyes of Travellers": {
+   "chapter": "b2c1",
+   "topic": null,
+   "how": "match"
+  }
+ },
+ "Political Science": {
+  "Coalition Politics": {
+   "chapter": "b2c8",
+   "topic": "b2c8-t2",
+   "how": "match"
+  },
+  "Congress Split": {
+   "chapter": "b2c5",
+   "topic": "b2c5-t3",
+   "how": "match"
+  },
+  "Foreign Policy": {
+   "chapter": "b2c4",
+   "topic": "b2c4-t5",
+   "how": "match"
+  },
+  "Global Commons": {
+   "chapter": "b1c6",
+   "topic": "b1c6-t2",
+   "how": "match"
+  },
+  "Globalisation": {
+   "chapter": "b1c7",
+   "topic": null,
+   "how": "match"
+  },
+  "India Pakistan": {
+   "chapter": "b1c3",
+   "topic": "b1c3-t6",
+   "how": "match"
+  },
+  "Indian Politics": {
+   "chapter": "b2c8",
+   "topic": null,
+   "how": "match"
+  },
+  "South Asia": {
+   "chapter": "b1c3",
+   "topic": null,
+   "how": "match"
+  }
+ }
+}
