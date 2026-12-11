@@ -294,3 +294,5 @@
   .pqr-root, .pqr-root > * { animation: none !important; }
   .pqr-bar { transition: none; }
 }
+/* CUET Pro percentile note under the rank tile */
+.pqr-duo-note { display: block; font-size: 10.5px; line-height: 1.5; color: var(--text-tertiary); margin-top: 3px; max-width: 34ch; }

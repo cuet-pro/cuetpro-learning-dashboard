@@ -274,3 +274,19 @@ export function practiceHref(subject, topic) {
   }
   return base + s
 }
+
+/* ── CUET Pro rank for one paper (server-side, 20-student gate) ──────────
+   Returns null when the RPC or its tables are not deployed yet, so the result
+   screen simply keeps its "not enough students" state. */
+export async function fetchPaperRank(paperId, attemptType = 'full') {
+  if (!paperId) return null
+  const { data, error } = await supabase.rpc('paper_rank', {
+    p_paper_id: String(paperId),
+    p_attempt_type: attemptType,
+  })
+  if (error) {
+    if (isMissingRpc(error) || isMissingTable(error)) return null
+    throw error
+  }
+  return data
+}

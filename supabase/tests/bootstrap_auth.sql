@@ -1,0 +1,25 @@
+-- LOCAL TEST ONLY — stubs the pieces Supabase provides.
+-- Never run this against a real project.
+create schema if not exists auth;
+
+create table if not exists auth.users (id uuid primary key);
+
+-- Supabase exposes the caller's id as auth.uid(); locally we read the same GUC
+-- the SQL-editor impersonation uses, so tests can switch users with SET LOCAL.
+create or replace function auth.uid() returns uuid
+language sql stable as $$
+  select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid
+$$;
+
+do $$
+begin
+  if not exists (select 1 from pg_roles where rolname = 'anon') then
+    create role anon nologin;
+  end if;
+  if not exists (select 1 from pg_roles where rolname = 'authenticated') then
+    create role authenticated nologin;
+  end if;
+end $$;
+
+grant usage on schema public to anon, authenticated;
+grant usage on schema auth to anon, authenticated;

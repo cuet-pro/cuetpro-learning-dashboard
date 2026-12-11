@@ -9,6 +9,7 @@
     "lint": "oxlint",
     "test:analysis": "node scripts/test-today-plan.mjs",
     "test:du-reach": "node scripts/test-du-reach.mjs",
+    "test:rank": "bash scripts/test-paper-rank.sh",
     "preview": "vite preview"
   },
   "dependencies": {

@@ -3,7 +3,7 @@
    tiles, a "what if" note, time-per-question chart + donut, score distribution,
    and CUET Pro's own topic/section breakdown with next steps. The answer review
    is no longer a long scroll — it opens in PyqReview, one question at a time. */
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import {
   CalendarDays, Clock, CheckCircle2, XCircle, Circle, Trophy, Gauge, Target,
   MinusCircle, RotateCcw, ArrowLeft, Eye, HelpCircle, TrendingUp, Zap,
@@ -15,6 +15,7 @@ import {
   attemptRateTint, accuracyTint, negMarksTint, TINT_LABEL,
 } from '../lib/analytics'
 import PyqReview from './PyqReview'
+import { fetchPaperRank } from '../lib/analysisQueries'
 import './analytics.css'
 
 /* small "?" popover explaining a metric in plain sentences */
@@ -77,12 +78,31 @@ export default function PyqResult({
 
   const [showReview, setShowReview] = useState(null) // { q: num|null, filters: {} }
 
-  /* ── leaderboard-dependent metrics (fall back gracefully with no server data) ── */
-  const others = Array.isArray(leaderboard) ? leaderboard : null
-  const totalAttempted = others ? others.length + 1 : 1
-  const rank = others ? rankOf(marks, others) : 1
-  const percentile = others ? percentileOf(rank, totalAttempted) : null
-  const showPercentile = others && totalAttempted >= 20 && percentile != null
+  /* ── rank + percentile: server first (paper_rank), local fallback ── */
+  const [rankData, setRankData] = useState(null)
+  useEffect(() => {
+    let alive = true
+    if (!paper?.id) return () => { alive = false }
+    fetchPaperRank(paper.id)
+      .then(d => { if (alive) setRankData(d) })
+      .catch(() => { if (alive) setRankData(null) })
+    return () => { alive = false }
+  }, [paper?.id])
+
+  /* the server sends every qualifying first-attempt score, this one included;
+     drop a single copy so `others` keeps meaning "other students" */
+  const dropOne = (arr, v) => {
+    const i = arr.indexOf(v)
+    return i === -1 ? arr : [...arr.slice(0, i), ...arr.slice(i + 1)]
+  }
+  const serverScores = Array.isArray(rankData?.scores) && rankData.scores.length ? rankData.scores : null
+  const others = serverScores
+    ? dropOne(serverScores, marks)
+    : (Array.isArray(leaderboard) ? leaderboard : null)
+  const totalAttempted = rankData?.total ?? (others ? others.length + 1 : 1)
+  const rank = rankData ? rankData.rank : (others ? rankOf(marks, others) : null)
+  const percentile = rankData ? rankData.percentile : (others ? percentileOf(rank, totalAttempted) : null)
+  const showPercentile = rankData ? rankData.eligible && percentile != null : (others && totalAttempted >= 20 && percentile != null)
   const wi = others ? whatIf(rank, c, sc, others) : { x: c * sc.correct, y: 1, z: 0 }
 
   /* ── topic & section stats ── */
@@ -131,7 +151,8 @@ export default function PyqResult({
   const timePct = duration ? Math.min(100, timeUsed / duration * 100) : 0
 
   /* ── score distribution (empty under 20 attempts) ── */
-  const bins = others ? histogram(others.concat(marks), 20, totalMarks) : []
+  const bins = serverScores ? histogram(serverScores, 20, totalMarks)
+    : (others ? histogram(others.concat(marks), 20, totalMarks) : [])
   const peak = bins.length ? peakBin(bins) : null
 
   const openReview = (q, filters) => setShowReview({ q, filters: filters || {} })
@@ -185,10 +206,18 @@ export default function PyqResult({
       <section className="pqr-duo">
         <div className="pqr-card pqr-duo-card">
           <span className="pqr-duo-label">Rank</span>
-          <div className="pqr-duo-big"><b>{rank}</b><span className="pqr-duo-muted"> / {totalAttempted}</span></div>
-          {showPercentile
-            ? <span className="pqr-duo-sub">Top {percentile}%</span>
-            : <span className="pqr-duo-sub muted">among CUET Pro students who attempted this paper</span>}
+          <div className="pqr-duo-big"><b>{rank ?? '—'}</b><span className="pqr-duo-muted"> / {totalAttempted}</span></div>
+          {rankData && !rankData.eligible
+            ? <span className="pqr-duo-sub muted">
+                Rank unlocks at {rankData.min_students} students — {rankData.needed} more needed
+                ({rankData.total}/{rankData.min_students})
+              </span>
+            : showPercentile
+              ? <>
+                  <span className="pqr-duo-sub">CUET Pro percentile {percentile}%</span>
+                  <span className="pqr-duo-note">You outscored {percentile}% of the other students on this paper. Not the NTA percentile.</span>
+                </>
+              : <span className="pqr-duo-sub muted">among CUET Pro students who attempted this paper</span>}
         </div>
         <div className="pqr-card pqr-duo-card">
           <span className="pqr-duo-label">Score</span>
@@ -293,7 +322,10 @@ export default function PyqResult({
         {!others || totalAttempted < 20 ? (
           <div className="pqr-empty">
             <TrendingUp size={22} />
-            <p>Score distribution appears once 20 students have attempted this paper ({totalAttempted} so far).</p>
+            <p>
+              Score distribution appears once 20 students have attempted this paper
+              ({totalAttempted} so far{rankData?.needed ? `, ${rankData.needed} more needed` : ''}).
+            </p>
           </div>
         ) : (
           <ScoreDist bins={bins} peak={peak} you={marks} totalMarks={totalMarks} />
