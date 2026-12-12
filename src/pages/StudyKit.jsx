@@ -859,7 +859,11 @@ function FlashView({ record, subject }) {
   useEffect(() => {
     if (!topic) return
     let alive = true
-    const deckSubject = subject === 'History' ? 'history' : subject === 'Political Science' ? 'political-science' : subject === 'Economics' ? 'economics' : null
+    const deckSubject = subject === 'History' ? 'history'
+      : subject === 'Political Science' ? 'political-science'
+      : subject === 'Economics' ? 'economics'
+      : subject === 'Business Studies' ? 'business-studies'
+      : null
     fetchFlashcards(topic, 200, deckSubject).then(({ data }) => {
       if (alive && data && data.length) {
         setCards(data)
