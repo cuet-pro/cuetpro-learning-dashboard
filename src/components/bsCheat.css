@@ -1,0 +1,82 @@
+/* Business Studies cheat sheet — the portal's .cs markup, dashboard tokens. */
+
+.bs-unit-topic { padding-left: 18px; }
+
+.bs-cs { max-width: 820px; font-family: var(--font-body); font-size: 13.5px; line-height: 1.7; color: var(--text-secondary); }
+.bs-cs h3 { display: flex; align-items: center; gap: 8px; font-family: var(--font-display); font-size: 16px; color: var(--text-primary); margin: 22px 0 6px; }
+.bs-cs h3:first-child { margin-top: 4px; }
+.bs-cs h4 { font-size: 14px; color: var(--text-primary); margin: 14px 0 6px; }
+.bs-cs .cs-lede { font-size: 13px; color: var(--text-tertiary); margin: 0 0 10px; }
+.bs-cs strong, .bs-cs b { color: var(--text-primary); font-weight: 700; }
+.bs-cs p { margin: 0 0 10px; }
+
+/* collapsibles */
+.bs-cs details { border: 1px solid var(--gray-200); border-radius: 12px; padding: 12px 16px; margin: 10px 0; background: var(--gray-0); }
+.bs-cs details[open] { background: var(--gray-50); }
+.bs-cs summary { cursor: pointer; font-size: 12.5px; font-weight: 700; color: var(--primary); list-style: none; }
+.bs-cs summary::-webkit-details-marker { display: none; }
+.bs-cs summary::before { content: '▸'; margin-right: 7px; display: inline-block; transition: transform .15s; }
+.bs-cs details[open] summary::before { transform: rotate(90deg); }
+.bs-cs .cs-body { margin-top: 10px; }
+
+/* equations */
+.bs-cs .cs-eq { display: flex; flex-direction: column; gap: 2px; padding: 9px 12px; border-left: 3px solid var(--primary); background: var(--gray-0); border-radius: 0 8px 8px 0; margin: 8px 0; }
+.bs-cs .cs-eq b { font-size: 12.5px; }
+.bs-cs .cs-eq span { font-family: var(--font-mono, monospace); font-size: 12.5px; color: var(--text-primary); }
+
+/* ordered list with its own numbers */
+.bs-cs .cs-serial { list-style: none; padding-left: 0; counter-reset: cs; }
+.bs-cs .cs-serial > li { counter-increment: cs; position: relative; padding-left: 26px; margin-bottom: 8px; }
+.bs-cs .cs-serial > li::before { content: counter(cs); position: absolute; left: 0; top: 1px; width: 18px; height: 18px; border-radius: 6px; background: var(--gray-100); color: var(--text-secondary); font-size: 10.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.bs-cs .cs-serial i { font-style: normal; }
+
+/* mnemonics grid */
+.bs-cs .cs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 10px 0; }
+.bs-cs .cs-mn { border: 1px solid var(--gray-200); border-radius: 10px; padding: 10px 12px; background: color-mix(in srgb, var(--warning-500) 6%, var(--gray-0)); }
+.bs-cs .cs-mn small { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: var(--text-tertiary); margin-bottom: 3px; }
+.bs-cs .cs-mn strong { display: block; font-size: 13px; color: var(--text-primary); margin-bottom: 3px; }
+
+/* definitions */
+.bs-cs .cs-defs p { padding: 9px 0; border-top: 1px solid var(--gray-100); margin: 0; }
+.bs-cs .cs-defs p:first-child { border-top: none; }
+.bs-cs .cs-defs mark { background: color-mix(in srgb, var(--primary) 12%, transparent); color: var(--text-primary); font-weight: 700; padding: 0 3px; border-radius: 3px; }
+
+/* numbers */
+.bs-cs .cs-nums { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; margin: 10px 0; }
+.bs-cs .cs-num { border: 1px solid var(--gray-200); border-radius: 10px; padding: 10px; text-align: center; background: var(--gray-0); }
+.bs-cs .cs-num b { display: block; font-family: var(--font-display); font-size: 18px; color: var(--primary); }
+.bs-cs .cs-num span { font-size: 11px; color: var(--text-tertiary); }
+
+/* non-negotiables */
+.bs-cs .cs-nn { background: color-mix(in srgb, var(--red-500) 5%, var(--gray-0)); border: 1px solid color-mix(in srgb, var(--red-500) 22%, var(--gray-200)); border-radius: 12px; padding: 12px 16px; }
+.bs-cs .cs-nn ul { margin: 6px 0 0; padding-left: 18px; }
+
+/* chips */
+.bs-cs .cs-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 4px; }
+.bs-cs .cs-chip { font-size: 11.5px; font-weight: 600; color: var(--text-secondary); background: var(--gray-100); border-radius: 999px; padding: 4px 10px; }
+
+/* one-minute box */
+.bs-cs .cs-min { border: 1px solid color-mix(in srgb, var(--green-500) 30%, var(--gray-200)); background: color-mix(in srgb, var(--green-500) 6%, var(--gray-0)); border-radius: 12px; padding: 14px 16px; margin: 18px 0 6px; }
+.bs-cs .cs-min b { display: block; font-size: 13px; margin-bottom: 6px; }
+
+/* tables */
+.bs-cs .ex-table { overflow-x: auto; margin: 10px 0; }
+.bs-cs table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.bs-cs th { text-align: left; background: var(--gray-50); color: var(--text-primary); font-weight: 700; padding: 8px 10px; border: 1px solid var(--gray-200); }
+.bs-cs td { padding: 8px 10px; border: 1px solid var(--gray-200); vertical-align: top; }
+
+/* print — only the sheet, with a header */
+@media print {
+  body * { visibility: hidden !important; }
+  .bs-cs-printable, .bs-cs-printable * { visibility: visible !important; }
+  .bs-cs-printable { position: absolute !important; left: 0; top: 0; width: 100%; max-width: none; font-size: 11.5px; }
+  .bs-cs-printable::before { content: 'CUET Pro — Business Studies'; display: block; font-size: 12px; font-weight: 700; margin-bottom: 10px; }
+  .bs-cs-printable details { break-inside: avoid; }
+  .bs-cs-printable details > .cs-body { display: block !important; }
+  .bs-cs-printable .ex-table, .bs-cs-printable table { break-inside: avoid; }
+  @page { size: A4 portrait; margin: 12mm; }
+}
+
+@media (max-width: 760px) {
+  .bs-cs .cs-grid { grid-template-columns: 1fr; }
+}

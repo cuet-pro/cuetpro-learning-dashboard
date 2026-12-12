@@ -26,6 +26,7 @@ import { initGatCheat } from '../lib/gatCheat'
 import EnglishNotes from '../components/EnglishNotes'
 import GatNotes from '../components/GatNotes'
 import BsNotes from '../components/BsNotes'
+import BsCheatSheets from '../components/BsCheatSheets'
 import GatCheatSheets from '../components/GatCheatSheets'
 import EnglishCheatSheets from '../components/EnglishCheatSheets'
 import WordListModal from '../components/WordListModal'
@@ -1188,6 +1189,7 @@ function CheatSheetView({ record, subject }) {
   if (subject === 'History') return <HistoryCheatSheets />
   if (subject === 'Political Science') return <PolSciCheatSheets />
   if (subject === 'Economics') return <EconCheatSheets />
+  if (subject === 'Business Studies') return <BsCheatSheets />
   const [sheets, setSheets] = useState([])
   const [cat, setCat] = useState(null)
   const [open, setOpen] = useState(null)
