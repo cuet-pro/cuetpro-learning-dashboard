@@ -1,0 +1,808 @@
+{
+ "subject": {
+  "id": "business-studies",
+  "title": "Business Studies",
+  "kicker": "CUET Class 12",
+  "subtitle": "Everything to know before you start — syllabus, exam pattern, and where to begin."
+ },
+ "books": [
+  {
+   "id": "b1",
+   "title": "Management: Principles & Functions",
+   "unitIds": [
+    "b1c1",
+    "b1c2",
+    "b1c3",
+    "b1c4",
+    "b1c5",
+    "b1c6",
+    "b1c7",
+    "b1c8"
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Finance, Marketing & Consumers",
+   "unitIds": [
+    "b2c9",
+    "b2c10",
+    "b2c11",
+    "b2c12"
+   ]
+  }
+ ],
+ "order": [
+  "b1c1",
+  "b1c2",
+  "b1c3",
+  "b1c4",
+  "b1c5",
+  "b1c6",
+  "b1c7",
+  "b1c8",
+  "b2c9",
+  "b2c10",
+  "b2c11",
+  "b2c12"
+ ],
+ "units": {
+  "b1c1": {
+   "id": "b1c1",
+   "num": 1,
+   "unitLabel": "Unit I",
+   "title": "Nature and Significance of Management",
+   "desc": "Concept, characteristics and objectives of management, its importance, management as an art, science and profession, the levels and functions of management, and coordination — as given in NCERT Chapter 1.",
+   "importance": "medium",
+   "avgQuestions": "3-5",
+   "topics": [
+    {
+     "id": "b1c1-t1",
+     "num": 1,
+     "title": "Management — Concept, Objectives and Importance",
+     "sidebarLabel": "Concept, Objectives & Importance",
+     "importance": "high"
+    },
+    {
+     "id": "b1c1-t2",
+     "num": 2,
+     "title": "Characteristics (Nature) of Management",
+     "sidebarLabel": "Characteristics of Management",
+     "importance": "high"
+    },
+    {
+     "id": "b1c1-t3",
+     "num": 3,
+     "title": "Management as an Art, Science and Profession",
+     "sidebarLabel": "Art, Science & Profession",
+     "importance": "high"
+    },
+    {
+     "id": "b1c1-t4",
+     "num": 4,
+     "title": "Levels of Management",
+     "sidebarLabel": "Levels of Management",
+     "importance": "medium"
+    },
+    {
+     "id": "b1c1-t5",
+     "num": 5,
+     "title": "Functions of Management",
+     "sidebarLabel": "Functions of Management",
+     "importance": "medium"
+    },
+    {
+     "id": "b1c1-t6",
+     "num": 6,
+     "title": "Coordination — the Essence of Management",
+     "sidebarLabel": "Coordination",
+     "importance": "medium"
+    }
+   ]
+  },
+  "b1c2": {
+   "id": "b1c2",
+   "num": 2,
+   "unitLabel": "Unit II",
+   "title": "Principles of Management",
+   "desc": "Concept, nature and significance of management principles, Taylor's scientific management (principles and techniques), Fayol's 14 principles and the comparison of Fayol and Taylor — as given in NCERT Chapter 2.",
+   "importance": "high",
+   "avgQuestions": "4-5",
+   "topics": [
+    {
+     "id": "b1c2-t1",
+     "num": 1,
+     "title": "Principles of Management — Concept and Nature",
+     "sidebarLabel": "Concept & Nature",
+     "importance": "medium"
+    },
+    {
+     "id": "b1c2-t2",
+     "num": 2,
+     "title": "Significance of Principles of Management",
+     "sidebarLabel": "Significance",
+     "importance": "medium"
+    },
+    {
+     "id": "b1c2-t3",
+     "num": 3,
+     "title": "Taylor's Scientific Management — Principles",
+     "sidebarLabel": "Taylor's Principles",
+     "importance": "high"
+    },
+    {
+     "id": "b1c2-t4",
+     "num": 4,
+     "title": "Taylor's Techniques of Scientific Management",
+     "sidebarLabel": "Taylor's Techniques",
+     "importance": "high"
+    },
+    {
+     "id": "b1c2-t5",
+     "num": 5,
+     "title": "Fayol's Principles of Management (1–7)",
+     "sidebarLabel": "Fayol — Principles 1 to 7",
+     "importance": "high"
+    },
+    {
+     "id": "b1c2-t6",
+     "num": 6,
+     "title": "Fayol's Principles of Management (8–14)",
+     "sidebarLabel": "Fayol — Principles 8 to 14",
+     "importance": "high"
+    },
+    {
+     "id": "b1c2-t7",
+     "num": 7,
+     "title": "Fayol versus Taylor — a Comparison",
+     "sidebarLabel": "Fayol vs Taylor",
+     "importance": "medium"
+    }
+   ]
+  },
+  "b1c3": {
+   "id": "b1c3",
+   "num": 3,
+   "unitLabel": "Unit III",
+   "title": "Business Environment",
+   "desc": "Meaning, features and importance of the business environment, its economic, social, technological, political and legal dimensions, and India's economic environment including the 1991 reforms — as given in NCERT Chapter 3.",
+   "importance": "low",
+   "avgQuestions": "2-3",
+   "topics": [
+    {
+     "id": "b1c3-t1",
+     "num": 1,
+     "title": "Business Environment — Meaning and Features",
+     "sidebarLabel": "Meaning & Features",
+     "importance": "high"
+    },
+    {
+     "id": "b1c3-t2",
+     "num": 2,
+     "title": "Importance of Business Environment",
+     "sidebarLabel": "Importance",
+     "importance": "high"
+    },
+    {
+     "id": "b1c3-t3",
+     "num": 3,
+     "title": "Economic Environment — Factors and India's Economic Environment",
+     "sidebarLabel": "Economic Environment",
+     "importance": "medium"
+    },
+    {
+     "id": "b1c3-t4",
+     "num": 4,
+     "title": "1991 Reforms — Liberalisation, Privatisation, Globalisation and Demonetisation",
+     "sidebarLabel": "LPG Reforms & Demonetisation",
+     "importance": "high"
+    },
+    {
+     "id": "b1c3-t5",
+     "num": 5,
+     "title": "Social, Technological, Political and Legal Environment",
+     "sidebarLabel": "Social, Technological, Political & Legal",
+     "importance": "medium"
+    }
+   ]
+  },
+  "b1c4": {
+   "id": "b1c4",
+   "num": 4,
+   "unitLabel": "Unit IV",
+   "title": "Planning",
+   "desc": "Meaning, features, importance and limitations of planning, the seven-step planning process and the types of plans — as given in NCERT Chapter 4.",
+   "importance": "medium",
+   "avgQuestions": "3-4",
+   "topics": [
+    {
+     "id": "b1c4-t1",
+     "num": 1,
+     "title": "Planning — Meaning and Features",
+     "sidebarLabel": "Meaning & Features",
+     "importance": "high"
+    },
+    {
+     "id": "b1c4-t2",
+     "num": 2,
+     "title": "Planning — Importance and Limitations",
+     "sidebarLabel": "Importance & Limitations",
+     "importance": "medium"
+    },
+    {
+     "id": "b1c4-t3",
+     "num": 3,
+     "title": "Planning Process",
+     "sidebarLabel": "Planning Process",
+     "importance": "high"
+    },
+    {
+     "id": "b1c4-t4",
+     "num": 4,
+     "title": "Types of Plans — Objectives, Strategy and Policy",
+     "sidebarLabel": "Objectives, Strategy & Policy",
+     "importance": "high"
+    },
+    {
+     "id": "b1c4-t5",
+     "num": 5,
+     "title": "Types of Plans — Procedure, Method and Rule",
+     "sidebarLabel": "Procedure, Method & Rule",
+     "importance": "high"
+    },
+    {
+     "id": "b1c4-t6",
+     "num": 6,
+     "title": "Types of Plans — Programme and Budget",
+     "sidebarLabel": "Programme & Budget",
+     "importance": "high"
+    }
+   ]
+  },
+  "b1c5": {
+   "id": "b1c5",
+   "num": 5,
+   "unitLabel": "Unit V",
+   "title": "Organising",
+   "desc": "Meaning, steps and importance of organising, functional and divisional structures, formal and informal organisation, delegation (elements and importance) and decentralisation — as given in NCERT Chapter 5.",
+   "importance": "high",
+   "avgQuestions": "4-5",
+   "topics": [
+    {
+     "id": "b1c5-t1",
+     "num": 1,
+     "title": "Organising — Meaning, Steps and Importance",
+     "sidebarLabel": "Meaning, Steps & Importance",
+     "importance": "high"
+    },
+    {
+     "id": "b1c5-t2",
+     "num": 2,
+     "title": "Organisation Structure — Functional Structure",
+     "sidebarLabel": "Functional Structure",
+     "importance": "high"
+    },
+    {
+     "id": "b1c5-t3",
+     "num": 3,
+     "title": "Divisional Structure and Comparison with Functional Structure",
+     "sidebarLabel": "Divisional Structure",
+     "importance": "high"
+    },
+    {
+     "id": "b1c5-t4",
+     "num": 4,
+     "title": "Formal and Informal Organisation",
+     "sidebarLabel": "Formal & Informal Organisation",
+     "importance": "medium"
+    },
+    {
+     "id": "b1c5-t5",
+     "num": 5,
+     "title": "Delegation — Meaning, Elements and Importance",
+     "sidebarLabel": "Delegation",
+     "importance": "high"
+    },
+    {
+     "id": "b1c5-t6",
+     "num": 6,
+     "title": "Decentralisation and Delegation vs Decentralisation",
+     "sidebarLabel": "Decentralisation",
+     "importance": "high"
+    }
+   ]
+  },
+  "b1c6": {
+   "id": "b1c6",
+   "num": 6,
+   "unitLabel": "Unit VI",
+   "title": "Staffing",
+   "desc": "Meaning, need and importance of staffing, staffing as part of Human Resource Management, the staffing process, recruitment and its sources, selection, and training and development — as given in NCERT Chapter 6.",
+   "importance": "medium",
+   "avgQuestions": "4-5",
+   "topics": [
+    {
+     "id": "b1c6-t1",
+     "num": 1,
+     "title": "Staffing — Meaning, Need and Importance",
+     "sidebarLabel": "Meaning, Need & Importance",
+     "importance": "medium"
+    },
+    {
+     "id": "b1c6-t2",
+     "num": 2,
+     "title": "Staffing as a Part of Human Resource Management",
+     "sidebarLabel": "Staffing & HRM",
+     "importance": "medium"
+    },
+    {
+     "id": "b1c6-t3",
+     "num": 3,
+     "title": "Steps in the Staffing Process",
+     "sidebarLabel": "Staffing Process",
+     "importance": "medium"
+    },
+    {
+     "id": "b1c6-t4",
+     "num": 4,
+     "title": "Recruitment — Meaning, Process and Sources",
+     "sidebarLabel": "Recruitment & Sources",
+     "importance": "high"
+    },
+    {
+     "id": "b1c6-t5",
+     "num": 5,
+     "title": "Merits and Limitations of Internal and External Sources of Recruitment",
+     "sidebarLabel": "Internal vs External Sources",
+     "importance": "high"
+    },
+    {
+     "id": "b1c6-t6",
+     "num": 6,
+     "title": "Selection — Meaning and Process",
+     "sidebarLabel": "Selection",
+     "importance": "high"
+    },
+    {
+     "id": "b1c6-t7",
+     "num": 7,
+     "title": "Training and Development — Meaning and Need",
+     "sidebarLabel": "Training & Development",
+     "importance": "medium"
+    },
+    {
+     "id": "b1c6-t8",
+     "num": 8,
+     "title": "Methods of Training — On-the-Job and Off-the-Job",
+     "sidebarLabel": "Methods of Training",
+     "importance": "high"
+    }
+   ]
+  },
+  "b1c7": {
+   "id": "b1c7",
+   "num": 7,
+   "unitLabel": "Unit VII",
+   "title": "Directing",
+   "desc": "Directing — meaning, characteristics, importance and principles — and its elements: supervision, motivation (Maslow, incentives), leadership and communication with its barriers — as given in NCERT Chapter 7.",
+   "importance": "high",
+   "avgQuestions": "5-6",
+   "topics": [
+    {
+     "id": "b1c7-t1",
+     "num": 1,
+     "title": "Directing — Meaning, Characteristics and Importance",
+     "sidebarLabel": "Meaning & Importance",
+     "importance": "medium"
+    },
+    {
+     "id": "b1c7-t2",
+     "num": 2,
+     "title": "Principles of Directing",
+     "sidebarLabel": "Principles of Directing",
+     "importance": "medium"
+    },
+    {
+     "id": "b1c7-t3",
+     "num": 3,
+     "title": "Elements of Directing and Supervision",
+     "sidebarLabel": "Elements & Supervision",
+     "importance": "low"
+    },
+    {
+     "id": "b1c7-t4",
+     "num": 4,
+     "title": "Motivation — Meaning, Features and Importance",
+     "sidebarLabel": "Motivation",
+     "importance": "high"
+    },
+    {
+     "id": "b1c7-t5",
+     "num": 5,
+     "title": "Maslow's Need Hierarchy Theory of Motivation",
+     "sidebarLabel": "Maslow's Hierarchy",
+     "importance": "high"
+    },
+    {
+     "id": "b1c7-t6",
+     "num": 6,
+     "title": "Financial and Non-Financial Incentives",
+     "sidebarLabel": "Financial & Non-financial Incentives",
+     "importance": "high"
+    },
+    {
+     "id": "b1c7-t7",
+     "num": 7,
+     "title": "Leadership — Meaning, Importance and Styles",
+     "sidebarLabel": "Leadership & Styles",
+     "importance": "high"
+    },
+    {
+     "id": "b1c7-t8",
+     "num": 8,
+     "title": "Communication — Meaning, Elements and Importance",
+     "sidebarLabel": "Communication",
+     "importance": "high"
+    },
+    {
+     "id": "b1c7-t9",
+     "num": 9,
+     "title": "Formal and Informal Communication",
+     "sidebarLabel": "Formal & Informal Communication",
+     "importance": "high"
+    },
+    {
+     "id": "b1c7-t10",
+     "num": 10,
+     "title": "Barriers to Effective Communication and Improving Effectiveness",
+     "sidebarLabel": "Communication Barriers",
+     "importance": "high"
+    }
+   ]
+  },
+  "b1c8": {
+   "id": "b1c8",
+   "num": 8,
+   "unitLabel": "Unit VIII",
+   "title": "Controlling",
+   "desc": "Meaning, importance and limitations of controlling, its relationship with planning and the five steps in the control process — as given in NCERT Chapter 8.",
+   "importance": "low",
+   "avgQuestions": "2-3",
+   "topics": [
+    {
+     "id": "b1c8-t1",
+     "num": 1,
+     "title": "Controlling — Meaning, Importance and Limitations",
+     "sidebarLabel": "Meaning & Importance",
+     "importance": "medium"
+    },
+    {
+     "id": "b1c8-t2",
+     "num": 2,
+     "title": "Relationship between Planning and Controlling",
+     "sidebarLabel": "Planning & Controlling",
+     "importance": "high"
+    },
+    {
+     "id": "b1c8-t3",
+     "num": 3,
+     "title": "Steps in the Control Process — Standards, Measurement and Comparison",
+     "sidebarLabel": "Control Process: Steps 1–3",
+     "importance": "high"
+    },
+    {
+     "id": "b1c8-t4",
+     "num": 4,
+     "title": "Steps in the Control Process — Analysing Deviations and Corrective Action",
+     "sidebarLabel": "Control Process: Steps 4–5",
+     "importance": "high"
+    }
+   ]
+  },
+  "b2c9": {
+   "id": "b2c9",
+   "num": 9,
+   "unitLabel": "Unit IX",
+   "title": "Business Finance",
+   "desc": "Business finance and financial management, the three financial decisions, financial planning, capital structure, and fixed and working capital — as given in NCERT Chapter 9 (Financial Management).",
+   "importance": "medium",
+   "avgQuestions": "4-5",
+   "topics": [
+    {
+     "id": "b2c9-t1",
+     "num": 1,
+     "title": "Business Finance and Financial Management — Meaning, Role and Objectives",
+     "sidebarLabel": "Meaning, Role & Objectives",
+     "importance": "medium"
+    },
+    {
+     "id": "b2c9-t2",
+     "num": 2,
+     "title": "Investment Decision — Capital Budgeting and Its Factors",
+     "sidebarLabel": "Investment Decision",
+     "importance": "high"
+    },
+    {
+     "id": "b2c9-t3",
+     "num": 3,
+     "title": "Financing Decision — Meaning and Factors",
+     "sidebarLabel": "Financing Decision",
+     "importance": "high"
+    },
+    {
+     "id": "b2c9-t4",
+     "num": 4,
+     "title": "Dividend Decision — Meaning and Factors",
+     "sidebarLabel": "Dividend Decision",
+     "importance": "medium"
+    },
+    {
+     "id": "b2c9-t5",
+     "num": 5,
+     "title": "Financial Planning — Meaning and Importance",
+     "sidebarLabel": "Financial Planning",
+     "importance": "medium"
+    },
+    {
+     "id": "b2c9-t6",
+     "num": 6,
+     "title": "Capital Structure — Meaning, Financial Leverage and Trading on Equity",
+     "sidebarLabel": "Capital Structure",
+     "importance": "high"
+    },
+    {
+     "id": "b2c9-t7",
+     "num": 7,
+     "title": "Capital Structure — Factors Affecting the Choice",
+     "sidebarLabel": "Capital Structure Factors",
+     "importance": "high"
+    },
+    {
+     "id": "b2c9-t8",
+     "num": 8,
+     "title": "Fixed Capital — Meaning, Importance and Factors",
+     "sidebarLabel": "Fixed Capital",
+     "importance": "medium"
+    },
+    {
+     "id": "b2c9-t9",
+     "num": 9,
+     "title": "Working Capital — Meaning and Factors",
+     "sidebarLabel": "Working Capital",
+     "importance": "high"
+    }
+   ]
+  },
+  "b2c10": {
+   "id": "b2c10",
+   "num": 10,
+   "unitLabel": "Unit X",
+   "title": "Financial Markets",
+   "desc": "The financial market and its functions, the money market and its instruments, the primary and secondary capital markets, stock exchanges, demat accounts and SEBI.",
+   "importance": "high",
+   "avgQuestions": "4-5",
+   "topics": [
+    {
+     "id": "b2c10-t1",
+     "num": 1,
+     "title": "Financial Market — Concept and Functions",
+     "sidebarLabel": "Concept & Functions",
+     "importance": "medium"
+    },
+    {
+     "id": "b2c10-t2",
+     "num": 2,
+     "title": "Money Market — Concept and Instruments",
+     "sidebarLabel": "Money Market",
+     "importance": "high"
+    },
+    {
+     "id": "b2c10-t3",
+     "num": 3,
+     "title": "Capital Market — Primary and Secondary Markets",
+     "sidebarLabel": "Primary & Secondary Market",
+     "importance": "high"
+    },
+    {
+     "id": "b2c10-t4",
+     "num": 4,
+     "title": "Stock Exchange — Functions and Trading Procedure",
+     "sidebarLabel": "Stock Exchange & Trading",
+     "importance": "high"
+    },
+    {
+     "id": "b2c10-t5",
+     "num": 5,
+     "title": "Depository Services and Demat Account",
+     "sidebarLabel": "Depository & Demat Account",
+     "importance": "medium"
+    },
+    {
+     "id": "b2c10-t6",
+     "num": 6,
+     "title": "Securities and Exchange Board of India (SEBI) — Objectives and Functions",
+     "sidebarLabel": "SEBI",
+     "importance": "high"
+    }
+   ]
+  },
+  "b2c11": {
+   "id": "b2c11",
+   "num": 11,
+   "unitLabel": "Unit XI",
+   "title": "Marketing",
+   "desc": "Marketing and market, marketing management and philosophies, marketing vs selling, functions of marketing, the marketing mix, products, branding, packaging, labelling, pricing, physical distribution and promotion — as given in NCERT Chapter (Marketing).",
+   "importance": "high",
+   "avgQuestions": "5-6",
+   "topics": [
+    {
+     "id": "b2c11-t1",
+     "num": 1,
+     "title": "Marketing — Meaning, Market and Features",
+     "sidebarLabel": "Meaning, Market & Features",
+     "importance": "high"
+    },
+    {
+     "id": "b2c11-t2",
+     "num": 2,
+     "title": "Marketing Management and Marketing Philosophies",
+     "sidebarLabel": "Marketing Management & Philosophies",
+     "importance": "high"
+    },
+    {
+     "id": "b2c11-t3",
+     "num": 3,
+     "title": "Distinction between Marketing and Selling",
+     "sidebarLabel": "Marketing vs Selling",
+     "importance": "high"
+    },
+    {
+     "id": "b2c11-t4",
+     "num": 4,
+     "title": "Functions of Marketing and the Marketing Mix",
+     "sidebarLabel": "Functions & Marketing Mix",
+     "importance": "high"
+    },
+    {
+     "id": "b2c11-t5",
+     "num": 5,
+     "title": "Products — Classification, Branding, Packaging and Labelling",
+     "sidebarLabel": "Products, Branding & Packaging",
+     "importance": "high"
+    },
+    {
+     "id": "b2c11-t6",
+     "num": 6,
+     "title": "Pricing — Meaning and Factors Affecting Price Determination",
+     "sidebarLabel": "Pricing",
+     "importance": "medium"
+    },
+    {
+     "id": "b2c11-t7",
+     "num": 7,
+     "title": "Physical Distribution — Meaning, Role and Components",
+     "sidebarLabel": "Physical Distribution",
+     "importance": "medium"
+    },
+    {
+     "id": "b2c11-t8",
+     "num": 8,
+     "title": "Promotion, Advertising and Its Objections",
+     "sidebarLabel": "Promotion & Advertising",
+     "importance": "high"
+    },
+    {
+     "id": "b2c11-t9",
+     "num": 9,
+     "title": "Personal Selling, Sales Promotion and Public Relations",
+     "sidebarLabel": "Personal Selling, Sales Promotion & PR",
+     "importance": "high"
+    }
+   ]
+  },
+  "b2c12": {
+   "id": "b2c12",
+   "num": 12,
+   "unitLabel": "Unit XII",
+   "title": "Consumer Protection",
+   "desc": "Importance of consumer protection, legal framework, the Consumer Protection Act 2019, consumer rights, consumer responsibilities, ways and means of consumer protection, redressal agencies and the role of consumer organisations and NGOs — as given in NCERT Chapter (Consumer Protection).",
+   "importance": "medium",
+   "avgQuestions": "3-4",
+   "topics": [
+    {
+     "id": "b2c12-t1",
+     "num": 1,
+     "title": "Importance of Consumer Protection",
+     "sidebarLabel": "Importance of Consumer Protection",
+     "importance": "high"
+    },
+    {
+     "id": "b2c12-t2",
+     "num": 2,
+     "title": "The Consumer Protection Act, 2019 — Who Is a Consumer",
+     "sidebarLabel": "CPA 2019 & Key Terms",
+     "importance": "high"
+    },
+    {
+     "id": "b2c12-t3",
+     "num": 3,
+     "title": "Consumer Rights",
+     "sidebarLabel": "Consumer Rights",
+     "importance": "high"
+    },
+    {
+     "id": "b2c12-t4",
+     "num": 4,
+     "title": "Consumer Responsibilities",
+     "sidebarLabel": "Consumer Responsibilities",
+     "importance": "medium"
+    },
+    {
+     "id": "b2c12-t5",
+     "num": 5,
+     "title": "Ways and Means of Consumer Protection",
+     "sidebarLabel": "Ways & Means of Protection",
+     "importance": "medium"
+    },
+    {
+     "id": "b2c12-t6",
+     "num": 6,
+     "title": "Redressal Agencies under the Consumer Protection Act, 2019",
+     "sidebarLabel": "Redressal Agencies",
+     "importance": "high"
+    },
+    {
+     "id": "b2c12-t7",
+     "num": 7,
+     "title": "Role of Consumer Organisations and NGOs",
+     "sidebarLabel": "Consumer Organisations & NGOs",
+     "importance": "low"
+    }
+   ]
+  }
+ },
+ "overview": {
+  "examFacts2026": [
+   {
+    "value": "50",
+    "label": "Questions",
+    "tone": ""
+   },
+   {
+    "value": "All 50",
+    "label": "Compulsory",
+    "tone": ""
+   },
+   {
+    "value": "60 min",
+    "label": "Time Given",
+    "tone": ""
+   },
+   {
+    "value": "+5",
+    "label": "Per Correct Answer",
+    "tone": "pos"
+   },
+   {
+    "value": "−1",
+    "label": "Per Wrong Answer",
+    "tone": "neg"
+   },
+   {
+    "value": "250",
+    "label": "Maximum Marks",
+    "tone": ""
+   }
+  ],
+  "perQuestionNote": "That is about <b>72 seconds per question</b>. Every topic test on this dashboard uses the same timing and the same +5 / −1 marking.",
+  "prepChecklist": [
+   "<b>Read both NCERT books fully at least once</b> before jumping into practice — CUET Business Studies stays very close to NCERT's own definitions, headings and examples.",
+   "<b>Memorise the \"lists\"</b> — Fayol's 14 principles, Taylor's techniques, steps of every process, the marketing-mix elements, consumer rights and money-market instruments. Many questions are just list recall.",
+   "<b>Learn the differences the syllabus names</b> — delegation vs decentralisation, marketing vs selling, formal vs informal organisation, internal vs external recruitment, on-the-job vs off-the-job training, primary vs secondary market.",
+   "<b>Practise case-based questions</b> by reading each principle or concept with its NCERT example and asking \"which one is this?\"",
+   "<b>Know the dates, numbers and Acts</b> — Fayol 1916, Taylor 1911, SEBI Act 1992, Depositories Act 1996, Consumer Protection Act 2019, the two-year limit for a complaint and the three-tier redressal structure.",
+   "<b>Prioritise high-weightage units</b> — Principles of Management, Organising, Directing, Financial Markets and Marketing — but don't skip low-weightage units; they are the easiest marks.",
+   "<b>Practise timed topic tests</b> at real exam pace (72 seconds a question, +5 / −1) in each topic's Practice tab, then review every wrong answer's explanation.",
+   "<b>Know your skip threshold</b> given the −1 negative marking. Eliminate two options and guess; skip if you are truly unsure. Use each unit's Cheat Sheet for the final week."
+  ]
+ }
+}

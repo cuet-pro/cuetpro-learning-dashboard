@@ -25,6 +25,7 @@ import { addMistakes } from '../lib/mistakes'
 import { initGatCheat } from '../lib/gatCheat'
 import EnglishNotes from '../components/EnglishNotes'
 import GatNotes from '../components/GatNotes'
+import BsNotes from '../components/BsNotes'
 import GatCheatSheets from '../components/GatCheatSheets'
 import EnglishCheatSheets from '../components/EnglishCheatSheets'
 import WordListModal from '../components/WordListModal'
@@ -729,6 +730,9 @@ function NotesView({ stream, subject, record }) {
   }
   if (subject === 'General Aptitude Test') {
     return <GatNotes />
+  }
+  if (subject === 'Business Studies') {
+    return <BsNotes />
   }
   if (subject === 'History') {
     return <HistoryNotes record={record} />
