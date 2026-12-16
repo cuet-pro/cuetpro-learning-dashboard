@@ -226,7 +226,7 @@
 }
 
 /* ── dark mode: the portal variables that are brand-navy need a dark twin ── */
-[data-theme="dark"] .ps-root .pn {
+[data-theme="dark"] .ps-content .pn {
   --pn-head: #0F1A2E;
   --pn-navy: #CBD5E1;
   --pn-head-ink: #E7EAF0;
@@ -235,5 +235,5 @@
   --pn-tint: rgba(46, 156, 115, .16);
   --pn-ntint: rgba(148, 163, 184, .12);
 }
-[data-theme="dark"] .ps-root .pn-big,
-[data-theme="dark"] .ps-root .pn-big strong { color: #fff; }
+[data-theme="dark"] .ps-content .pn-big,
+[data-theme="dark"] .ps-content .pn-big strong { color: #fff; }

@@ -419,7 +419,7 @@ function CheatSheet({ chapter, data, onPrint }) {
         <button className="btn btn-outline-sm" onClick={onPrint}><Printer size={13} /> Download PDF</button>
       </div>
 
-      <div className="ps-cheat-print" dangerouslySetInnerHTML={{ __html: sanitizePsychHtml(cs.html) }} />
+      <div className="ps-cheat-print ps-content" dangerouslySetInnerHTML={{ __html: sanitizePsychHtml(cs.html) }} />
 
       <Recall chapterId={chapter.id} cards={data.rapidRecall || []} />
 
@@ -535,7 +535,7 @@ function TopicPage({ idx, chapter, topic, data, loading, tab, setTab, onNotesCli
       {tab === 'notes' && (
         loading || !t
           ? <p className="muted-empty">Loading notes…</p>
-          : <div className="ps-notes" onClick={onNotesClick} onErrorCapture={onNotesError} dangerouslySetInnerHTML={{ __html: sanitizePsychHtml(t.notesHtml) }} />
+          : <div className="ps-notes ps-content" onClick={onNotesClick} onErrorCapture={onNotesError} dangerouslySetInnerHTML={{ __html: sanitizePsychHtml(t.notesHtml) }} />
       )}
 
       {tab === 'ncert' && (
