@@ -196,6 +196,12 @@
   .ps-cheat-print, .ps-cheat-print * { visibility: visible !important; }
   .ps-cheat-print { position: absolute !important; left: 0; top: 0; width: 100%; max-width: none; font-size: 11px; }
   .ps-cheat-print::before { content: 'CUET Pro — Psychology'; display: block; font-size: 12px; font-weight: 700; margin-bottom: 10px; }
+  .ps-cheat-print::after {
+    content: 'CUET Pro · Psychology';
+    position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-32deg);
+    font-size: 58px; font-weight: 800; letter-spacing: .04em; color: rgba(26, 44, 73, .06);
+    white-space: nowrap; pointer-events: none; z-index: 0;
+  }
   .ps-cheat-print .kf-card, .ps-cheat-print .number-card, .ps-cheat-print .geo-table { break-inside: avoid; }
   @page { size: A4 portrait; margin: 12mm; }
 }
