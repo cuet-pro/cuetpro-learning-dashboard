@@ -1330,6 +1330,7 @@ function QuizView({ subject, onBack }) {
     : subject === 'Political Science' ? 'political-science'
     : subject === 'Economics' ? 'economics'
     : subject === 'Business Studies' ? 'business-studies'
+    : subject === 'Psychology' ? 'psychology'
     : null
   const isHist = !!dailyKey
   const [days, setDays] = useState([])
