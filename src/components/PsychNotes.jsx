@@ -5,10 +5,9 @@ import {
 } from 'lucide-react'
 import {
   getPsychIndex, loadPsychChapter, sanitizePsychHtml, allTopics, priorityClass, priorityLabel,
-  markTopicVisited, markTopicPracticeDone, psychDeepLink, consumePsychDeepLink, readPsychProgress,
+  markTopicVisited, psychDeepLink, consumePsychDeepLink, readPsychProgress,
   readRecall, setRecallMark,
 } from '../lib/psychNotes'
-import PsychPractice from './PsychPractice'
 import './englishNotes.css'
 import './psychPortal.css'
 import './psychNotes.css'
@@ -178,7 +177,6 @@ export default function PsychNotes() {
             setTab={t => goTopic(chapter.id, topic.id, t)}
             onNotesClick={onNotesClick}
             onNotesError={onNotesError}
-            onPracticeDone={(c, t) => markTopicPracticeDone(topic.id, c, t)}
             goChapter={() => goChapter(chapter.id)}
             goOverview={() => goOverview('pattern')}
             prev={prevTopic} next={nextTopic}
@@ -508,7 +506,7 @@ function Recall({ chapterId, cards }) {
 
 /* ── Topic page ── */
 
-function TopicPage({ idx, chapter, topic, data, loading, tab, setTab, onNotesClick, onNotesError, onPracticeDone, goChapter, goOverview, prev, next, goTopic }) {
+function TopicPage({ idx, chapter, topic, data, loading, tab, setTab, onNotesClick, onNotesError, goChapter, goOverview, prev, next, goTopic }) {
   const t = data?.topics?.[topic.id]
   return (
     <>
@@ -529,7 +527,6 @@ function TopicPage({ idx, chapter, topic, data, loading, tab, setTab, onNotesCli
       <div className="ps-tabs">
         <button className={tab === 'notes' ? 'on' : ''} onClick={() => setTab('notes')}>Notes</button>
         <button className={tab === 'ncert' ? 'on' : ''} onClick={() => setTab('ncert')}>Marked NCERT</button>
-        <button className={tab === 'practice' ? 'on' : ''} onClick={() => setTab('practice')}>Practice</button>
       </div>
 
       {tab === 'notes' && (
@@ -548,12 +545,6 @@ function TopicPage({ idx, chapter, topic, data, loading, tab, setTab, onNotesCli
             </a>
           </div>
         </div>
-      )}
-
-      {tab === 'practice' && (
-        loading || !t
-          ? <p className="muted-empty">Loading practice…</p>
-          : <div className="ps-body"><PsychPractice topic={{ ...topic, quiz: t.quiz, flashcards: t.flashcards, match: t.match }} onPracticeDone={onPracticeDone} /></div>
       )}
 
       <div className="en-pager">
