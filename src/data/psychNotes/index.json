@@ -1,0 +1,117 @@
+{
+  "subject": "Psychology",
+  "paperCode": "311",
+  "order": ["ch-01", "ch-02", "ch-03", "ch-04", "ch-05", "ch-06", "ch-07", "ch-08", "ch-09"],
+  "chapters": {
+    "ch-01": {
+      "id": "ch-01", "no": 1, "title": "Variations in Psychological Attributes", "importance": "high",
+      "topics": [
+        { "id": "p1-01", "no": 1, "title": "Individual differences and assessment", "sidebarLabel": "Individual differences", "importance": "medium" },
+        { "id": "p1-02", "no": 2, "title": "Intelligence: meaning and theories", "sidebarLabel": "Theories of intelligence", "importance": "high" },
+        { "id": "p1-03", "no": 3, "title": "Measuring intelligence and the IQ curve", "sidebarLabel": "IQ and its distribution", "importance": "high" },
+        { "id": "p1-04", "no": 4, "title": "Aptitude, achievement, interest and creativity", "sidebarLabel": "Aptitude, achievement, creativity", "importance": "medium" },
+        { "id": "p1-05", "no": 5, "title": "Emotional intelligence", "sidebarLabel": "Emotional intelligence", "importance": "medium" },
+        { "id": "p1-06", "no": 6, "title": "Assessment of psychological attributes", "sidebarLabel": "Assessment methods", "importance": "medium" }
+      ]
+    },
+    "ch-02": {
+      "id": "ch-02", "no": 2, "title": "Self and Personality", "importance": "high",
+      "topics": [
+        { "id": "p2-01", "no": 1, "title": "Self-concept, self-esteem and self-efficacy", "sidebarLabel": "Self-concept and self-esteem", "importance": "high" },
+        { "id": "p2-02", "no": 2, "title": "Personal and social identity: Western and Indian views", "sidebarLabel": "Identity: Western vs Indian", "importance": "medium" },
+        { "id": "p2-03", "no": 3, "title": "Type approaches to personality", "sidebarLabel": "Type approaches", "importance": "medium" },
+        { "id": "p2-04", "no": 4, "title": "Trait approaches to personality", "sidebarLabel": "Trait approaches", "importance": "high" },
+        { "id": "p2-05", "no": 5, "title": "Psychodynamic approach: Freud", "sidebarLabel": "Freud's psychodynamic theory", "importance": "high" },
+        { "id": "p2-06", "no": 6, "title": "Humanistic approach: Rogers and Maslow", "sidebarLabel": "Humanistic approach", "importance": "high" },
+        { "id": "p2-07", "no": 7, "title": "Assessment of personality", "sidebarLabel": "Personality assessment", "importance": "medium" }
+      ]
+    },
+    "ch-03": {
+      "id": "ch-03", "no": 3, "title": "Meeting Life Challenges", "importance": "high",
+      "topics": [
+        { "id": "p3-01", "no": 1, "title": "Nature and sources of stress", "sidebarLabel": "Nature of stress", "importance": "high" },
+        { "id": "p3-02", "no": 2, "title": "Appraisal, effects and the general adaptation syndrome", "sidebarLabel": "Appraisal and effects", "importance": "high" },
+        { "id": "p3-03", "no": 3, "title": "Coping with stress", "sidebarLabel": "Coping", "importance": "high" },
+        { "id": "p3-04", "no": 4, "title": "Stress management techniques", "sidebarLabel": "Stress management", "importance": "medium" },
+        { "id": "p3-05", "no": 5, "title": "Promoting positive health and well-being", "sidebarLabel": "Positive health", "importance": "medium" }
+      ]
+    },
+    "ch-04": {
+      "id": "ch-04", "no": 4, "title": "Psychological Disorders", "importance": "high",
+      "topics": [
+        { "id": "p4-01", "no": 1, "title": "Concepts of abnormality and classification", "sidebarLabel": "Abnormality and DSM-5", "importance": "high" },
+        { "id": "p4-02", "no": 2, "title": "Anxiety-related disorders", "sidebarLabel": "Anxiety disorders", "importance": "high" },
+        { "id": "p4-03", "no": 3, "title": "Mood disorders", "sidebarLabel": "Mood disorders", "importance": "high" },
+        { "id": "p4-04", "no": 4, "title": "Schizophrenia", "sidebarLabel": "Schizophrenia", "importance": "high" },
+        { "id": "p4-05", "no": 5, "title": "Other disorder groups", "sidebarLabel": "Other disorders", "importance": "medium" },
+        { "id": "p4-06", "no": 6, "title": "Causes of psychological disorders", "sidebarLabel": "Causes", "importance": "medium" }
+      ]
+    },
+    "ch-05": {
+      "id": "ch-05", "no": 5, "title": "Therapeutic Approaches", "importance": "high",
+      "topics": [
+        { "id": "p5-01", "no": 1, "title": "Nature and process of psychotherapy", "sidebarLabel": "Nature of psychotherapy", "importance": "medium" },
+        { "id": "p5-02", "no": 2, "title": "Psychodynamic therapy", "sidebarLabel": "Psychodynamic therapy", "importance": "high" },
+        { "id": "p5-03", "no": 3, "title": "Behaviour therapy", "sidebarLabel": "Behaviour therapy", "importance": "high" },
+        { "id": "p5-04", "no": 4, "title": "Cognitive therapy", "sidebarLabel": "Cognitive therapy", "importance": "high" },
+        { "id": "p5-05", "no": 5, "title": "Humanistic, biomedical and alternative approaches", "sidebarLabel": "Humanistic and biomedical", "importance": "medium" }
+      ]
+    },
+    "ch-06": {
+      "id": "ch-06", "no": 6, "title": "Attitude and Social Cognition", "importance": "high",
+      "topics": [
+        { "id": "p6-01", "no": 1, "title": "Attitude: components and formation", "sidebarLabel": "Attitude: components", "importance": "high" },
+        { "id": "p6-02", "no": 2, "title": "Attitude change and persuasion", "sidebarLabel": "Attitude change", "importance": "high" },
+        { "id": "p6-03", "no": 3, "title": "Prejudice, stereotypes and discrimination", "sidebarLabel": "Prejudice and stereotypes", "importance": "high" },
+        { "id": "p6-04", "no": 4, "title": "Social cognition: schemas, impressions, attribution", "sidebarLabel": "Social cognition", "importance": "medium" },
+        { "id": "p6-05", "no": 5, "title": "Pro-social behaviour and helping", "sidebarLabel": "Pro-social behaviour", "importance": "medium" }
+      ]
+    },
+    "ch-07": {
+      "id": "ch-07", "no": 7, "title": "Social Influence and Group Processes", "importance": "high",
+      "topics": [
+        { "id": "p7-01", "no": 1, "title": "Conformity and obedience", "sidebarLabel": "Conformity and obedience", "importance": "high" },
+        { "id": "p7-02", "no": 2, "title": "Groups: nature and types", "sidebarLabel": "Nature and types of groups", "importance": "medium" },
+        { "id": "p7-03", "no": 3, "title": "Group formation and structure", "sidebarLabel": "Group formation", "importance": "medium" },
+        { "id": "p7-04", "no": 4, "title": "Group performance and decision making", "sidebarLabel": "Group performance", "importance": "high" },
+        { "id": "p7-05", "no": 5, "title": "Intergroup conflict and cooperation", "sidebarLabel": "Intergroup conflict", "importance": "medium" }
+      ]
+    },
+    "ch-08": {
+      "id": "ch-08", "no": 8, "title": "Psychology and Life", "importance": "medium",
+      "topics": [
+        { "id": "p8-01", "no": 1, "title": "Human-environment relationship", "sidebarLabel": "Human-environment", "importance": "medium" },
+        { "id": "p8-02", "no": 2, "title": "Personal space, territoriality and crowding", "sidebarLabel": "Space and crowding", "importance": "high" },
+        { "id": "p8-03", "no": 3, "title": "Environmental stressors and disasters", "sidebarLabel": "Environmental stress", "importance": "medium" },
+        { "id": "p8-04", "no": 4, "title": "Pro-environmental behaviour", "sidebarLabel": "Pro-environmental behaviour", "importance": "medium" }
+      ]
+    },
+    "ch-09": {
+      "id": "ch-09", "no": 9, "title": "Developing Psychological Skills", "importance": "medium",
+      "topics": [
+        { "id": "p9-01", "no": 1, "title": "Psychological skills: general and specific", "sidebarLabel": "Psychological skills", "importance": "medium" },
+        { "id": "p9-02", "no": 2, "title": "Communication and listening", "sidebarLabel": "Communication", "importance": "high" },
+        { "id": "p9-03", "no": 3, "title": "Counselling: nature and process", "sidebarLabel": "Counselling process", "importance": "high" },
+        { "id": "p9-04", "no": 4, "title": "Counselling skills and ethics", "sidebarLabel": "Counselling skills", "importance": "medium" }
+      ]
+    }
+  },
+  "overview": {
+    "examFacts2026": [
+      { "value": "50", "label": "Questions" },
+      { "value": "60 min", "label": "Duration" },
+      { "value": "+5", "label": "Correct", "tone": "pos" },
+      { "value": "−1", "label": "Wrong", "tone": "neg" },
+      { "value": "250", "label": "Total marks" },
+      { "value": "Compulsory", "label": "Paper type" }
+    ],
+    "perQuestionNote": "Roughly <b>72 seconds per question</b> — CUET Psychology rewards recall of names, theories and one-line definitions far more than long analysis.",
+    "prepChecklist": [
+      "<b>Theorist → theory → key term.</b> CUET loves matching: Sternberg–triarchic, Gardner–multiple intelligences, Eysenck–PEN, Rogers–congruence, Lazarus–appraisal.",
+      "<b>Know the numbers.</b> IQ mean 100, SD 15, deficiency bands, DSM-5 as the classification manual.",
+      "<b>Learn symptom clusters, not stories.</b> Positive vs negative symptoms of schizophrenia, types of anxiety disorders.",
+      "<b>One example per disorder</b> — the exam usually gives a case and asks for the label.",
+      "<b>Do the PYQs</b>: 20 papers, 993 questions already live in the PYQ bank."
+    ]
+  }
+}

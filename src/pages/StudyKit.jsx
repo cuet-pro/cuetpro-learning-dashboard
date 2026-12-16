@@ -26,6 +26,7 @@ import { initGatCheat } from '../lib/gatCheat'
 import EnglishNotes from '../components/EnglishNotes'
 import GatNotes from '../components/GatNotes'
 import BsNotes from '../components/BsNotes'
+import PsychNotes from '../components/PsychNotes'
 import BsCheatSheets from '../components/BsCheatSheets'
 import GatCheatSheets from '../components/GatCheatSheets'
 import EnglishCheatSheets from '../components/EnglishCheatSheets'
@@ -734,6 +735,9 @@ function NotesView({ stream, subject, record }) {
   }
   if (subject === 'Business Studies') {
     return <BsNotes />
+  }
+  if (subject === 'Psychology') {
+    return <PsychNotes />
   }
   if (subject === 'History') {
     return <HistoryNotes record={record} />
