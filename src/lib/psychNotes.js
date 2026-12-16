@@ -1,6 +1,7 @@
 /* ── Psychology Notes data + progress ──
-   9 NCERT chapters → 47 topics. One JSON per chapter, lazy-loaded, so the
-   Notes widget only downloads the chapter the student opens. */
+   1 book → 7 NCERT chapters → 62 topics. The portal JSON is split per chapter
+   (42–103 KB each) so the Notes widget downloads only the chapter in view.
+   Content is used verbatim; only the figure paths are rewritten to /psych/. */
 
 import index from '../data/psychNotes/index.json'
 
@@ -9,26 +10,33 @@ export function getPsychIndex() {
 }
 
 const chapterLoaders = {
-  'ch-01': () => import('../data/psychNotes/ch-01.json'),
-  'ch-02': () => import('../data/psychNotes/ch-02.json'),
-  'ch-03': () => import('../data/psychNotes/ch-03.json'),
-  'ch-04': () => import('../data/psychNotes/ch-04.json'),
-  'ch-05': () => import('../data/psychNotes/ch-05.json'),
-  'ch-06': () => import('../data/psychNotes/ch-06.json'),
-  'ch-07': () => import('../data/psychNotes/ch-07.json'),
-  'ch-08': () => import('../data/psychNotes/ch-08.json'),
-  'ch-09': () => import('../data/psychNotes/ch-09.json'),
+  b1c1: () => import('../data/psychNotes/b1c1.json'),
+  b1c2: () => import('../data/psychNotes/b1c2.json'),
+  b1c3: () => import('../data/psychNotes/b1c3.json'),
+  b1c4: () => import('../data/psychNotes/b1c4.json'),
+  b1c5: () => import('../data/psychNotes/b1c5.json'),
+  b1c6: () => import('../data/psychNotes/b1c6.json'),
+  b1c7: () => import('../data/psychNotes/b1c7.json'),
 }
 
-export async function loadPsychTopicNotes(chapterId, topicId) {
+const cache = {}
+
+export async function loadPsychChapter(chapterId) {
+  if (cache[chapterId]) return cache[chapterId]
   const loader = chapterLoaders[chapterId]
-  if (!loader) return ''
+  if (!loader) return null
   const m = await loader()
-  return m.default?.[topicId] || ''
+  cache[chapterId] = m.default
+  return cache[chapterId]
 }
 
-/* keep the notes markup; drop anything executable */
-export function sanitizePsychNotesHtml(html) {
+export async function loadPsychTopic(chapterId, topicId) {
+  const ch = await loadPsychChapter(chapterId)
+  return ch?.topics?.[topicId] || null
+}
+
+/* keep the notes markup (inline SVG, figures, tables); drop anything executable */
+export function sanitizePsychHtml(html) {
   return String(html || '')
     .replace(/<script[\s\S]*?<\/script>/gi, '')
     .replace(/<style[\s\S]*?<\/style>/gi, '')
@@ -36,7 +44,7 @@ export function sanitizePsychNotesHtml(html) {
     .replace(/\s(href|src)\s*=\s*("javascript:[^"]*"|'javascript:[^']*')/gi, '')
 }
 
-/* ── progress (per-topic done + resume) — localStorage ── */
+/* ── progress (localStorage until the backend tables are migrated) ── */
 const PROG_KEY = 'cp_psych_progress'
 
 export function readPsychProgress() {
@@ -45,13 +53,41 @@ export function readPsychProgress() {
 export function writePsychProgress(prog) {
   try { localStorage.setItem(PROG_KEY, JSON.stringify(prog)) } catch { /* ignore */ }
 }
-export function togglePsychTopicDone(topicId) {
+export function markTopicVisited(topicId) {
   const p = readPsychProgress()
-  const done = Array.isArray(p.done) ? [...p.done] : []
-  const i = done.indexOf(topicId)
-  i >= 0 ? done.splice(i, 1) : done.push(topicId)
-  writePsychProgress({ ...p, done })
-  return !(i >= 0)
+  const visited = { ...(p.visited || {}), [topicId]: Date.now() }
+  writePsychProgress({ ...p, visited, last: topicId })
+}
+export function markTopicPracticeDone(topicId, correct, total) {
+  const p = readPsychProgress()
+  writePsychProgress({
+    ...p,
+    practice: { ...(p.practice || {}), [topicId]: { correct, total, at: Date.now() } },
+  })
+}
+export function isPracticeDone(topicId) {
+  return !!readPsychProgress().practice?.[topicId]
+}
+export function visitedCount() {
+  return Object.keys(readPsychProgress().visited || {}).length
+}
+
+/* rapid-recall marks: chapter → { [cardIndex]: 'got' | 'again' } */
+const RECALL_KEY = 'cp_psych_recall'
+export function readRecall() {
+  try { return JSON.parse(localStorage.getItem(RECALL_KEY) || 'null') || {} } catch { return {} }
+}
+export function writeRecall(all) {
+  try { localStorage.setItem(RECALL_KEY, JSON.stringify(all)) } catch { /* ignore */ }
+}
+export function setRecallMark(chapterId, cardIndex, mark) {
+  const all = readRecall()
+  const ch = { ...(all[chapterId] || {}) }
+  if (ch[cardIndex] === mark) delete ch[cardIndex]
+  else ch[cardIndex] = mark
+  all[chapterId] = ch
+  writeRecall(all)
+  return all[chapterId]
 }
 
 /* one-shot deep link: ?subject=Psychology&topic=<topicId> */
@@ -66,3 +102,17 @@ export function psychDeepLink() {
   } catch { return null }
 }
 export function consumePsychDeepLink() { consumed = true }
+
+/* helpers */
+export function allTopics(idx) {
+  return idx.order.flatMap(cid => {
+    const c = idx.chapters[cid]
+    return c.topics.map(t => ({ ...t, chapterId: cid, chapterNum: c.num, chapterTitle: c.title }))
+  })
+}
+export function priorityClass(imp) {
+  return imp === 'high' ? 'high' : imp === 'medium' ? 'med' : 'low'
+}
+export function priorityLabel(imp) {
+  return imp === 'high' ? 'HIGH' : imp === 'medium' ? 'MED' : 'LOW'
+}
