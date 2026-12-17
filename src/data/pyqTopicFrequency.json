@@ -1,7 +1,69 @@
 {
- "generatedAt": "2026-12-11T15:08:41.828Z",
+ "generatedAt": "2026-12-17T14:46:20.938Z",
  "source": "public.pyq_papers",
  "subjects": {
+  "Business Studies": {
+   "papers": 38,
+   "questions": 1901,
+   "topics": {
+    "Marketing": {
+     "papers": 38,
+     "questions": 225
+    },
+    "Directing": {
+     "papers": 38,
+     "questions": 224
+    },
+    "Business Finance": {
+     "papers": 35,
+     "questions": 198
+    },
+    "Organising": {
+     "papers": 38,
+     "questions": 187
+    },
+    "Staffing": {
+     "papers": 37,
+     "questions": 177
+    },
+    "Nature & Significance": {
+     "papers": 38,
+     "questions": 140
+    },
+    "Principles of Management": {
+     "papers": 38,
+     "questions": 134
+    },
+    "Planning": {
+     "papers": 38,
+     "questions": 128
+    },
+    "Controlling": {
+     "papers": 38,
+     "questions": 122
+    },
+    "Consumer Protection": {
+     "papers": 38,
+     "questions": 119
+    },
+    "Business Environment": {
+     "papers": 38,
+     "questions": 103
+    },
+    "Financial Markets": {
+     "papers": 18,
+     "questions": 89
+    },
+    "Entrepreneurship Development": {
+     "papers": 23,
+     "questions": 41
+    },
+    "Financial Management": {
+     "papers": 3,
+     "questions": 14
+    }
+   }
+  },
   "Economics": {
    "papers": 48,
    "questions": 2397,
@@ -218,10 +280,6 @@
      "papers": 36,
      "questions": 58
     },
-    "Time, Speed & Distance": {
-     "papers": 38,
-     "questions": 50
-    },
     "Economy": {
      "papers": 33,
      "questions": 50
@@ -230,24 +288,28 @@
      "papers": 32,
      "questions": 50
     },
-    "Odd One Out": {
-     "papers": 35,
-     "questions": 49
+    "Time, Speed & Distance": {
+     "papers": 38,
+     "questions": 50
     },
     "Time & Work": {
      "papers": 40,
+     "questions": 49
+    },
+    "Odd One Out": {
+     "papers": 35,
      "questions": 49
     },
     "Linear Equation": {
      "papers": 36,
      "questions": 47
     },
-    "Blood Relations": {
-     "papers": 37,
-     "questions": 44
-    },
     "Directions": {
      "papers": 38,
+     "questions": 44
+    },
+    "Blood Relations": {
+     "papers": 37,
      "questions": 44
     },
     "Simple & Compound Interest": {
@@ -296,219 +358,225 @@
     }
    }
   },
-  "History": {
-   "papers": 3,
-   "questions": 150,
+  "Geography": {
+   "papers": 15,
+   "questions": 750,
    "topics": {
-    "History": {
-     "papers": 2,
-     "questions": 100
+    "Transport and Communication": {
+     "papers": 15,
+     "questions": 91
     },
-    "Framing the Constitution": {
-     "papers": 1,
-     "questions": 8
+    "Transport, Communication and International Trade": {
+     "papers": 14,
+     "questions": 68
     },
+    "Human Settlements": {
+     "papers": 15,
+     "questions": 67
+    },
+    "Population: Distribution, Density, Growth and Composition": {
+     "papers": 15,
+     "questions": 57
+    },
+    "The World Population: Distribution, Density and Growth": {
+     "papers": 15,
+     "questions": 54
+    },
+    "Primary Activities": {
+     "papers": 14,
+     "questions": 53
+    },
+    "Human Geography: Nature and Scope": {
+     "papers": 15,
+     "questions": 50
+    },
+    "Land Resources and Agriculture": {
+     "papers": 14,
+     "questions": 40
+    },
+    "Secondary Activities": {
+     "papers": 11,
+     "questions": 35
+    },
+    "Mineral and Energy Resources": {
+     "papers": 14,
+     "questions": 34
+    },
+    "Planning and Sustainable Development in Indian Context": {
+     "papers": 11,
+     "questions": 34
+    },
+    "Human Development": {
+     "papers": 14,
+     "questions": 31
+    },
+    "Tertiary and Quaternary Activities": {
+     "papers": 11,
+     "questions": 29
+    },
+    "International Trade": {
+     "papers": 13,
+     "questions": 29
+    },
+    "Water Resources": {
+     "papers": 12,
+     "questions": 26
+    },
+    "Manufacturing Industries": {
+     "papers": 11,
+     "questions": 23
+    },
+    "Geographical Perspective on Selected Issues and Problems": {
+     "papers": 10,
+     "questions": 19
+    },
+    "Population Composition": {
+     "papers": 5,
+     "questions": 10
+    }
+   }
+  },
+  "History": {
+   "papers": 11,
+   "questions": 550,
+   "topics": {
     "Rebels and the Raj": {
-     "papers": 1,
-     "questions": 8
+     "papers": 11,
+     "questions": 59
     },
-    "Kings, Farmers and Towns": {
-     "papers": 1,
-     "questions": 5
-    },
-    "An Imperial Capital: Vijayanagara": {
-     "papers": 1,
-     "questions": 4
-    },
-    "Colonialism and the Countryside": {
-     "papers": 1,
-     "questions": 4
+    "Mahatma Gandhi and the National Movement": {
+     "papers": 11,
+     "questions": 55
     },
     "Bricks, Beads and Bones": {
-     "papers": 1,
-     "questions": 3
+     "papers": 11,
+     "questions": 55
     },
-    "Kinship, Caste and Class": {
-     "papers": 1,
-     "questions": 3
-    },
-    "Mahatma Gandhi and the Nationalist Movement": {
-     "papers": 1,
-     "questions": 3
-    },
-    "Peasants, Zamindars and the State": {
-     "papers": 1,
-     "questions": 3
-    },
-    "Bhakti-Sufi Traditions": {
-     "papers": 1,
-     "questions": 3
+    "Framing the Constitution": {
+     "papers": 11,
+     "questions": 55
     },
     "Thinkers, Beliefs and Buildings": {
-     "papers": 1,
-     "questions": 3
+     "papers": 11,
+     "questions": 47
+    },
+    "An Imperial Capital: Vijayanagara": {
+     "papers": 11,
+     "questions": 43
+    },
+    "Colonialism and the Countryside": {
+     "papers": 11,
+     "questions": 42
+    },
+    "Bhakti-Sufi Traditions": {
+     "papers": 11,
+     "questions": 39
+    },
+    "Kings, Farmers and Towns": {
+     "papers": 11,
+     "questions": 36
+    },
+    "Kings and Chronicles": {
+     "papers": 10,
+     "questions": 31
+    },
+    "Kinship, Caste and Class": {
+     "papers": 11,
+     "questions": 27
+    },
+    "Peasants, Zamindars and the State": {
+     "papers": 10,
+     "questions": 24
     },
     "Through the Eyes of Travellers": {
-     "papers": 1,
-     "questions": 3
+     "papers": 11,
+     "questions": 23
+    },
+    "Colonial Cities": {
+     "papers": 6,
+     "questions": 7
+    },
+    "Understanding Partition": {
+     "papers": 6,
+     "questions": 7
     }
    }
   },
   "Political Science": {
-   "papers": 4,
-   "questions": 200,
+   "papers": 20,
+   "questions": 993,
    "topics": {
-    "Political Science": {
-     "papers": 2,
-     "questions": 100
+    "Challenges of Nation Building": {
+     "papers": 20,
+     "questions": 79
     },
-    "Politics in India Since Independence": {
-     "papers": 1,
-     "questions": 33
+    "Recent Developments in Indian Politics": {
+     "papers": 18,
+     "questions": 70
     },
-    "Contemporary World Politics": {
-     "papers": 1,
-     "questions": 16
+    "International Organisations": {
+     "papers": 20,
+     "questions": 69
     },
-    "Shastri Era": {
-     "papers": 1,
-     "questions": 5
+    "Politics of Planned Development": {
+     "papers": 20,
+     "questions": 67
     },
-    "Congress Split": {
-     "papers": 1,
-     "questions": 5
+    "The Crisis of Democratic Order": {
+     "papers": 20,
+     "questions": 63
+    },
+    "Challenges to and Restoration of the Congress System": {
+     "papers": 18,
+     "questions": 62
+    },
+    "India's External Relations": {
+     "papers": 19,
+     "questions": 59
+    },
+    "Contemporary South Asia": {
+     "papers": 20,
+     "questions": 59
+    },
+    "Environment and Natural Resources": {
+     "papers": 17,
+     "questions": 58
+    },
+    "The Cold War Era": {
+     "papers": 14,
+     "questions": 57
+    },
+    "Security in the Contemporary World": {
+     "papers": 18,
+     "questions": 54
     },
     "Globalisation": {
-     "papers": 1,
-     "questions": 2
+     "papers": 19,
+     "questions": 53
     },
-    "Indian Politics": {
-     "papers": 1,
-     "questions": 2
+    "Regional Aspirations": {
+     "papers": 19,
+     "questions": 52
     },
-    "Social Movements": {
-     "papers": 1,
-     "questions": 2
+    "Alternative Centres of Power": {
+     "papers": 20,
+     "questions": 46
     },
-    "Global Institutions": {
-     "papers": 1,
-     "questions": 2
+    "Rise of Popular Movements": {
+     "papers": 16,
+     "questions": 45
     },
-    "Planning in India": {
-     "papers": 1,
-     "questions": 2
+    "Era of One-Party Dominance": {
+     "papers": 17,
+     "questions": 43
     },
-    "Regional Organisations": {
-     "papers": 1,
-     "questions": 2
+    "The End of Bipolarity": {
+     "papers": 18,
+     "questions": 41
     },
-    "Political Parties": {
-     "papers": 1,
-     "questions": 2
-    },
-    "US Hegemony": {
-     "papers": 1,
-     "questions": 2
-    },
-    "Global Security and Environment": {
-     "papers": 1,
-     "questions": 1
-    },
-    "India Foreign Policy": {
-     "papers": 1,
-     "questions": 1
-    },
-    "India Pakistan": {
-     "papers": 1,
-     "questions": 1
-    },
-    "Indian Elections": {
-     "papers": 1,
-     "questions": 1
-    },
-    "Indian Independence": {
-     "papers": 1,
-     "questions": 1
-    },
-    "Non-Aligned Movement": {
-     "papers": 1,
-     "questions": 1
-    },
-    "Coalition Politics": {
-     "papers": 1,
-     "questions": 1
-    },
-    "Backward Classes": {
-     "papers": 1,
-     "questions": 1
-    },
-    "Popular Movements": {
-     "papers": 1,
-     "questions": 1
-    },
-    "Post Cold War": {
-     "papers": 1,
-     "questions": 1
-    },
-    "Regional Politics": {
-     "papers": 1,
-     "questions": 1
-    },
-    "Security Studies": {
-     "papers": 1,
-     "questions": 1
-    },
-    "Arms Control": {
-     "papers": 1,
-     "questions": 1
-    },
-    "Social Reform": {
-     "papers": 1,
-     "questions": 1
-    },
-    "South Asia": {
-     "papers": 1,
-     "questions": 1
-    },
-    "State Formation": {
-     "papers": 1,
-     "questions": 1
-    },
-    "State Reorganisation": {
-     "papers": 1,
-     "questions": 1
-    },
-    "Cold War History": {
-     "papers": 1,
-     "questions": 1
-    },
-    "Cold War": {
-     "papers": 1,
-     "questions": 1
-    },
-    "Electoral Reforms": {
-     "papers": 1,
-     "questions": 1
-    },
-    "Electoral System": {
-     "papers": 1,
-     "questions": 1
-    },
-    "Emergency in India": {
-     "papers": 1,
-     "questions": 1
-    },
-    "Environment Politics": {
-     "papers": 1,
-     "questions": 1
-    },
-    "Foreign Policy": {
-     "papers": 1,
-     "questions": 1
-    },
-    "Global Commons": {
-     "papers": 1,
-     "questions": 1
+    "US Hegemony in World Politics": {
+     "papers": 9,
+     "questions": 16
     }
    }
   }
