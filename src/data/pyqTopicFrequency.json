@@ -1,62 +1,62 @@
 {
- "generatedAt": "2026-12-17T14:46:20.938Z",
+ "generatedAt": "2026-12-17T15:12:26.488Z",
  "source": "public.pyq_papers",
  "subjects": {
   "Business Studies": {
-   "papers": 38,
-   "questions": 1901,
+   "papers": 45,
+   "questions": 2250,
    "topics": {
-    "Marketing": {
-     "papers": 38,
-     "questions": 225
-    },
     "Directing": {
-     "papers": 38,
-     "questions": 224
+     "papers": 44,
+     "questions": 257
+    },
+    "Marketing": {
+     "papers": 44,
+     "questions": 247
     },
     "Business Finance": {
-     "papers": 35,
-     "questions": 198
-    },
-    "Organising": {
-     "papers": 38,
-     "questions": 187
+     "papers": 41,
+     "questions": 228
     },
     "Staffing": {
-     "papers": 37,
-     "questions": 177
+     "papers": 43,
+     "questions": 214
     },
-    "Nature & Significance": {
-     "papers": 38,
-     "questions": 140
+    "Organising": {
+     "papers": 44,
+     "questions": 208
     },
     "Principles of Management": {
-     "papers": 38,
-     "questions": 134
+     "papers": 44,
+     "questions": 158
     },
-    "Planning": {
-     "papers": 38,
-     "questions": 128
+    "Nature & Significance": {
+     "papers": 44,
+     "questions": 154
     },
     "Controlling": {
-     "papers": 38,
-     "questions": 122
+     "papers": 44,
+     "questions": 150
     },
     "Consumer Protection": {
-     "papers": 38,
-     "questions": 119
+     "papers": 44,
+     "questions": 144
+    },
+    "Planning": {
+     "papers": 44,
+     "questions": 144
     },
     "Business Environment": {
-     "papers": 38,
-     "questions": 103
+     "papers": 44,
+     "questions": 120
     },
     "Financial Markets": {
-     "papers": 18,
-     "questions": 89
+     "papers": 24,
+     "questions": 116
     },
     "Entrepreneurship Development": {
-     "papers": 23,
-     "questions": 41
+     "papers": 28,
+     "questions": 47
     },
     "Financial Management": {
      "papers": 3,
