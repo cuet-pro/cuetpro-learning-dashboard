@@ -10,6 +10,7 @@ import {
   Eye, Filter,
 } from 'lucide-react'
 import { PQ_LETTERS, fmtClock } from '../lib/examEngine'
+import QuestionText from '../components/QuestionText'
 
 const STATUS_LABEL = { correct: 'Correct', wrong: 'Wrong', skipped: 'Skipped' }
 
@@ -221,7 +222,7 @@ export default function PyqReview({
             ) : null}
 
             <div className={'pqv-qpane' + (cur.passage ? ' with-passage' : '')}>
-              <p className="pqv-qtext">{cur.question}</p>
+              <QuestionText text={cur.question} className="pqv-qtext" />
 
               <div className="pqv-opts">
                 {cur.options.map((opt, oi) => {

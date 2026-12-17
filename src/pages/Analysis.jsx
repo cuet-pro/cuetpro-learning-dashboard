@@ -21,6 +21,7 @@ import PyqReview from './PyqReview'
 import frequency from '../data/pyqTopicFrequency.json'
 import courseRequirements from '../explorer/data/course_requirements.json'
 import { offerings } from '../data/duData'
+import QuestionText from '../components/QuestionText'
 import {
   meritFor, cutoffFor, compareToCutoff, collegeOfferings, scoreableProgrammes,
   subjectMarksFrom, CATEGORY_KEYS, MARKS_PER_SUBJECT,
@@ -659,7 +660,7 @@ function MistakesTab({ data, uid, onReload }) {
           {question && !result && (
             <>
               {question.passage?.text && <p className="retry-passage">{question.passage.text}</p>}
-              <p className="retry-q">{question.question}</p>
+              <QuestionText text={question.question} className="retry-q" />
               <div className="retry-opts">
                 {(question.options || []).map((opt, i) => (
                   <button

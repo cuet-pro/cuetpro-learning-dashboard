@@ -8,6 +8,7 @@ import {
   FileText, ListChecks, LogOut, Keyboard, AlertTriangle, BookOpen,
 } from 'lucide-react'
 import { useProfile } from '../lib/profile'
+import QuestionText from '../components/QuestionText'
 import { endExam } from '../lib/examSession'
 import {
   PQ_LETTERS, STATUS, STATUS_LABEL, markingScheme, paperDurationSeconds,
@@ -506,13 +507,13 @@ export default function PyqExam({ paper, onFinish }) {
                 <p>{q.passage}</p>
               </div>
               <div className="ex-qpane">
-                <p className="ex-stem">{q.question}</p>
+                <QuestionText text={q.question} className="ex-stem" />
                 <QuestionOptions q={q} sel={sel} select={select} />
               </div>
             </div>
           ) : (
             <div className="ex-stage">
-              <p className="ex-stem">{q.question}</p>
+              <QuestionText text={q.question} className="ex-stem" />
               <QuestionOptions q={q} sel={sel} select={select} />
             </div>
           )}

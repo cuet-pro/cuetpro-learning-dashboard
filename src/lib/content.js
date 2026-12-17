@@ -100,7 +100,7 @@ export async function fetchDailyQuizDays(subjectKey = 'history') {
   const days = Object.keys(counts)
     .filter(k => /^day-\d+$/.test(k))
     .sort((a, b) => Number(a.slice(4)) - Number(b.slice(4)))
-    .map(k => ({ key: k, name: 'Day ' + Number(k.slice(4)), n: counts[k] }))
+    .map(k => ({ key: k, name: 'Set ' + Number(k.slice(4)), n: counts[k] }))
   return { data: days, error: null }
 }
 

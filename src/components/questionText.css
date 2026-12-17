@@ -1,0 +1,41 @@
+/* Question stem + optional match-the-list table (see QuestionText.jsx). */
+.qtext { white-space: normal; }
+.qtext-line {
+  margin: 0 0 10px;
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+.qtext-line:last-child { margin: 10px 0 0; }
+.qtext-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 4px 0 10px;
+  font-size: 0.94em;
+  border: 1px solid var(--line, rgba(0, 0, 0, .12));
+  border-radius: 10px;
+  overflow: hidden;
+}
+.qtext-table th {
+  text-align: left;
+  font-size: 11px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 7px 12px;
+  color: var(--text-secondary, #5b6b7c);
+  background: var(--surface-2, rgba(0, 0, 0, .035));
+  border-bottom: 1px solid var(--line, rgba(0, 0, 0, .12));
+}
+.qtext-table td {
+  padding: 8px 12px;
+  vertical-align: top;
+  line-height: 1.5;
+  border-bottom: 1px solid var(--line-soft, rgba(0, 0, 0, .07));
+}
+.qtext-table tr:last-child td { border-bottom: 0; }
+.qtext-table td b {
+  font-weight: 700;
+  color: var(--primary, #00a86b);
+  margin-right: 4px;
+}
+.qtext-table td:first-child { width: 42%; }
