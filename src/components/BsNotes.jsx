@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
 import {
   ChevronRight, ChevronDown, ChevronLeft, ArrowRight, ArrowLeft, Menu, Check,
-  CheckCircle2, Circle, Info, Layers, BookOpen, Target, Gauge, ListChecks,
-  Sparkles, Puzzle, Settings2, Pin, Search, TrendingUp, Handshake, Compass,
-  Lightbulb, FolderTree, Tag, Key, Printer, ExternalLink, Timer, RotateCcw,
+  CheckCircle2, Circle, Info, Layers, Target, Puzzle, Settings2, Pin, Search,
+  TrendingUp, Handshake, Compass, Lightbulb, FolderTree, Tag, Key, Printer,
+  ExternalLink,
 } from 'lucide-react'
 import {
   getBsV2Index, loadBsV2Unit, sanitizeBsHtml, inxFmt, roman, IMP_LABEL, impTier,
@@ -13,8 +13,6 @@ import './bsPortal.css'
 import './bsNotesV2.css'
 
 const PROGRESS_KEY = 'cp_bs_notes'
-const INX_KEY = 'cp_bs_inx'
-const MODE_KEY = 'cp_bs_inx_mode'
 
 const readJson = (k, fallback) => {
   try { return JSON.parse(localStorage.getItem(k)) || fallback } catch { return fallback }
@@ -553,20 +551,16 @@ function TopicPage({ chapter, topic, unit, loading, tab, setTab, done, onToggleD
       </header>
 
       <div className="en-tabs">
-        {[['notes', 'Notes'], ['ncert', 'Marked NCERT'], ['practice', 'Practice']].map(([id, label]) => (
+        {[['notes', 'Notes'], ['ncert', 'Marked NCERT']].map(([id, label]) => (
           <button key={id} className={tab === id ? 'on' : ''} onClick={() => setTab(id)}>{label}</button>
         ))}
       </div>
 
       {tab === 'notes' && (loading || !unit
         ? <p className="muted-empty">Loading notes…</p>
-        : <NotesPane data={unit.topics[topic.id]} topic={topic} onPractice={() => setTab('practice')} />)}
+        : <NotesPane data={unit.topics[topic.id]} />)}
 
       {tab === 'ncert' && <NcertCard chapter={chapter} />}
-
-      {tab === 'practice' && (loading || !unit
-        ? <p className="muted-empty">Loading practice…</p>
-        : <PracticePane data={unit.topics[topic.id]} topic={topic} />)}
 
       <div className="en-pager">
         <button className="btn btn-outline-sm" onClick={() => onStep(-1)}><ArrowLeft size={13} /> Previous topic</button>
@@ -579,53 +573,13 @@ function TopicPage({ chapter, topic, unit, loading, tab, setTab, done, onToggleD
 
 /* ─────────────────────────── notes pane ─────────────────────────── */
 
-function NotesPane({ data, topic, onPractice }) {
-  const [mode, setMode] = useState(() => readJson(MODE_KEY, 'inx') === 'classic' ? 'classic' : 'inx')
-  const [progress, setProgress] = useState(() => readJson(INX_KEY, {})[topic.id] || { done: {}, known: [] })
-
-  useEffect(() => {
-    setProgress(readJson(INX_KEY, {})[topic.id] || { done: {}, known: [] })
-  }, [topic.id])
-
-  const save = next => {
-    setProgress(next)
-    const all = readJson(INX_KEY, {})
-    all[topic.id] = next
-    writeJson(INX_KEY, all)
-  }
-  const setModePersist = m => { setMode(m); writeJson(MODE_KEY, m) }
-
+function NotesPane({ data }) {
   if (!data) return <p className="muted-empty">No notes for this topic.</p>
-  const D = data.interactive || {}
-  const doneCount = ['try', 'defs', 'sort', 'tf', 'cloze'].filter(k => progress.done?.[k]).length
-
+  const html = sanitizeBsHtml((data.interactive && data.interactive.classic) || '')
+  if (!html) return <p className="muted-empty">No notes for this topic.</p>
   return (
     <div className="bs-content">
-    <div className="inx">
-      <div className="inx-bar">
-        <div className="inx-switch">
-          <button className={mode === 'inx' ? 'on' : ''} onClick={() => setModePersist('inx')}>Interactive</button>
-          <button className={mode === 'classic' ? 'on' : ''} onClick={() => setModePersist('classic')}>Classic notes</button>
-        </div>
-        {mode === 'inx' && (
-          <div className="inx-prog">
-            <svg className="inx-ring" viewBox="0 0 34 34">
-              <circle className="bg" cx="17" cy="17" r="14" />
-              <circle className="fg" cx="17" cy="17" r="14" strokeDasharray={`${(doneCount / 5) * 88} 88`} />
-            </svg>
-            <span>{doneCount}/5 activities done</span>
-          </div>
-        )}
-      </div>
-
-      {mode === 'classic' ? (
-        <div className="bs-content"><div className="cx" dangerouslySetInnerHTML={{ __html: sanitizeBsHtml(D.classic || '') }} /></div>
-      ) : (
-        <div className="inx-body">
-          <InteractiveSections D={D} data={data} topic={topic} progress={progress} save={save} onPractice={onPractice} />
-        </div>
-      )}
-    </div>
+      <div className="cx" dangerouslySetInnerHTML={{ __html: html }} />
     </div>
   )
 }
@@ -940,248 +894,6 @@ function ClozeSection({ lines, progress, save }) {
         ))}
       </div>
     </section>
-  )
-}
-
-/* ─────────────────────────── practice ─────────────────────────── */
-
-function PracticePane({ data, topic }) {
-  const [tool, setTool] = useState(null)
-  if (!data) return <p className="muted-empty">No practice for this topic.</p>
-  if (tool === 'test') return <><BackBar onBack={() => setTool(null)} /><TestZone quiz={data.quiz || []} /></>
-  if (tool === 'cards') return <><BackBar onBack={() => setTool(null)} /><FlashCards cards={data.flashcards || []} /></>
-  if (tool === 'match') return <><BackBar onBack={() => setTool(null)} /><MatchGame pairs={data.match || []} /></>
-  return (
-    <div className="bs-practice">
-      {[
-        ['test', 'Test zone', 'Exam mode: activated.', Timer],
-        ['cards', 'Flash cards', 'Quick peeks, fast wins.', Sparkles],
-        ['match', 'Match the following', 'Connect the dots, literally.', Puzzle],
-      ].map(([id, title, sub, Ic]) => (
-        <button className="bs-practice-card" key={id} onClick={() => setTool(id)}>
-          <span className="bs-practice-ic"><Ic size={16} /></span>
-          <b>{title}</b>
-          <span>{sub}</span>
-          <ChevronRight size={14} />
-        </button>
-      ))}
-    </div>
-  )
-}
-
-function BackBar({ onBack }) {
-  return (
-    <div className="bs-backbar">
-      <button className="btn btn-outline-sm" onClick={onBack}><ArrowLeft size={13} /> Back to practice</button>
-    </div>
-  )
-}
-
-function shuffle(a) {
-  const r = [...a]
-  for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]] }
-  return r
-}
-
-function TestZone({ quiz }) {
-  const items = useMemo(() => quiz.map(it => {
-    if (!it.shuffle) return it
-    const order = shuffle(it.options.map((_, i) => i))
-    return { ...it, options: order.map(i => it.options[i]), correct: order.indexOf(it.correct) }
-  }), [quiz])
-  const [idx, setIdx] = useState(0)
-  const [answers, setAnswers] = useState(() => items.map(() => null))
-  const [skipped, setSkipped] = useState(() => items.map(() => false))
-  const [left, setLeft] = useState(items.length * 72)
-  const [done, setDone] = useState(false)
-
-  useEffect(() => {
-    if (done || !items.length) return
-    const t = setInterval(() => setLeft(v => { if (v <= 1) { setDone(true); return 0 } return v - 1 }), 1000)
-    return () => clearInterval(t)
-  }, [done, items.length])
-
-  const fmt = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`
-
-  if (!items.length) return <p className="muted-empty">No quiz questions available for this topic yet.</p>
-
-  if (done) {
-    const correct = items.filter((it, i) => answers[i] === it.correct).length
-    const wrong = items.filter((it, i) => answers[i] !== null && answers[i] !== it.correct).length
-    const skippedN = items.filter((it, i) => answers[i] === null).length
-    return (
-      <div className="quiz-results">
-        <h3>Test ended</h3>
-        <p className="quiz-score">{correct * 5 - wrong} / {items.length * 5} marks</p>
-        <p className="bs-note">{correct} of {items.length} correct ({Math.round((correct / items.length) * 100)}%) · CUET marking: +5 correct, −1 wrong, 0 skipped</p>
-        <div className="quiz-res-boxes">
-          <span className="ok">{correct} correct</span>
-          <span className="no">{wrong} incorrect</span>
-          <span>{skippedN} skipped</span>
-        </div>
-        <button className="btn btn-outline-sm" onClick={() => { setIdx(0); setAnswers(items.map(() => null)); setSkipped(items.map(() => false)); setLeft(items.length * 72); setDone(false) }}>
-          <RotateCcw size={13} /> Try again
-        </button>
-        <div className="quiz-review">
-          {items.map((it, i) => {
-            const mine = answers[i]
-            const status = mine === null ? 'SKIPPED' : mine === it.correct ? 'CORRECT' : 'INCORRECT'
-            return (
-              <div className={'quiz-rev ' + status.toLowerCase()} key={i}>
-                <span className={'quiz-rev-pill ' + status.toLowerCase()}>{status}</span>
-                <p className="quiz-rev-q">{it.q}</p>
-                <p className="quiz-rev-a">Your answer: {mine === null ? '—' : `${'ABCD'[mine]}. ${it.options[mine]}`}</p>
-                {mine !== it.correct && <p className="quiz-rev-a ok">Correct: {'ABCD'[it.correct]}. {it.options[it.correct]}</p>}
-                {it.explain && <p className="quiz-rev-e">{it.explain}</p>}
-              </div>
-            )
-          })}
-        </div>
-      </div>
-    )
-  }
-
-  const item = items[idx]
-  return (
-    <div className="quiz-layout">
-      <div className="quiz-sidebar">
-        <div className="quiz-sidebar-label">Questions</div>
-        <div className="quiz-tile-grid">
-          {items.map((_, i) => (
-            <button key={i} type="button"
-              className={'quiz-tile' + (i === idx ? ' current' : answers[i] !== null ? ' answered' : skipped[i] ? ' skipped' : '')}
-              onClick={() => setIdx(i)}>{i + 1}</button>
-          ))}
-        </div>
-        <div className="quiz-legend">
-          <span><i className="ql-dot answered" /> Answered</span>
-          <span><i className="ql-dot skipped" /> Skipped</span>
-          <span><i className="ql-dot current" /> Current</span>
-        </div>
-      </div>
-      <div className="quiz-main">
-        <div className="quiz-top-row">
-          <div className="quiz-progress">
-            Question {idx + 1} of {items.length}
-            <span className={'quiz-diff-pill quiz-diff-' + (item.difficulty || 'medium').toLowerCase()}>{item.difficulty}</span>
-          </div>
-          <div className="quiz-timer">{fmt(left)}</div>
-        </div>
-        <div className="quiz-type-pill">{item.type}</div>
-        <div className="quiz-card">
-          <div className="quiz-q">{item.q}</div>
-          {item.options.map((opt, i) => (
-            <button key={i} type="button" className={'quiz-opt' + (answers[idx] === i ? ' selected' : '')}
-              onClick={() => setAnswers(a => { const n = [...a]; n[idx] = i; return n })}>
-              <span className="quiz-opt-radio" aria-hidden="true" /><span>{opt}</span>
-            </button>
-          ))}
-        </div>
-        <div className="quiz-actions">
-          <button className="quiz-skip-btn" type="button"
-            onClick={() => { setSkipped(s => { const n = [...s]; n[idx] = true; return n }); if (idx < items.length - 1) setIdx(idx + 1) }}>
-            Skip question
-          </button>
-          <button className="quiz-nav-btn" type="button"
-            onClick={() => { if (idx === items.length - 1) setDone(true); else setIdx(idx + 1) }}>
-            {idx === items.length - 1 ? 'Submit test' : 'Next question →'}
-          </button>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-function FlashCards({ cards }) {
-  const [i, setI] = useState(0)
-  const [flip, setFlip] = useState(false)
-  const [known, setKnown] = useState({})
-  if (!cards.length) return <p className="muted-empty">No flash cards available for this topic yet.</p>
-  const it = cards[i]
-  const n = cards.length
-  const go = d => { setI((i + d + n) % n); setFlip(false) }
-  return (
-    <div className="fx">
-      <div className="fx-top">
-        <span>Card {i + 1} / {n}</span>
-        <div className="fx-bar"><i style={{ width: ((i + 1) / n) * 100 + '%' }} /></div>
-        <span>{Object.keys(known).length} / {n} mastered</span>
-      </div>
-      <div className="fx-scene">
-        <div className={'fx-card' + (flip ? ' on' : '')} role="button" tabIndex={0}
-          onClick={() => setFlip(f => !f)}
-          onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setFlip(f => !f) } }}>
-          <div className="fx-face fx-front">
-            <span className="fx-kind">{it.k}</span>
-            <p className="fx-q" dangerouslySetInnerHTML={{ __html: inxFmt(it.q) }} />
-            <span className="fx-hint">Tap to flip</span>
-          </div>
-          <div className="fx-face fx-back">
-            <span className="fx-kind">{it.k}</span>
-            <p className="fx-ans" dangerouslySetInnerHTML={{ __html: inxFmt(it.ans) }} />
-            <p className="fx-asked" dangerouslySetInnerHTML={{ __html: inxFmt(it.q) }} />
-            <span className="fx-hint">Tap to flip back</span>
-          </div>
-        </div>
-      </div>
-      <div className="fx-nav">
-        <button className="btn btn-outline-sm" onClick={() => go(-1)}>Prev</button>
-        <button className="btn btn-outline-sm" onClick={() => { setKnown(k => { const n2 = { ...k }; delete n2[i]; return n2 }); go(1) }}>Shaky</button>
-        <button className="btn btn-outline-sm" onClick={() => { setKnown(k => ({ ...k, [i]: true })); go(1) }}>Got it</button>
-        <button className="btn btn-outline-sm" onClick={() => go(1)}>Next</button>
-      </div>
-    </div>
-  )
-}
-
-function MatchGame({ pairs }) {
-  const [left, setLeft] = useState(() => shuffle(pairs.map((_, i) => i)))
-  const [right, setRight] = useState(() => shuffle(pairs.map((_, i) => i)))
-  const [selL, setSelL] = useState(null)
-  const [selR, setSelR] = useState(null)
-  const [matched, setMatched] = useState([])
-  const [moves, setMoves] = useState(0)
-  const [flash, setFlash] = useState(false)
-
-  useEffect(() => {
-    if (selL === null || selR === null) return
-    setMoves(m => m + 1)
-    if (selL === selR) {
-      setMatched(m => [...m, selL]); setSelL(null); setSelR(null)
-    } else {
-      setFlash(true)
-      const t = setTimeout(() => { setFlash(false); setSelL(null); setSelR(null) }, 700)
-      return () => clearTimeout(t)
-    }
-  }, [selL, selR])
-
-  if (!pairs.length) return <p className="muted-empty">No matching pairs available for this topic yet.</p>
-
-  return (
-    <div className="match-wrap">
-      <div className="match-meta"><span>Moves {moves}</span><span>Matched {matched.length} / {pairs.length}</span></div>
-      <div className={'match-grid' + (flash ? ' flash' : '')}>
-        <div className="match-col">
-          <div className="match-col-label">Term</div>
-          {left.map(i => (
-            <button key={i} className={'match-item' + (matched.includes(i) ? ' matched' : '') + (selL === i ? ' selected' : '')}
-              disabled={matched.includes(i)} onClick={() => setSelL(i)}>{pairs[i][0]}</button>
-          ))}
-        </div>
-        <div className="match-col">
-          <div className="match-col-label">Match</div>
-          {right.map(i => (
-            <button key={i} className={'match-item' + (matched.includes(i) ? ' matched' : '') + (selR === i ? ' selected' : '')}
-              disabled={matched.includes(i)} onClick={() => setSelR(i)}>{pairs[i][1]}</button>
-          ))}
-        </div>
-      </div>
-      {matched.length === pairs.length && <p className="match-done">All pairs matched.</p>}
-      <div className="match-actions">
-        <button className="btn btn-outline-sm" onClick={() => { setLeft(shuffle(pairs.map((_, i) => i))); setRight(shuffle(pairs.map((_, i) => i))); setSelL(null); setSelR(null); setMatched([]); setMoves(0) }}>Restart round</button>
-        <button className="btn btn-outline-sm" onClick={() => { setLeft(shuffle(pairs.map((_, i) => i))); setRight(shuffle(pairs.map((_, i) => i))); setSelL(null); setSelR(null) }}>Shuffle again</button>
-      </div>
-    </div>
   )
 }
 

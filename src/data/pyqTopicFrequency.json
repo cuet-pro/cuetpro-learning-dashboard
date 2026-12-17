@@ -1,62 +1,62 @@
 {
- "generatedAt": "2026-12-17T15:46:49.393Z",
+ "generatedAt": "2026-12-17T16:43:33.879Z",
  "source": "public.pyq_papers",
  "subjects": {
   "Business Studies": {
    "papers": 45,
-   "questions": 2250,
+   "questions": 2086,
    "topics": {
     "Directing": {
      "papers": 44,
-     "questions": 257
+     "questions": 242
     },
     "Marketing": {
      "papers": 44,
-     "questions": 247
+     "questions": 226
     },
     "Business Finance": {
      "papers": 41,
-     "questions": 228
+     "questions": 212
     },
     "Staffing": {
      "papers": 43,
-     "questions": 214
+     "questions": 201
     },
     "Organising": {
      "papers": 44,
-     "questions": 208
-    },
-    "Principles of Management": {
-     "papers": 44,
-     "questions": 158
+     "questions": 196
     },
     "Nature & Significance": {
      "papers": 44,
-     "questions": 154
+     "questions": 149
     },
     "Controlling": {
      "papers": 44,
-     "questions": 150
+     "questions": 138
     },
     "Consumer Protection": {
      "papers": 44,
-     "questions": 144
+     "questions": 135
+    },
+    "Principles of Management": {
+     "papers": 44,
+     "questions": 133
     },
     "Planning": {
      "papers": 44,
-     "questions": 144
-    },
-    "Business Environment": {
-     "papers": 44,
-     "questions": 120
+     "questions": 133
     },
     "Financial Markets": {
      "papers": 24,
-     "questions": 116
+     "questions": 107
+    },
+    "Business Environment": {
+     "papers": 44,
+     "questions": 106
     },
     "Entrepreneurship Development": {
-     "papers": 28,
-     "questions": 47
+     "papers": 27,
+     "questions": 45
     },
     "Financial Management": {
      "papers": 3,
@@ -66,7 +66,7 @@
   },
   "Economics": {
    "papers": 48,
-   "questions": 2397,
+   "questions": 2396,
    "topics": {
     "National Income": {
      "papers": 44,
@@ -126,7 +126,7 @@
     },
     "Human Capital Formation": {
      "papers": 22,
-     "questions": 59
+     "questions": 58
     },
     "Economic Reforms (1991)": {
      "papers": 23,

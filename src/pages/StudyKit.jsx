@@ -1341,9 +1341,17 @@ function QuizView({ subject, onBack }) {
   useEffect(() => {
     if (!isHist) return
     let alive = true
-    fetchDailyQuizDays(dailyKey).then(({ data }) => { if (alive && data && data.length) setDays(data) })
+    fetchDailyQuizDays(dailyKey).then(({ data }) => {
+      if (!alive || !data || !data.length) return
+      setDays(data)
+      /* one set per calendar day on a 60-day cycle, no picker */
+      const anchor = Date.UTC(2026, 0, 1)
+      const n = (Math.floor((Date.now() - anchor) / 86400000) % data.length) + 1
+      const key = 'day-' + String(n).padStart(2, '0')
+      setTopic(data.some(d => d.key === key) ? key : data[0].key)
+    })
     return () => { alive = false }
-  }, [isHist])
+  }, [isHist, dailyKey])
   const [phase, setPhase] = useState('setup')
   const [questions, setQuestions] = useState([])
   const [idx, setIdx] = useState(0)
@@ -1428,12 +1436,14 @@ function QuizView({ subject, onBack }) {
             <span className="diy-doodle a" aria-hidden="true">★</span>
             <span className="diy-doodle b" aria-hidden="true">✎</span>
             <h2 className="diy-h">Quick Quiz Time!</h2>
-            <p className="diy-sub">{isHist ? 'Pick a day, beat the clock, collect stars.' : 'Pick a subject, beat the clock, collect stars.'}</p>
-            <div className="diy-pills">
-              {topics.map(t => (
-                <button key={t.key} className={'diy-pill' + (topic === t.key ? ' on' : '')} onClick={() => setTopic(t.key)}>{t.name}</button>
-              ))}
-            </div>
+            <p className="diy-sub">{isHist ? 'Today’s set, beat the clock, collect stars.' : 'Pick a subject, beat the clock, collect stars.'}</p>
+            {!isHist && (
+              <div className="diy-pills">
+                {topics.map(t => (
+                  <button key={t.key} className={'diy-pill' + (topic === t.key ? ' on' : '')} onClick={() => setTopic(t.key)}>{t.name}</button>
+                ))}
+              </div>
+            )}
             <div className="diy-meta">
               <span className="diy-meta-pill">❓ {quizLen} questions</span>
               <span className="diy-meta-pill">⏱ 5 minutes</span>
