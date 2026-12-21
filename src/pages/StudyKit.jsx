@@ -27,6 +27,7 @@ import EnglishNotes from '../components/EnglishNotes'
 import GatNotes from '../components/GatNotes'
 import BsNotes from '../components/BsNotes'
 import PsychNotes from '../components/PsychNotes'
+import AccNotes from '../components/AccNotes'
 import BsCheatSheets from '../components/BsCheatSheets'
 import PsychCheatSheets from '../components/PsychCheatSheets'
 import GatCheatSheets from '../components/GatCheatSheets'
@@ -739,6 +740,9 @@ function NotesView({ stream, subject, record }) {
   }
   if (subject === 'Psychology') {
     return <PsychNotes />
+  }
+  if (subject === 'Accountancy') {
+    return <AccNotes />
   }
   if (subject === 'History') {
     return <HistoryNotes record={record} />

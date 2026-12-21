@@ -1,0 +1,157 @@
+/* Accountancy notes — the shell around the ported portal styles (accPortal.css).
+   Everything here is scoped to .acc-root / .acc-content. */
+
+.acc-root .en-main { max-width: 900px; }
+
+/* ── tree extras ─────────────────────────────────────────────── */
+.acc-book-row { font-weight: 700; }
+.acc-unit-row { padding-left: 6px; }
+.acc-dot { width: 7px; height: 7px; border-radius: 50%; flex: 0 0 auto; }
+.acc-dot.high { background: var(--error); }
+.acc-dot.med { background: var(--warning); }
+.acc-dot.low { background: var(--text-muted); }
+
+/* ── overview ────────────────────────────────────────────────── */
+.acc-note { font-size: 13.5px; line-height: 1.6; color: var(--text-secondary); margin: 0 0 14px; }
+.acc-note b { color: var(--text); }
+.acc-h { font-size: 15px; font-weight: 700; color: var(--text); margin: 26px 0 12px; letter-spacing: -0.01em; }
+.acc-h small { font-weight: 500; font-size: 12px; color: var(--text-muted); margin-left: 6px; }
+
+.acc-mix { display: flex; height: 26px; border-radius: 8px; overflow: hidden; margin: 0 0 10px; }
+.acc-mix-seg { display: grid; place-items: center; font-size: 11.5px; font-weight: 700; color: #fff; }
+.acc-mix-seg.easy { background: #14875a; }
+.acc-mix-seg.moderate { background: #c9860f; }
+.acc-mix-seg.difficult { background: #c8382b; }
+.acc-legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12.5px; color: var(--text-secondary); margin: 0 0 14px; }
+.acc-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.acc-sw { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.acc-sw.easy, .acc-sw.high { background: #14875a; }
+.acc-sw.moderate, .acc-sw.med { background: #c9860f; }
+.acc-sw.difficult, .acc-sw.low { background: #8b93a1; }
+
+.acc-bars { display: flex; flex-direction: column; gap: 4px; margin: 0 0 8px; }
+.acc-bar-row { display: grid; grid-template-columns: minmax(150px, 300px) 1fr 42px; align-items: center; gap: 12px; width: 100%;
+  padding: 7px 8px; border: 0; background: none; border-radius: 8px; text-align: left; cursor: pointer; font: inherit; color: var(--text); }
+.acc-bar-row:hover { background: var(--surface-sunken, rgba(0,0,0,.03)); }
+.acc-bar-label { font-size: 12.5px; line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.acc-bar-label b { color: var(--text-muted); font-weight: 700; margin-right: 4px; }
+.acc-bar-track { height: 9px; border-radius: 5px; background: var(--border); overflow: hidden; }
+.acc-bar-fill { display: block; height: 100%; border-radius: 5px; }
+.acc-bar-fill.high { background: var(--primary); }
+.acc-bar-fill.med { background: var(--warning); }
+.acc-bar-fill.low { background: var(--text-muted); }
+.acc-bar-val { font-size: 12px; font-weight: 700; color: var(--text-muted); text-align: right; font-variant-numeric: tabular-nums; }
+
+.acc-fmt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+.acc-fmt { border: 1px solid var(--border); border-radius: 11px; padding: 12px 14px; background: var(--surface); font-size: 12.5px; line-height: 1.5; color: var(--text-secondary); }
+.acc-fmt b { display: block; color: var(--text); font-size: 13px; margin-bottom: 4px; }
+
+.acc-ov-book { margin: 0 0 20px; }
+.acc-ov-book-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 0 2px 8px; border-bottom: 1px solid var(--border); margin-bottom: 6px; }
+.acc-ov-book-head b { font-size: 13.5px; }
+.acc-ov-book-head span { font-size: 11.5px; color: var(--text-muted); }
+.acc-ov-unit { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 8px; border: 0; border-bottom: 1px solid var(--border);
+  background: none; font: inherit; text-align: left; color: var(--text); cursor: pointer; }
+.acc-ov-unit:hover { background: var(--surface-sunken, rgba(0,0,0,.03)); }
+.acc-ov-num { font-size: 11px; font-weight: 700; color: var(--text-muted); width: 34px; flex: 0 0 auto; }
+.acc-ov-title { flex: 1; font-size: 13px; }
+
+.acc-pdf { position: relative; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--surface); margin: 0 0 10px; }
+.acc-pdf iframe { width: 100%; height: 560px; border: 0; display: block; }
+.acc-pdf-open { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; font-size: 12px; font-weight: 600; color: var(--primary); text-decoration: none; }
+.acc-pdf-open:hover { text-decoration: underline; }
+
+.acc-syl-book { margin: 0 0 18px; }
+.acc-syl-unit { padding: 8px 0; border-bottom: 1px solid var(--border); }
+.acc-syl-head { display: flex; align-items: center; gap: 10px; }
+.acc-syl-head button { border: 0; background: none; padding: 0; font: 700 13px var(--font-body); color: var(--text); cursor: pointer; text-align: left; }
+.acc-syl-head button:hover { color: var(--primary); }
+.acc-syl-unit ul { margin: 6px 0 0 18px; padding: 0; }
+.acc-syl-unit li { font-size: 12.5px; line-height: 1.55; color: var(--text-secondary); }
+.acc-syl-unit li button { border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; text-align: left; }
+.acc-syl-unit li button:hover { color: var(--primary); text-decoration: underline; }
+.acc-verify { margin: 8px 0 14px; }
+
+/* ── unit page ───────────────────────────────────────────────── */
+.acc-crumb { border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; }
+.acc-crumb:hover { color: var(--primary); }
+.acc-avg { font-size: 12px; color: var(--text-secondary); }
+.acc-stat-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 18px; }
+.acc-stat { border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; background: var(--surface); }
+.acc-stat span { display: block; font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--text-muted); margin-bottom: 6px; }
+.acc-stat b { font-size: 17px; font-weight: 700; }
+.acc-stat.high b { color: var(--error); }
+.acc-stat.med b { color: var(--warning); }
+.acc-tip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.acc-tip { border-left: 3px solid var(--primary); background: var(--surface); border-radius: 0 10px 10px 0; padding: 10px 13px; font-size: 12.5px; line-height: 1.55; color: var(--text-secondary); }
+.acc-tip.hard { border-left-color: var(--error); }
+.acc-tip b { display: block; color: var(--text); margin-bottom: 3px; font-size: 13px; }
+.acc-start { display: inline-flex; align-items: center; gap: 7px; margin-top: 20px; }
+
+.acc-ncert { border: 1px dashed var(--border); border-radius: 12px; padding: 18px; background: var(--surface); display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.acc-ncert-label { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); }
+.acc-ncert b { font-size: 14px; }
+
+/* ── cheat sheet ─────────────────────────────────────────────── */
+.acc-cheat-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin: 0 0 18px; }
+.acc-cheat-head .acc-note { margin: 4px 0 0; }
+.cs-nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 0 0 20px; }
+.cs-num { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; background: var(--surface); }
+.cs-num b { display: block; font-size: 17px; color: var(--primary); margin-bottom: 4px; }
+.cs-num span { font-size: 11.5px; line-height: 1.45; color: var(--text-secondary); }
+.cs-card { border: 1px solid var(--border); border-radius: 12px; margin: 0 0 10px; background: var(--surface); overflow: hidden; }
+.cs-card > summary { padding: 12px 15px; font-weight: 700; font-size: 13.5px; cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; }
+.cs-card > summary::-webkit-details-marker { display: none; }
+.cs-card > summary::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--primary); flex: 0 0 auto; }
+.cs-body { padding: 2px 15px 14px; }
+
+/* ── topic page ──────────────────────────────────────────────── */
+.acc-intro { font-size: 14px; line-height: 1.65; color: var(--text-secondary); margin: 10px 0 0; }
+.acc-intro b { color: var(--text); }
+.dn-part { border: 1px solid var(--border); border-radius: 12px; margin: 0 0 10px; background: var(--surface); }
+.dn-part > summary { display: flex; align-items: center; gap: 10px; padding: 12px 14px; cursor: pointer; list-style: none; }
+.dn-part > summary::-webkit-details-marker { display: none; }
+.dn-num { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; background: var(--primary-soft, rgba(0,201,127,.12));
+  color: var(--primary); font-size: 11.5px; font-weight: 700; flex: 0 0 auto; }
+.dn-h { flex: 1; font-size: 13.5px; font-weight: 700; line-height: 1.4; }
+.dn-chev { color: var(--text-muted); transition: transform .18s; }
+.dn-part[open] .dn-chev { transform: rotate(180deg); }
+.dn-ncert { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 600; color: var(--primary); text-decoration: none; margin: 0 0 10px; }
+.dn-ncert:hover { text-decoration: underline; }
+.dn-jwrap { margin: 10px 0; }
+.acc-content .je-list { display: flex; flex-direction: column; gap: 8px; }
+
+/* ── calculators + charts ────────────────────────────────────── */
+.lab { border: 1px solid var(--border); border-radius: 13px; padding: 14px 16px; background: var(--surface); margin: 0 0 12px; }
+.lab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 10px 0 14px; }
+.lab-in { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--text-secondary); }
+.lab-in > span { font-weight: 600; }
+.lab-in input[type=number] { width: 100%; padding: 7px 9px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font: 600 13px var(--font-body); }
+.lab-in input[type=range] { width: 100%; accent-color: var(--primary); }
+.lab-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.lab-opts button { padding: 5px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); font: 600 11.5px var(--font-body); color: var(--text-secondary); cursor: pointer; }
+.lab-opts button.on { background: var(--primary); border-color: var(--primary); color: #04231a; }
+.lab-work { margin: 12px 0 0; padding: 11px 13px; border-radius: 0 10px 10px 0; border-left: 3px solid var(--primary);
+  background: var(--primary-soft, rgba(0,201,127,.08)); font-size: 12.5px; line-height: 1.6; }
+.lab-work p { margin: 0 0 5px; }
+.lab-work p:last-child { margin: 0; }
+
+.acc-chart-block { border: 1px solid var(--border); border-radius: 12px; padding: 14px; background: var(--surface); margin: 0 0 12px; }
+.acc-chart-t { font-size: 12.5px; font-weight: 700; margin: 0 0 10px; }
+.acc-donut { width: 168px; height: 168px; flex: 0 0 auto; }
+.acc-bars-chart { display: flex; flex-direction: column; gap: 6px; }
+.acc-chart-row { display: grid; grid-template-columns: minmax(120px, 190px) 1fr auto; align-items: center; gap: 10px; width: 100%;
+  border: 0; background: none; padding: 5px 4px; border-radius: 7px; cursor: pointer; font: inherit; color: var(--text); text-align: left; }
+.acc-chart-row.on { background: var(--primary-soft, rgba(0,201,127,.1)); }
+.acc-chart-l { font-size: 11.5px; color: var(--text-secondary); line-height: 1.3; }
+.acc-chart-track { height: 9px; border-radius: 5px; background: var(--border); overflow: hidden; }
+.acc-chart-track i { display: block; height: 100%; border-radius: 5px; }
+.acc-chart-v { font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* ── print: cheat sheet only ─────────────────────────────────── */
+@media print {
+  body * { visibility: hidden !important; }
+  .acc-cheat-print, .acc-cheat-print * { visibility: visible !important; }
+  .acc-cheat-print { position: absolute; left: 0; top: 0; width: 100%; }
+  .cs-card { break-inside: avoid; }
+}
