@@ -20,6 +20,37 @@ const IMP_LABEL = { high: 'High importance', medium: 'Medium importance', low: '
 const impTier = imp => (imp === 'high' ? 'high' : imp === 'low' ? 'low' : 'med')
 
 export default function AccNotes() {
+  const printUnit = new URLSearchParams(window.location.search).get('printUnit')
+  if (printUnit) return <PrintDoc unitId={printUnit} />
+  return <AccNotesApp />
+}
+
+/* print-only document: ?printUnit=b1c4 renders just the cheat sheet and opens the dialog */
+function PrintDoc({ unitId }) {
+  const idx = useMemo(() => getAccIndex(), [])
+  const chapter = idx.chapters.find(c => c.id === unitId)
+  const [unit, setUnit] = useState(null)
+  useEffect(() => { loadAccUnit(unitId).then(setUnit) }, [unitId])
+  useEffect(() => {
+    document.body.classList.add('acc-print-mode')
+    return () => document.body.classList.remove('acc-print-mode')
+  }, [])
+  useEffect(() => {
+    if (!unit || !chapter) return
+    const t = setTimeout(() => window.print(), 600)
+    return () => clearTimeout(t)
+  }, [unit, chapter])
+  if (!chapter) return null
+  if (!unit) return <p className="muted-empty">Preparing the cheat sheet…</p>
+  return (
+    <div className="acc-print-doc">
+      <div className="acc-print-head">CUET Pro — Accountancy · Unit {chapter.unitRoman}: {chapter.title}</div>
+      <CheatSheet chapter={chapter} unit={unit} printMode />
+    </div>
+  )
+}
+
+function AccNotesApp() {
   const idx = useMemo(() => getAccIndex(), [])
   const chapters = idx.chapters
   const [unitId, setUnitId] = useState(null)
@@ -451,24 +482,29 @@ function NcertCard({ chapter }) {
 
 /* ─────────────────────────── cheat sheet ─────────────────────────── */
 
-function CheatSheet({ chapter, unit }) {
+function CheatSheet({ chapter, unit, printMode = false }) {
   const cs = unit.cheatSheet || {}
   const nums = cs.headlineNumbers || []
   const cards = cs.cards || []
+  const openPrint = () => {
+    const q = new URLSearchParams(window.location.search)
+    q.set('printUnit', chapter.id)
+    window.open(`${window.location.pathname}?${q.toString()}`, '_blank', 'noopener')
+  }
   return (
     <>
-      <div className="acc-cheat-head">
-        <div>
-          <span className="en-chapter-chip">Last-minute revision</span>
-          <h2 className="en-title">Cheat sheet</h2>
-          <p className="acc-note">The whole unit in short pointers, for a quick revision. For explanations, open the Notes of a subtopic.</p>
+      {!printMode && (
+        <div className="acc-cheat-head">
+          <div>
+            <span className="en-chapter-chip">Last-minute revision</span>
+            <h2 className="en-title">Cheat sheet</h2>
+            <p className="acc-note">The whole unit in short pointers, for a quick revision. For explanations, open the Notes of a subtopic.</p>
+          </div>
+          <button className="btn btn-outline-sm" onClick={openPrint}><Printer size={13} /> Download PDF</button>
         </div>
-        <button className="btn btn-outline-sm" onClick={() => window.print()}><Printer size={13} /> Download PDF</button>
-      </div>
+      )}
 
-      <div className="acc-print-head">CUET Pro — Accountancy · Unit {chapter.unitRoman}: {chapter.title}</div>
-
-      <div className="acc-content acc-cheat-print cs">
+      <div className={'acc-content acc-cheat-print cs' + (printMode ? ' print-mode' : '')}>
         {nums.length > 0 && (
           <div className="cs-nums">
             {nums.map((n, i) => (

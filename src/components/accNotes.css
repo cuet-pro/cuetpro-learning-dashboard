@@ -148,15 +148,25 @@
 .acc-chart-track i { display: block; height: 100%; border-radius: 5px; }
 .acc-chart-v { font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
 
-/* ── print: cheat sheet only ─────────────────────────────────── */
-.acc-print-head { display: none; }
+/* ── print document (?printUnit=b1c4): only the cheat sheet ──── */
+.acc-print-doc { max-width: 820px; margin: 0 auto; padding: 28px 24px; background: #fff; }
+.acc-print-head { font-size: 13px; font-weight: 700; color: #1a2c49;
+  border-bottom: 1px solid #cfd6e0; padding-bottom: 7px; margin-bottom: 16px; }
+
 @media print {
-  .acc-print-head { display: block; font-size: 12px; font-weight: 700; color: #1a2c49;
-    border-bottom: 1px solid #cfd6e0; padding-bottom: 6px; margin-bottom: 14px; }
-}
-@media print {
-  body * { visibility: hidden !important; }
-  .acc-cheat-print, .acc-cheat-print *, .acc-print-head { visibility: visible !important; }
-  .acc-cheat-print { position: absolute; left: 0; top: 0; width: 100%; }
-  .cs-card { break-inside: avoid; }
+  /* ?printUnit route: strip the dashboard chrome, print the sheet alone.
+     econ.css hides body * for print, so force this document visible first. */
+  body.acc-print-mode * { visibility: hidden !important; }
+  body.acc-print-mode .acc-print-doc, body.acc-print-mode .acc-print-doc * { visibility: visible !important; }
+  body.acc-print-mode .shell > *:not(.shell-main),
+  body.acc-print-mode .shell-main > *:not(.shell-main-inner) { display: none !important; }
+  body.acc-print-mode .shell-main-inner { display: block !important; height: auto !important; }
+  body.acc-print-mode, body.acc-print-mode .shell, body.acc-print-mode .shell-main,
+  body.acc-print-mode .page, body.acc-print-mode .sk-detail,
+  body.acc-print-mode .en, body.acc-print-mode .en-main { height: auto !important; min-height: 0 !important; overflow: visible !important; background: #fff !important; }
+  .acc-print-doc { position: absolute; left: 0; top: 0; width: 100%; max-width: none; padding: 0; background: #fff; }
+  .acc-cheat-print .cs-card { break-inside: avoid; }
+  .acc-cheat-print .cs-card > .cs-body { display: block !important; }
+  .acc-cheat-print .ex-table, .acc-cheat-print table, .acc-cheat-print .je-list { break-inside: avoid; }
+  @page { size: A4 portrait; margin: 12mm; }
 }
