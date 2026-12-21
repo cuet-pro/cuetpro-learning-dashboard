@@ -30,6 +30,7 @@ import PsychNotes from '../components/PsychNotes'
 import AccNotes from '../components/AccNotes'
 import BsCheatSheets from '../components/BsCheatSheets'
 import PsychCheatSheets from '../components/PsychCheatSheets'
+import AccCheatSheets from '../components/AccCheatSheets'
 import GatCheatSheets from '../components/GatCheatSheets'
 import EnglishCheatSheets from '../components/EnglishCheatSheets'
 import WordListModal from '../components/WordListModal'
@@ -874,6 +875,7 @@ function FlashView({ record, subject }) {
       : subject === 'Economics' ? 'economics'
       : subject === 'Business Studies' ? 'business-studies'
       : subject === 'Psychology' ? 'psychology'
+      : subject === 'Accountancy' ? 'accountancy'
       : null
     fetchFlashcards(topic, 200, deckSubject).then(({ data }) => {
       if (alive && data && data.length) {
@@ -1201,6 +1203,7 @@ function CheatSheetView({ record, subject }) {
   if (subject === 'Economics') return <EconCheatSheets />
   if (subject === 'Business Studies') return <BsCheatSheets />
   if (subject === 'Psychology') return <PsychCheatSheets />
+  if (subject === 'Accountancy') return <AccCheatSheets />
   const [sheets, setSheets] = useState([])
   const [cat, setCat] = useState(null)
   const [open, setOpen] = useState(null)

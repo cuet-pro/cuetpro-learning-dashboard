@@ -482,7 +482,7 @@ function NcertCard({ chapter }) {
 
 /* ─────────────────────────── cheat sheet ─────────────────────────── */
 
-function CheatSheet({ chapter, unit, printMode = false }) {
+export function CheatSheet({ chapter, unit, printMode = false, showHead = true }) {
   const cs = unit.cheatSheet || {}
   const nums = cs.headlineNumbers || []
   const cards = cs.cards || []
@@ -493,7 +493,7 @@ function CheatSheet({ chapter, unit, printMode = false }) {
   }
   return (
     <>
-      {!printMode && (
+      {!printMode && showHead && (
         <div className="acc-cheat-head">
           <div>
             <span className="en-chapter-chip">Last-minute revision</span>
