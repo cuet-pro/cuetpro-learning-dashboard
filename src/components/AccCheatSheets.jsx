@@ -78,7 +78,10 @@ export default function AccCheatSheets() {
                 <h2 className="en-title">Unit {chapter.unitRoman}: {chapter.title}</h2>
                 <p className="acc-note">The whole unit in short pointers — headline numbers, formulas, journal entries and common mistakes. For explanations, open the Notes of a subtopic.</p>
               </div>
-              <button className="btn btn-outline-sm" onClick={openPrint}><Printer size={13} /> Download PDF</button>
+              <a className="btn btn-outline-sm" href={`/acc/cheats/${chapter.id}.pdf`}
+                download={`CUET-Pro-Accountancy-Unit-${chapter.unitRoman}-Cheat-Sheet.pdf`}>
+                <Printer size={13} /> Download PDF
+              </a>
             </div>
             {loading
               ? <p className="muted-empty">Loading cheat sheet…</p>
