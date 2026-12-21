@@ -149,9 +149,14 @@
 .acc-chart-v { font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
 
 /* ── print: cheat sheet only ─────────────────────────────────── */
+.acc-print-head { display: none; }
+@media print {
+  .acc-print-head { display: block; font-size: 12px; font-weight: 700; color: #1a2c49;
+    border-bottom: 1px solid #cfd6e0; padding-bottom: 6px; margin-bottom: 14px; }
+}
 @media print {
   body * { visibility: hidden !important; }
-  .acc-cheat-print, .acc-cheat-print * { visibility: visible !important; }
+  .acc-cheat-print, .acc-cheat-print *, .acc-print-head { visibility: visible !important; }
   .acc-cheat-print { position: absolute; left: 0; top: 0; width: 100%; }
   .cs-card { break-inside: avoid; }
 }

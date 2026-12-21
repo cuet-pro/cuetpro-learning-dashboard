@@ -466,6 +466,8 @@ function CheatSheet({ chapter, unit }) {
         <button className="btn btn-outline-sm" onClick={() => window.print()}><Printer size={13} /> Download PDF</button>
       </div>
 
+      <div className="acc-print-head">CUET Pro — Accountancy · Unit {chapter.unitRoman}: {chapter.title}</div>
+
       <div className="acc-content acc-cheat-print cs">
         {nums.length > 0 && (
           <div className="cs-nums">
