@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-18T10:11:47.254Z",
+ "generatedAt": "2026-12-21T13:56:27.322Z",
  "source": "public.pyq_papers",
  "subjects": {
   "Business Studies": {
@@ -577,6 +577,48 @@
     "US Hegemony in World Politics": {
      "papers": 9,
      "questions": 16
+    }
+   }
+  },
+  "Psychology": {
+   "papers": 17,
+   "questions": 849,
+   "topics": {
+    "Self and Personality": {
+     "papers": 17,
+     "questions": 161
+    },
+    "Variations in Psychological Attributes": {
+     "papers": 17,
+     "questions": 145
+    },
+    "Psychological Disorders": {
+     "papers": 17,
+     "questions": 132
+    },
+    "Therapeutic Approaches": {
+     "papers": 17,
+     "questions": 118
+    },
+    "Attitude and Social Cognition": {
+     "papers": 17,
+     "questions": 95
+    },
+    "Meeting Life Challenges": {
+     "papers": 17,
+     "questions": 92
+    },
+    "Social Influence and Group Processes": {
+     "papers": 17,
+     "questions": 84
+    },
+    "Psychology and Life": {
+     "papers": 5,
+     "questions": 14
+    },
+    "Developing Psychological Skills": {
+     "papers": 4,
+     "questions": 8
     }
    }
   }
