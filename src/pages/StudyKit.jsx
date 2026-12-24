@@ -1332,14 +1332,14 @@ function longestRun(rows) {
 function QuizView({ subject, onBack }) {
   const gate = useGuestGate()
   const toast = useToast()
-  /* History, Political Science and Economics ship 60 daily 5-question sets
-     (Day 1…Day 60) — one paper per day, +5/−1, 5 minutes */
+  /* Subjects with a daily 5-question set — one paper per calendar day, +5/−1, 5 minutes */
   const dailyKey = subject === 'History' ? 'history'
     : subject === 'Political Science' ? 'political-science'
     : subject === 'Economics' ? 'economics'
     : subject === 'Business Studies' ? 'business-studies'
     : subject === 'Psychology' ? 'psychology'
     : subject === 'Accountancy' ? 'accountancy'
+    : subject === 'Geography' ? 'geography'
     : null
   const isHist = !!dailyKey
   const [days, setDays] = useState([])
