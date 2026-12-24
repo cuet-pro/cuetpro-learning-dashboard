@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { NotebookText, Layers, Timer, FileQuestion, Archive, ArrowLeft, ArrowRight, PlayCircle, Video, Sigma, Zap, ChevronRight, ChevronDown, Search, GraduationCap, Highlighter, FlaskConical, Settings, Shuffle, Sun, Moon, Lightbulb, AlertTriangle, RotateCcw, Clock, XCircle, Trophy, CheckCircle2 } from 'lucide-react'
-import { GEO_UNITS } from '../data/geoNotes'
 import { useProfile, STREAMS } from '../lib/profile'
 import { notesDeepLink, readNotesProgress, writeNotesProgress, lastReadSubject } from '../lib/notesProgress'
 import { takeStudyKitTool } from '../lib/studyKitRoute'
@@ -28,6 +27,7 @@ import GatNotes from '../components/GatNotes'
 import BsNotes from '../components/BsNotes'
 import PsychNotes from '../components/PsychNotes'
 import AccNotes from '../components/AccNotes'
+import GeoNotes from '../components/GeoNotes'
 import BsCheatSheets from '../components/BsCheatSheets'
 import PsychCheatSheets from '../components/PsychCheatSheets'
 import AccCheatSheets from '../components/AccCheatSheets'
@@ -755,7 +755,7 @@ function NotesView({ stream, subject, record }) {
     return <EconNotes record={record} />
   }
   if (subject === 'Geography') {
-    return <NotesBreakdown units={GEO_UNITS} base="/geo-notes/index.html" label="Geography" record={record} />
+    return <GeoNotes />
   }
 
   const subs = NOTES_BY_STREAM[stream] || NOTES_BY_STREAM.Commerce
