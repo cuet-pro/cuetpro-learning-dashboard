@@ -1,0 +1,49 @@
+/* Geography cheat sheets — print route (?tool=cheats&printUnit=<chapterId>).
+   econ.css hides every element for print, so the doc re-enables itself. */
+
+.geo-cheat-head {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+  margin-bottom: 18px; flex-wrap: wrap;
+}
+.geo-cheat-head .geo-note { max-width: 62ch; margin-bottom: 0; }
+.geo-cheat-head .btn { flex: 0 0 auto; }
+
+/* the portal's own sheet markup relies on .wrap for its inner width */
+.geo-cheat .wrap { max-width: none; padding: 0; }
+.geo-cheat .masthead { margin-bottom: 18px; }
+.geo-cheat .title { margin: 2px 0 6px; }
+
+.geo-print-doc { max-width: 820px; margin: 0 auto; padding: 28px 24px; background: #fff; color: #111; }
+.geo-print-head { border-bottom: 2px solid #111; padding-bottom: 10px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 3px; }
+.geo-print-head span { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #555; }
+.geo-print-head b { font-size: 17px; }
+.geo-print-doc .geo-content { color: #111; }
+
+@page { size: A4 portrait; margin: 12mm; }
+
+@media print {
+  /* the dashboard chrome must not print — only .geo-print-doc */
+  body.geo-print-mode * { visibility: hidden !important; }
+  body.geo-print-mode .geo-print-doc,
+  body.geo-print-mode .geo-print-doc * { visibility: visible !important; }
+
+  body.geo-print-mode .shell > *:not(.shell-main),
+  body.geo-print-mode .shell-main > *:not(.shell-main-inner) { display: none !important; }
+  body.geo-print-mode .shell-main-inner { display: block !important; height: auto !important; }
+
+  body.geo-print-mode,
+  body.geo-print-mode .shell,
+  body.geo-print-mode .shell-main,
+  body.geo-print-mode .page,
+  body.geo-print-mode .sk-detail,
+  body.geo-print-mode .en,
+  body.geo-print-mode .en-main {
+    height: auto !important; min-height: 0 !important; overflow: visible !important; background: #fff !important;
+  }
+  .geo-print-doc { position: absolute; left: 0; top: 0; width: 100%; max-width: none; padding: 0; background: #fff; }
+
+  .geo-print-doc .geo-content { font-size: 11pt; }
+  .geo-print-doc .kf-grid { grid-template-columns: 1fr 1fr; }
+  .geo-print-doc .box, .geo-print-doc .kf-card, .geo-print-doc .mnemonic { break-inside: avoid; }
+  .geo-print-doc .collapsible-body { display: block !important; height: auto !important; max-height: none !important; overflow: visible !important; }
+}

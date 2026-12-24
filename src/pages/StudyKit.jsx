@@ -31,6 +31,7 @@ import GeoNotes from '../components/GeoNotes'
 import BsCheatSheets from '../components/BsCheatSheets'
 import PsychCheatSheets from '../components/PsychCheatSheets'
 import AccCheatSheets from '../components/AccCheatSheets'
+import GeoCheatSheets from '../components/GeoCheatSheets'
 import GatCheatSheets from '../components/GatCheatSheets'
 import EnglishCheatSheets from '../components/EnglishCheatSheets'
 import WordListModal from '../components/WordListModal'
@@ -1205,6 +1206,7 @@ function CheatSheetView({ record, subject }) {
   if (subject === 'Business Studies') return <BsCheatSheets />
   if (subject === 'Psychology') return <PsychCheatSheets />
   if (subject === 'Accountancy') return <AccCheatSheets />
+  if (subject === 'Geography') return <GeoCheatSheets />
   const [sheets, setSheets] = useState([])
   const [cat, setCat] = useState(null)
   const [open, setOpen] = useState(null)
