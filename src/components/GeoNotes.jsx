@@ -174,7 +174,8 @@ function Overview({ idx, onOpenChapter, onOpenTopic }) {
         <>
           <p className="geo-note">
             Geography is Domain Subject Paper Code <b>{idx.subject.paperCode}</b> in CUET (UG). The paper is fully
-            MCQ-based and split evenly between Indian geography and human geography, so both books carry weight.
+            MCQ-based and the syllabus covers both NCERT books — Fundamentals of Human Geography and
+            India: People and Economy — so questions come from both.
           </p>
 
           <h3 className="geo-h">This year's exam pattern</h3>
