@@ -876,6 +876,7 @@ function FlashView({ record, subject }) {
       : subject === 'Business Studies' ? 'business-studies'
       : subject === 'Psychology' ? 'psychology'
       : subject === 'Accountancy' ? 'accountancy'
+      : subject === 'Geography' ? 'geography'
       : null
     fetchFlashcards(topic, 200, deckSubject).then(({ data }) => {
       if (alive && data && data.length) {

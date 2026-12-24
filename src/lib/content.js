@@ -6,6 +6,7 @@ import { supabase } from './supabase'
 import bsNotesIndex from '../data/bsNotes/index.json'
 import psychIndex from '../data/psychNotes/index.json'
 import accIndex from '../data/accNotes/index.json'
+import geoIndex from '../data/geoNotes/index.json'
 
 /* Syllabus tree for a subject: subject → sections → topics. */
 export async function fetchSyllabus(subjectKey = 'english') {
@@ -240,6 +241,21 @@ export async function fetchFlashcardTopics(subject = null) {
     const counts = {}
     for (const r of cards) counts[r.topic] = (counts[r.topic] || 0) + 1
     return { data: ACC_DECKS.map(d => ({ ...d, n: counts[d.topic] || 0 })), error: null }
+  }
+  /* Geography — one deck per chapter (b1c1 … b1c9, b2c1 … b2c8); two books, so the book
+     number is part of the deck name (Chapter 1 exists in both books). */
+  if (subject === 'Geography') {
+    const GEO_DECKS = geoIndex.chapters.map(c => ({
+      topic: c.id,
+      name: `Book ${c.book === 'b1' ? 1 : 2} · Ch ${c.num} — ${c.title}`,
+    }))
+    const { data: subj, error: se } = await supabase.from('subjects').select('id').eq('key', 'geography').single()
+    if (se || !subj) return { data: [], error: se }
+    const { data: cards, error } = await supabase.from('flashcards').select('topic').eq('subject_id', subj.id)
+    if (error || !cards) return { data: GEO_DECKS, error }
+    const counts = {}
+    for (const r of cards) counts[r.topic] = (counts[r.topic] || 0) + 1
+    return { data: GEO_DECKS.map(d => ({ ...d, n: counts[d.topic] || 0 })), error: null }
   }
   /* Psychology — one deck per NCERT chapter (b1c1 … b1c7), named from the notes index */
   if (subject === 'Psychology') {
