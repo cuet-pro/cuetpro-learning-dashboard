@@ -20,7 +20,7 @@
   /* text */
   --text: #14171F;
   --text-secondary: #4B5265;
-  --text-muted: #8A90A0;
+  --text-muted: #5F6777;   /* 3.1:1 -> 5.4:1 on white; small labels were washing out */
 
   /* status */
   --success: #1E9E6B;        --success-soft: #E7F6EF;
