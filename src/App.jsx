@@ -32,10 +32,16 @@ const PAGES = {
   admin: Admin,
 }
 
-/* Boot straight into Study Kit when the URL carries a notes deep link
-   (?subject=&book=&ch=&topic=), so a reload / shared link reopens the topic. */
+/* Boot into whatever page the URL names — ?ch=analysis must open Analysis, not
+   Study Kit. A notes deep link (?ch=studykit&subject=&book=&topic=) still lands
+   in Study Kit so a reload / shared link reopens the topic. */
 function bootPage() {
-  try { if (new URLSearchParams(window.location.search).get('ch')) return 'studykit' } catch { /* ignore */ }
+  try {
+    const q = new URLSearchParams(window.location.search)
+    const ch = q.get('ch')
+    if (ch && PAGES[ch] && ch !== 'studykit') return ch
+    if (ch === 'studykit' || q.get('subject') || q.get('book') || q.get('topic') || q.get('tool')) return 'studykit'
+  } catch { /* ignore */ }
   return 'dashboard'
 }
 
