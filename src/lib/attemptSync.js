@@ -17,7 +17,10 @@ import { getSession, isGuest } from './auth'
 import { paperDurationSeconds, markingScheme } from './examEngine'
 
 const QUEUE_KEY = 'cp_attempt_queue'
-const IMPORT_FLAG = uid => `cp_attempts_imported_${uid}`
+/* ids already pushed to the server — a set, not a one-shot flag: the old flag
+   was set on the first load even when the local history was empty, which left
+   every attempt made before the attempt tables existed permanently unsynced */
+const SYNCED_IDS = uid => `cp_attempts_synced_${uid}`
 const LOCAL_HISTORY = 'cp_pyq_attempts'
 const MAX_QUEUE = 200
 /* Until the migrations are applied on an environment, `submit_attempt` does not
@@ -169,16 +172,14 @@ export async function importLocalAttempts(userId) {
   if (!userId) return { imported: 0, skipped: true }
   if (isGuest()) return { imported: 0, skipped: true }
   if (syncDisabled()) return { imported: 0, skipped: true }
-  try {
-    if (localStorage.getItem(IMPORT_FLAG(userId))) return { imported: 0, skipped: true }
-  } catch { return { imported: 0, skipped: true } }
 
   let rows = []
   try { rows = JSON.parse(localStorage.getItem(LOCAL_HISTORY) || '[]') } catch { rows = [] }
-  if (!Array.isArray(rows) || !rows.length) {
-    try { localStorage.setItem(IMPORT_FLAG(userId), '1') } catch { /* ignore */ }
-    return { imported: 0, skipped: false }
-  }
+  if (!Array.isArray(rows) || !rows.length) return { imported: 0, skipped: false }
+
+  let synced = []
+  try { synced = JSON.parse(localStorage.getItem(SYNCED_IDS(userId)) || '[]') } catch { synced = [] }
+  const syncedSet = new Set(Array.isArray(synced) ? synced : [])
 
   /* deterministic id so re-running the import cannot duplicate rows */
   const queued = []
@@ -198,19 +199,24 @@ export async function importLocalAttempts(userId) {
       time_taken: r.timeTaken || {},
       auto_submitted: false,
     }
+    if (syncedSet.has(payload.client_attempt_id)) continue
     queued.push(payload)
   }
+  if (!queued.length) return { imported: 0, skipped: true }
 
   let imported = 0
   for (const payload of queued) {
     const { error } = await supabase.rpc('submit_attempt', { p: payload })
     if (error) {
       if (isMissingRpc(error)) disableSync()
-      return { imported, skipped: false, error: error.message }
+      break
     }
     imported++
+    syncedSet.add(payload.client_attempt_id)
   }
-  try { localStorage.setItem(IMPORT_FLAG(userId), '1') } catch { /* ignore */ }
+  try {
+    localStorage.setItem(SYNCED_IDS(userId), JSON.stringify([...syncedSet].slice(-500)))
+  } catch { /* ignore */ }
   return { imported, skipped: false }
 }
 
