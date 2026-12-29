@@ -24,7 +24,7 @@ const MAX_QUEUE = 200
    exist. Detect that once and back off for a few hours instead of hammering a
    missing endpoint on every load; attempts stay in the local history. */
 const OFF_KEY = 'cp_attempt_sync_off'
-const OFF_TTL_MS = 6 * 60 * 60 * 1000
+const OFF_TTL_MS = 30 * 60 * 1000
 
 function syncDisabled() {
   try { return Number(localStorage.getItem(OFF_KEY) || 0) > Date.now() } catch { return false }
@@ -32,6 +32,11 @@ function syncDisabled() {
 
 function disableSync() {
   try { localStorage.setItem(OFF_KEY, String(Date.now() + OFF_TTL_MS)) } catch { /* ignore */ }
+}
+
+/* a submit that worked proves the endpoint exists again — drop any stale backoff */
+function enableSync() {
+  try { localStorage.removeItem(OFF_KEY) } catch { /* ignore */ }
 }
 
 function isMissingRpc(error) {
@@ -147,6 +152,7 @@ export async function flushAttemptQueue() {
         keep.push({ ...item, tries, nextAt: Date.now() + (BACKOFF_MS[Math.min(tries, BACKOFF_MS.length - 1)] || 0) })
       } else {
         sent++
+        enableSync()
       }
     }
     writeQueue(keep)

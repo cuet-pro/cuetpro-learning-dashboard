@@ -7,7 +7,7 @@ import { useMemo, useState } from 'react'
 import {
   CalendarDays, Clock, CheckCircle2, XCircle, Circle, Trophy, Gauge, Target,
   MinusCircle, RotateCcw, ArrowLeft, Eye, HelpCircle, TrendingUp, Zap,
-  BookOpen, ListChecks, AlertTriangle, Bookmark, ArrowRight,
+  BookOpen, ListChecks, AlertTriangle, Bookmark, ArrowRight, BarChart3,
 } from 'lucide-react'
 import { PQ_LETTERS, fmtClock, markingScheme, paperDurationSeconds } from '../lib/examEngine'
 import {
@@ -354,8 +354,14 @@ export default function PyqResult({
           <button className="btn btn-outline" onClick={onRetry}><RotateCcw size={15} /> Retry paper</button>
           <button className="btn btn-outline" onClick={onRetryWrong}><ListChecks size={15} /> Retry wrong & skipped only</button>
           <button className="btn btn-outline" onClick={() => openReview(null, { status: 'wrong' })}><Bookmark size={15} /> Review mistakes</button>
+          <button className="btn btn-outline" onClick={() => onNavigate && onNavigate('analysis')}>
+            <BarChart3 size={15} /> Open analysis
+          </button>
         </div>
-        <p className="pqr-next-hint"><BookOpen size={13} /> Wrong answers are automatically added to Smart Revision's Mistake Replay.</p>
+        <p className="pqr-next-hint">
+          <BookOpen size={13} /> This paper is saved to your Analysis — score, topic accuracy and the
+          mistake book update as soon as it syncs. Wrong answers also enter Smart Revision&apos;s Mistake Replay.
+        </p>
       </section>
     </div>
   )

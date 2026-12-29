@@ -17,6 +17,7 @@ import {
   loadAnalysis, loadPaper, recordMistakeReview, summarize, topicStats,
   focusBuckets, mistakeBook, practiceHref, MIN_TOPIC_ATTEMPTS, CLEAR_STREAK,
 } from '../lib/analysisQueries'
+import { flushAttemptQueue, queueSize } from '../lib/attemptSync'
 import PyqReview from './PyqReview'
 import frequency from '../data/pyqTopicFrequency.json'
 import courseRequirements from '../explorer/data/course_requirements.json'
@@ -58,6 +59,9 @@ export default function Analysis({ onNavigate }) {
     if (!uid) { setState({ phase: 'signed-out', data: null, error: null }); return }
     setState(s => ({ ...s, phase: 'loading', error: null }))
     try {
+      /* an attempt submitted offline (or before the attempt tables existed) is
+         still queued on this device — push it first so the page is never behind */
+      if (queueSize() > 0) await flushAttemptQueue().catch(() => {})
       const res = await loadAnalysis(uid)
       if (res.error) { setState({ phase: 'error', data: null, error: res.error }); return }
       setState({ phase: 'ready', data: res, error: null })
@@ -100,7 +104,7 @@ export default function Analysis({ onNavigate }) {
       {state.phase === 'error' && <ErrorState error={state.error} onRetry={load} />}
 
       {state.phase === 'ready' && summary && summary.mocks === 0 && (
-        <EmptyState onNavigate={onNavigate} subject={scope} />
+        <EmptyState onNavigate={onNavigate} subject={scope} onAll={() => setSubject('all')} />
       )}
 
       {state.phase === 'ready' && summary && summary.mocks > 0 && (
@@ -164,11 +168,32 @@ function ErrorState({ error, onRetry }) {
   )
 }
 
-function EmptyState({ onNavigate, subject }) {
+function EmptyState({ onNavigate, subject, onAll }) {
+  /* a subject pill with no attempts of its own must not claim "your first mock"
+     when the student has already written papers in another subject */
+  if (subject) {
+    return (
+      <section className="an-card an-empty an-empty-lg">
+        <span className="an-empty-ico"><FileQuestion size={20} /></span>
+        <b>No {subject} paper attempted yet</b>
+        <p>
+          This filter only counts papers you have submitted in {subject}. Your other subjects
+          already have data — switch back to all subjects, or attempt a {subject} paper to fill
+          this one in.
+        </p>
+        <div className="an-empty-acts">
+          <button className="btn btn-primary-sm" onClick={() => onNavigate && onNavigate('studykit')}>
+            Take a {subject} mock
+          </button>
+          <button className="btn btn-outline-sm" onClick={onAll}>See all subjects</button>
+        </div>
+      </section>
+    )
+  }
   return (
     <section className="an-card an-empty an-empty-lg">
       <span className="an-empty-ico"><FileQuestion size={20} /></span>
-      <b>Take your first mock{subject ? ' in ' + subject : ''}</b>
+      <b>Take your first mock</b>
       <p>
         Analysis fills up from your own submitted papers. Score, accuracy, attempt rate,
         weak topics and the mistake book all stay empty until there is a real attempt to read.
