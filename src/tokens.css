@@ -64,7 +64,10 @@
   --gray-0: var(--surface);      --gray-50: var(--bg);         --gray-100: #EDF0F3;
   --gray-200: var(--border);     --gray-300: var(--border-strong); --gray-500: var(--text-muted);
   --gray-600: var(--text-secondary); --gray-700: var(--text);
-  --text-primary: var(--text);   --text-secondary: var(--text-secondary); --text-tertiary: var(--text-muted);
+  /* --text-secondary must NOT point at itself: a self-referential var() is invalid
+     at computed-value time, which made every `color: var(--text-secondary)` inherit
+     instead (white-on-white buttons, washed-out labels). It is defined above. */
+  --text-primary: var(--text);   --text-tertiary: var(--text-muted);
   --space-1: var(--sp-1); --space-2: var(--sp-2); --space-3: var(--sp-3); --space-4: var(--sp-4);
   --space-5: var(--sp-5); --space-6: var(--sp-6); --space-8: var(--sp-7);
   --radius-full: var(--r-full); --radius-lg: var(--r-lg); --radius-md: var(--r-md); --radius-sm: var(--r-sm);

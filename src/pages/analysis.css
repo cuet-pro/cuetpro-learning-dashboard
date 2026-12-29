@@ -619,3 +619,127 @@
   .du-controls { grid-template-columns: 1fr; }
   .du-result { grid-template-columns: 1fr; }
 }
+
+/* ══════════════════════════════════════════════════════════════════
+   Design pass — colour, depth and motion on the Analysis tab
+   Everything here is additive; no data or layout logic lives in CSS.
+   ══════════════════════════════════════════════════════════════════ */
+
+@keyframes an-rise { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
+@keyframes an-fade { from { opacity: 0 } to { opacity: 1 } }
+@keyframes an-draw { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+@keyframes an-pop  { from { opacity: 0; transform: scale(.6) } to { opacity: 1; transform: none } }
+@keyframes an-grow { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+
+/* ── entrance choreography ─────────────────────────────────────── */
+.plan-card,
+.an-card,
+.metric-card { animation: an-rise .45s cubic-bezier(.22,.61,.36,1) both; }
+.an-card:nth-of-type(2) { animation-delay: .06s; }
+.an-card:nth-of-type(3) { animation-delay: .12s; }
+.metric-card:nth-child(1) { animation-delay: .02s; }
+.metric-card:nth-child(2) { animation-delay: .08s; }
+.metric-card:nth-child(3) { animation-delay: .14s; }
+.metric-card:nth-child(4) { animation-delay: .20s; }
+.plan-row { animation: an-rise .4s cubic-bezier(.22,.61,.36,1) both; }
+.plan-row:nth-of-type(1) { animation-delay: .10s; }
+.plan-row:nth-of-type(2) { animation-delay: .18s; }
+.plan-row:nth-of-type(3) { animation-delay: .26s; }
+.an-tabs { animation: an-fade .3s ease both; }
+
+/* ── metric cards: tinted, lifted, with an accent rail ─────────── */
+.metric-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--gray-0), color-mix(in srgb, var(--primary) 3%, var(--gray-0)));
+  box-shadow: 0 1px 2px rgba(16, 34, 54, .04);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.metric-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -12px rgba(16, 34, 54, .28);
+  border-color: color-mix(in srgb, var(--primary) 34%, var(--gray-200));
+}
+.metric-top { display: flex; align-items: center; gap: 8px; }
+.metric-ico {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; border-radius: 8px;
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  color: var(--primary);
+}
+.metric-value { font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.metric-spark {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+  background: linear-gradient(90deg, var(--primary), color-mix(in srgb, var(--primary) 20%, transparent));
+  transform-origin: left; animation: an-grow .7s cubic-bezier(.22,.61,.36,1) both;
+}
+.metric-card.tone-acc .metric-ico  { background: color-mix(in srgb, var(--green-500) 14%, transparent); color: var(--green-600) }
+.metric-card.tone-acc .metric-spark{ background: linear-gradient(90deg, var(--green-500), transparent) }
+.metric-card.tone-rate .metric-ico { background: color-mix(in srgb, var(--blue-500) 14%, transparent); color: var(--blue-700) }
+.metric-card.tone-rate .metric-spark{ background: linear-gradient(90deg, var(--blue-500), transparent) }
+.metric-card.tone-time .metric-ico { background: color-mix(in srgb, var(--warning-500) 16%, transparent); color: var(--warning-600) }
+.metric-card.tone-time .metric-spark{ background: linear-gradient(90deg, var(--warning-500), transparent) }
+
+/* ── trend chart ───────────────────────────────────────────────── */
+.trend-svg { width: 100%; height: auto; display: block; }
+.trend-line { stroke-dasharray: 1; animation: an-draw 1s cubic-bezier(.22,.61,.36,1) both .1s; }
+.trend-area { animation: an-fade .8s ease both .25s; }
+.trend-pt { animation: an-pop .45s cubic-bezier(.34,1.56,.64,1) both; transform-box: fill-box; transform-origin: center; }
+.trend-val { fill: var(--text); }
+.trend-mock, .trend-axis { fill: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+/* ── cards: softer surface + hover affordance ──────────────────── */
+.an-card {
+  box-shadow: 0 1px 2px rgba(16, 34, 54, .04);
+  transition: box-shadow .18s ease, border-color .18s ease;
+}
+.an-card:hover { box-shadow: 0 12px 28px -18px rgba(16, 34, 54, .35); }
+.an-card-title { letter-spacing: -.01em; }
+
+/* ── plan card CTA: real button, not a white box ───────────────── */
+.plan-cta {
+  background: var(--primary);
+  border: 1px solid var(--primary);
+  color: #fff !important;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 7px 16px;
+  transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+}
+.plan-cta:hover { background: var(--primary-hover); transform: translateY(-1px); box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--primary) 70%, transparent) }
+.plan-badge {
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  color: var(--primary);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 10.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
+}
+.plan-rank { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 18%, transparent); }
+
+/* ── tab + pill selection feel consistent ──────────────────────── */
+.an-tabs button { transition: color .15s, background .15s, box-shadow .15s, transform .15s; }
+.an-tabs button:hover { color: var(--text-secondary); }
+.an-tabs button.on { color: var(--primary); }
+.subj-pill.on { box-shadow: 0 6px 16px -10px color-mix(in srgb, var(--primary) 80%, transparent); }
+.subj-pill:active { transform: scale(.97); }
+
+/* ── bars / dots already on the page: animate their width ──────── */
+.subject-bar i { transform-origin: left; animation: an-grow .8s cubic-bezier(.22,.61,.36,1) both .1s; }
+
+/* ── dark mode keeps the same language, slightly stronger tints ── */
+[data-theme="dark"] .metric-card {
+  background: linear-gradient(180deg, var(--gray-0), color-mix(in srgb, var(--primary) 8%, var(--gray-0)));
+  box-shadow: none;
+}
+[data-theme="dark"] .metric-card:hover { box-shadow: 0 12px 26px -16px rgba(0,0,0,.8) }
+[data-theme="dark"] .an-card:hover { box-shadow: 0 12px 26px -18px rgba(0,0,0,.75) }
+[data-theme="dark"] .plan-cta { color: #06211a !important; background: var(--green-500); border-color: var(--green-500) }
+
+/* ── respect reduced motion ────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .plan-card, .an-card, .metric-card, .plan-row, .an-tabs,
+  .metric-spark, .subject-bar i, .trend-line, .trend-area, .trend-pt {
+    animation: none !important;
+  }
+  .metric-card:hover, .plan-cta:hover { transform: none }
+}

@@ -316,12 +316,18 @@ function OverviewTab({ data, profile, scope, summary, uid, onNavigate, onOpenTab
       />
 
       <section className="metric-strip">
-        <Metric label="Latest score" value={summary.latest == null ? '—' : `${summary.latest}`} unit={`/${summary.totalMarks}`} color={scoreColor(summary.latest)} sub={summary.mocks === 1 ? '1 full mock' : `${summary.mocks} full mocks`} />
-        <Metric label="Accuracy" value={pct(summary.accuracy)} color={accColor(summary.accuracy)}
+        <Metric label="Latest score" tone="score" icon={<Trophy size={14} />}
+          value={summary.latest == null ? '—' : `${summary.latest}`} unit={`/${summary.totalMarks}`}
+          color={scoreColor(summary.latest)}
+          sub={summary.mocks === 1 ? '1 full mock' : `${summary.mocks} full mocks`} />
+        <Metric label="Accuracy" tone="acc" icon={<Target size={14} />}
+          value={pct(summary.accuracy)} color={accColor(summary.accuracy)}
           sub={summary.totalQuestions ? `${summary.correct} right · ${summary.wrong} wrong` : 'no question data yet'} />
-        <Metric label="Attempt rate" value={pct(summary.attemptRate)}
+        <Metric label="Attempt rate" tone="rate" icon={<Gauge size={14} />}
+          value={pct(summary.attemptRate)}
           sub={summary.totalQuestions ? `${summary.attempted} of ${summary.totalQuestions} answered` : 'no question data yet'} />
-        <Metric label="Avg time / question" value={summary.avgTimePerQ == null ? '—' : `${summary.avgTimePerQ}s`} sub="across answered questions" />
+        <Metric label="Avg time / question" tone="time" icon={<Clock size={14} />}
+          value={summary.avgTimePerQ == null ? '—' : `${summary.avgTimePerQ}s`} sub="across answered questions" />
       </section>
 
       <div className="an-grid">
@@ -338,7 +344,7 @@ function OverviewTab({ data, profile, scope, summary, uid, onNavigate, onOpenTab
           <div className="an-stats">
             <div className="an-stat"><span className="an-stat-k">Best</span><b className="mono">{num(summary.best)}<i>/{summary.totalMarks}</i></b></div>
             <div className="an-stat"><span className="an-stat-k">Average</span><b className="mono">{num(summary.avg)}<i>/{summary.totalMarks}</i></b></div>
-            <div className="an-stat"><span className="an-stat-k">Marks lost to −1</span><b className="mono" style={{ color: summary.marksLost ? 'var(--red-500)' : undefined }}>−{num(summary.marksLost)}</b></div>
+            <div className="an-stat"><span className="an-stat-k">Lost to negative marking</span><b className="mono" style={{ color: summary.marksLost ? 'var(--red-500)' : undefined }}>−{num(summary.marksLost)}</b></div>
             <div className="an-stat"><span className="an-stat-k">Mocks taken</span><b className="mono">{summary.mocks}</b></div>
           </div>
           {summary.mocks < 3 && (
@@ -403,33 +409,91 @@ function OverviewTab({ data, profile, scope, summary, uid, onNavigate, onOpenTab
   )
 }
 
-function Metric({ label, value, unit, sub, color }) {
+const reducedMotion = () => {
+  try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches } catch { return false }
+}
+
+/* count the number up on mount — the value itself is never rounded or invented,
+   it just animates from 0 to the real figure */
+function useCountUp(raw) {
+  const [shown, setShown] = useState(raw)
+  useEffect(() => {
+    const text = String(raw)
+    const m = text.match(/-?\d+(?:\.\d+)?/)
+    if (!m || reducedMotion()) { setShown(raw); return }
+    const target = Number(m[0])
+    const decimals = m[0].includes('.') ? m[0].split('.')[1].length : 0
+    const start = performance.now()
+    const dur = 650
+    let raf = 0
+    const tick = t => {
+      const p = Math.min(1, (t - start) / dur)
+      const eased = 1 - Math.pow(1 - p, 3)
+      setShown(text.replace(m[0], (target * eased).toFixed(decimals)))
+      if (p < 1) raf = requestAnimationFrame(tick)
+      else setShown(raw)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [raw])
+  return shown
+}
+
+function Metric({ label, value, unit, sub, color, tone = 'neutral', icon }) {
+  const shown = useCountUp(value)
   return (
-    <div className="metric-card">
-      <span className="metric-label">{label}</span>
-      <b className="metric-value" style={color ? { color } : undefined}>{value}{unit ? <i>{unit}</i> : null}</b>
+    <div className={'metric-card tone-' + tone}>
+      <span className="metric-top">
+        {icon ? <span className="metric-ico">{icon}</span> : null}
+        <span className="metric-label">{label}</span>
+      </span>
+      <b className="metric-value" style={color ? { color } : undefined}>{shown}{unit ? <i>{unit}</i> : null}</b>
       <span className="metric-sub">{sub}</span>
+      <span className="metric-spark" aria-hidden="true" />
     </div>
   )
 }
 
 function TrendMini({ scores, max }) {
-  const W = 560, H = 150, PAD = 34
-  const lo = Math.min(...scores, 0)
-  const hi = Math.max(...scores, max * 0.2)
-  const x = i => (scores.length === 1 ? W / 2 : PAD + (i / (scores.length - 1)) * (W - PAD * 2))
-  const y = v => H - PAD - ((v - lo) / (hi - lo || 1)) * (H - PAD * 2)
+  const W = 560, H = 170, PADX = 40, PADT = 26, PADB = 26
+  const lo = 0
+  const hi = Math.max(...scores, max * 0.25)
+  const x = i => (scores.length === 1 ? W / 2 : PADX + (i / (scores.length - 1)) * (W - PADX * 2))
+  const y = v => H - PADB - ((v - lo) / (hi - lo || 1)) * (H - PADT - PADB)
   const line = scores.map((v, i) => `${i === 0 ? 'M' : 'L'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ')
+  const area = `${line} L${x(scores.length - 1).toFixed(1)},${y(lo).toFixed(1)} L${x(0).toFixed(1)},${y(lo).toFixed(1)} Z`
+  /* colour follows direction: rising = green, falling = amber, flat = primary */
+  const delta = scores.length > 1 ? scores[scores.length - 1] - scores[0] : 0
+  const tone = delta < 0 ? 'var(--warning-500)' : delta > 0 ? 'var(--green-500)' : 'var(--primary)'
+  const gridVals = [hi, hi / 2, 0]
+  const gid = 'trendFill' + scores.join('')
   return (
     <div className="trend-wrap">
       <svg viewBox={`0 0 ${W} ${H}`} className="trend-svg" role="img" aria-label={`Scores: ${scores.join(', ')}`}>
-        <line x1={PAD} x2={W - PAD} y1={y(0)} y2={y(0)} stroke="var(--border)" />
-        {scores.length > 1 && <path d={line} fill="none" stroke="var(--primary)" strokeWidth="2.5" strokeLinecap="round" />}
-        {scores.map((v, i) => (
+        <defs>
+          <linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor={tone} stopOpacity="0.28" />
+            <stop offset="100%" stopColor={tone} stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        {gridVals.map((gv, i) => (
           <g key={i}>
-            <circle cx={x(i)} cy={y(v)} r="4.5" fill="var(--primary)" />
-            <text x={x(i)} y={y(v) - 10} textAnchor="middle" fontSize="10" fontWeight="700" className="trend-val">{v}</text>
-            <text x={x(i)} y={H - 10} textAnchor="middle" fontSize="9.5" className="trend-mock">M{i + 1}</text>
+            <line x1={PADX} x2={W - PADX} y1={y(gv)} y2={y(gv)}
+              stroke="var(--border)" strokeDasharray={i === gridVals.length - 1 ? '0' : '3 5'} opacity={i === 0 ? 0.9 : 0.7} />
+            <text x={PADX - 8} y={y(gv) + 3} textAnchor="end" fontSize="9" className="trend-axis">{Math.round(gv)}</text>
+          </g>
+        ))}
+        <path d={area} fill={`url(#${gid})`} className="trend-area" />
+        {scores.length > 1 && (
+          <path d={line} fill="none" stroke={tone} strokeWidth="2.5" strokeLinecap="round"
+            strokeLinejoin="round" className="trend-line" pathLength="1" />
+        )}
+        {scores.map((v, i) => (
+          <g key={i} className="trend-pt" style={{ animationDelay: (0.35 + i * 0.12) + 's' }}>
+            <circle cx={x(i)} cy={y(v)} r="7" fill={tone} opacity="0.16" />
+            <circle cx={x(i)} cy={y(v)} r="4" fill={tone} stroke="var(--surface)" strokeWidth="1.5" />
+            <text x={x(i)} y={y(v) - 12} textAnchor="middle" fontSize="10.5" fontWeight="800" className="trend-val">{v}</text>
+            <text x={x(i)} y={H - 8} textAnchor="middle" fontSize="9.5" className="trend-mock">M{i + 1}</text>
           </g>
         ))}
       </svg>
