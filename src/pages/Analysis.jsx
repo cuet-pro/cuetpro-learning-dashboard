@@ -317,7 +317,9 @@ function OverviewTab({ data, profile, scope, summary, uid, onNavigate, onOpenTab
       />
 
       <section className="metric-strip">
-        <Metric label="Latest score" tone="score" icon={<Trophy size={14} />}
+        <Metric label="Latest score"
+          tone={summary.latest == null ? 'score' : summary.latest >= 150 ? 'good' : summary.latest >= 90 ? 'warn' : 'low'}
+          icon={<Trophy size={14} />}
           value={summary.latest == null ? '—' : `${summary.latest}`} unit={`/${summary.totalMarks}`}
           color={scoreColor(summary.latest)}
           sub={summary.mocks === 1 ? '1 full mock' : `${summary.mocks} full mocks`} />
@@ -326,6 +328,7 @@ function OverviewTab({ data, profile, scope, summary, uid, onNavigate, onOpenTab
           sub={summary.totalQuestions ? `${summary.correct} right · ${summary.wrong} wrong` : 'no question data yet'} />
         <Metric label="Attempt rate" tone="rate" icon={<Gauge size={14} />}
           value={pct(summary.attemptRate)}
+          color={summary.attemptRate == null ? undefined : summary.attemptRate >= 85 ? 'var(--green-500)' : summary.attemptRate >= 60 ? 'var(--warning-500)' : 'var(--red-500)'}
           sub={summary.totalQuestions ? `${summary.attempted} of ${summary.totalQuestions} answered` : 'no question data yet'} />
         <Metric label="Avg time / question" tone="time" icon={<Clock size={14} />}
           value={summary.avgTimePerQ == null ? '—' : `${summary.avgTimePerQ}s`} sub="across answered questions" />
@@ -458,7 +461,7 @@ function Metric({ label, value, unit, sub, color, tone = 'neutral', icon }) {
 function TrendMini({ scores, max }) {
   const W = 560, H = 170, PADX = 40, PADT = 26, PADB = 26
   const lo = 0
-  const hi = Math.max(...scores, max * 0.25)
+  const hi = Math.max(...scores, max * 0.25) * 1.12
   const x = i => (scores.length === 1 ? W / 2 : PADX + (i / (scores.length - 1)) * (W - PADX * 2))
   const y = v => H - PADB - ((v - lo) / (hi - lo || 1)) * (H - PADT - PADB)
   const line = scores.map((v, i) => `${i === 0 ? 'M' : 'L'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ')
