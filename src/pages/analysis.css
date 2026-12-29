@@ -651,7 +651,7 @@
 .metric-card {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(180deg, var(--gray-0), color-mix(in srgb, var(--primary) 3%, var(--gray-0)));
+  background: linear-gradient(180deg, var(--gray-0) 42%, color-mix(in srgb, var(--primary) 7%, var(--gray-0)));
   box-shadow: 0 1px 2px rgba(16, 34, 54, .04);
   transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
 }
@@ -697,7 +697,8 @@
 .an-card-title { letter-spacing: -.01em; }
 
 /* ── plan card CTA: real button, not a white box ───────────────── */
-.plan-cta {
+.plan-row .plan-cta,
+.an-card .plan-cta {
   background: var(--primary);
   border: 1px solid var(--primary);
   color: #fff !important;
@@ -706,7 +707,8 @@
   padding: 7px 16px;
   transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
 }
-.plan-cta:hover { background: var(--primary-hover); transform: translateY(-1px); box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--primary) 70%, transparent) }
+.plan-row .plan-cta:hover,
+.an-card .plan-cta:hover { background: var(--primary-hover); transform: translateY(-1px); box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--primary) 70%, transparent) }
 .plan-badge {
   background: color-mix(in srgb, var(--primary) 12%, transparent);
   color: var(--primary);
@@ -733,7 +735,8 @@
 }
 [data-theme="dark"] .metric-card:hover { box-shadow: 0 12px 26px -16px rgba(0,0,0,.8) }
 [data-theme="dark"] .an-card:hover { box-shadow: 0 12px 26px -18px rgba(0,0,0,.75) }
-[data-theme="dark"] .plan-cta { color: #06211a !important; background: var(--green-500); border-color: var(--green-500) }
+[data-theme="dark"] .plan-row .plan-cta,
+[data-theme="dark"] .an-card .plan-cta { color: #06211a !important; background: var(--green-500); border-color: var(--green-500) }
 
 /* ── respect reduced motion ────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
@@ -743,3 +746,16 @@
   }
   .metric-card:hover, .plan-cta:hover { transform: none }
 }
+
+/* the "Open mistake book" CTA was a washed-out pill — give it the primary weight */
+.an-view-more {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-top: 14px; padding: 9px 16px;
+  border-radius: 999px; border: 1px solid var(--primary);
+  background: var(--primary); color: #fff !important;
+  font-size: 12px; font-weight: 700; cursor: pointer;
+  transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+}
+.an-view-more:hover { background: var(--primary-hover); transform: translateY(-1px); box-shadow: 0 10px 20px -12px color-mix(in srgb, var(--primary) 75%, transparent); }
+[data-theme="dark"] .an-view-more { background: var(--green-500); border-color: var(--green-500); color: #06211a !important }
+@media (prefers-reduced-motion: reduce) { .an-view-more:hover { transform: none } }

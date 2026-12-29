@@ -10,6 +10,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import {
   Home, Target, FileQuestion, BookOpen, Info, RefreshCw, ChevronRight,
   ArrowLeft, CheckCircle2, AlertTriangle, Clock, MinusCircle, WifiOff, GraduationCap,
+  Trophy, Gauge,
 } from 'lucide-react'
 import { useProfile } from '../lib/profile'
 import { useAuth } from '../lib/auth'
