@@ -172,18 +172,19 @@ function EmptyState({ onNavigate, subject, onAll }) {
   /* a subject pill with no attempts of its own must not claim "your first mock"
      when the student has already written papers in another subject */
   if (subject) {
+    const article = /^[aeiou]/i.test(subject) ? 'an' : 'a'
     return (
       <section className="an-card an-empty an-empty-lg">
         <span className="an-empty-ico"><FileQuestion size={20} /></span>
         <b>No {subject} paper attempted yet</b>
         <p>
           This filter only counts papers you have submitted in {subject}. Your other subjects
-          already have data — switch back to all subjects, or attempt a {subject} paper to fill
-          this one in.
+          already have data — switch back to all subjects, or attempt {article} {subject} paper to
+          fill this one in.
         </p>
         <div className="an-empty-acts">
           <button className="btn btn-primary-sm" onClick={() => onNavigate && onNavigate('studykit')}>
-            Take a {subject} mock
+            Take {article} {subject} mock
           </button>
           <button className="btn btn-outline-sm" onClick={onAll}>See all subjects</button>
         </div>
