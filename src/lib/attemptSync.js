@@ -90,12 +90,16 @@ async function currentUserId() {
    Only fields that exist on the paper are sent — nothing is invented. */
 export function attemptPayload(attempt, paper) {
   const scheme = markingScheme(paper)
+  const paperId = String(attempt.paperId ?? paper?.id ?? '')
+  /* a focus mock has no server-side paper row: send the key of the questions
+     it was built from so submit_attempt can still score it (0010) */
+  const focus = paperId.startsWith('focus-')
   return {
     client_attempt_id: attempt.client_attempt_id,
     paper_id: String(attempt.paperId ?? paper?.id ?? ''),
     paper_name: attempt.paperName ?? paper?.name ?? null,
     subject: attempt.subject ?? paper?.subject ?? null,
-    attempt_type: /retry/i.test(attempt.paperName || paper?.name || '') ? 'retry' : 'full',
+    attempt_type: focus ? 'focus' : /retry/i.test(attempt.paperName || paper?.name || '') ? 'retry' : 'full',
     started_at: attempt.startedAt ? new Date(attempt.startedAt).toISOString() : null,
     submitted_at: new Date(attempt.submittedAt || Date.now()).toISOString(),
     duration_seconds: paperDurationSeconds(paper),
@@ -105,6 +109,15 @@ export function attemptPayload(attempt, paper) {
     auto_submitted: !!attempt.autoSubmitted,
     correct_marks: scheme.correct,
     negative_marks: scheme.wrong,
+    ...(focus ? {
+      questions: (paper?.questions || []).map(q => ({
+        num: q.num,
+        ...(typeof q.answer_index === 'number' ? { answer_index: q.answer_index } : {}),
+        ...(q.answer ? { answer: q.answer } : {}),
+        ...(q.topic ? { topic: q.topic } : {}),
+        ...(q.difficulty ? { difficulty: q.difficulty } : {}),
+      })),
+    } : {}),
   }
 }
 

@@ -10,14 +10,16 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import {
   Home, Target, FileQuestion, BookOpen, Info, RefreshCw, ChevronRight,
   ArrowLeft, CheckCircle2, AlertTriangle, Clock, MinusCircle, WifiOff, GraduationCap,
-  Trophy, Gauge,
+  Trophy, Gauge, Zap, Grid3x3, TrendingUp, Play,
 } from 'lucide-react'
 import { useProfile } from '../lib/profile'
 import { useAuth } from '../lib/auth'
 import {
   loadAnalysis, loadPaper, recordMistakeReview, summarize, topicStats,
-  focusBuckets, mistakeBook, practiceHref, MIN_TOPIC_ATTEMPTS, CLEAR_STREAK,
+  focusBuckets, mistakeBook, practiceHref, loadFocusQuestions, MIN_TOPIC_ATTEMPTS, CLEAR_STREAK,
 } from '../lib/analysisQueries'
+import { startExam } from '../lib/examSession'
+import { PQ_LETTERS } from '../lib/examEngine'
 import { flushAttemptQueue, queueSize } from '../lib/attemptSync'
 import PyqReview from './PyqReview'
 import frequency from '../data/pyqTopicFrequency.json'
@@ -33,13 +35,17 @@ import {
 } from '../lib/todayPlan'
 import './analysis.css'
 
+/* The tab set from the original design — Overview, SWOT, Mock papers, Boost
+   plan — with Focus mock added. Mistake book and DU reach are opened from
+   Overview (they are views, not tabs), exactly like the old layout. */
 const TABS = [
   { id: 'overview', label: 'Overview', icon: Home },
-  { id: 'focus', label: 'Strong & weak', icon: Target },
+  { id: 'focusmock', label: 'Focus mock', icon: Zap },
+  { id: 'swot', label: 'SWOT', icon: Grid3x3 },
   { id: 'papers', label: 'Mock papers', icon: FileQuestion },
-  { id: 'mistakes', label: 'Mistake book', icon: BookOpen },
-  { id: 'du', label: 'DU reach', icon: GraduationCap },
+  { id: 'boost', label: 'Boost plan', icon: TrendingUp },
 ]
+const SUBVIEWS = { mistakes: 'Mistake book', du: 'DU reach' }
 
 const pct = v => (v == null ? '—' : Math.round(v) + '%')
 const num = v => (v == null ? '—' : v.toLocaleString('en-IN'))
@@ -112,11 +118,17 @@ export default function Analysis({ onNavigate }) {
         <>
           <div className="an-tabs">
             {TABS.map(t => (
-              <button key={t.id} className={tab === t.id ? 'on' : ''} onClick={() => setTab(t.id)}>
+              <button key={t.id} className={(tab === t.id || (!TABS.some(x => x.id === tab) && t.id === 'overview')) ? 'on' : ''} onClick={() => setTab(t.id)}>
                 <t.icon size={14} /> {t.label}
               </button>
             ))}
           </div>
+
+          {SUBVIEWS[tab] && (
+            <button className="an-back" onClick={() => setTab('overview')}>
+              <ArrowLeft size={13} /> Back to Overview
+            </button>
+          )}
 
           {tab === 'overview' && (
             <OverviewTab
@@ -124,8 +136,14 @@ export default function Analysis({ onNavigate }) {
               uid={uid} onNavigate={onNavigate} onOpenTab={setTab}
             />
           )}
-          {tab === 'focus' && <FocusTab data={state.data} scope={scope} />}
+          {tab === 'focusmock' && (
+            <FocusMockTab data={state.data} scope={scope} profile={profile} onNavigate={onNavigate} />
+          )}
+          {tab === 'swot' && <FocusTab data={state.data} scope={scope} />}
           {tab === 'papers' && <PapersTab data={state.data} scope={scope} />}
+          {tab === 'boost' && (
+            <BoostTab data={state.data} scope={scope} profile={profile} onNavigate={onNavigate} />
+          )}
           {tab === 'mistakes' && <MistakesTab data={state.data} uid={uid} onReload={load} />}
           {tab === 'du' && <DuReachTab attempts={state.data.attempts} profile={profile} />}
         </>
@@ -391,7 +409,10 @@ function OverviewTab({ data, profile, scope, summary, uid, onNavigate, onOpenTab
             <h3 className="an-card-title">By subject</h3>
             <p className="an-card-sub">From your profile subjects — only subjects you have attempted</p>
           </div>
-          <button className="an-view-more" onClick={() => onOpenTab('focus')}>Strong &amp; weak <ChevronRight size={14} /></button>
+          <div className="an-head-actions">
+            <button className="an-view-more" onClick={() => onOpenTab('swot')}>SWOT <ChevronRight size={14} /></button>
+            <button className="an-view-more" onClick={() => onOpenTab('du')}>DU reach <ChevronRight size={14} /></button>
+          </div>
         </div>
         {perSubject.length === 0
           ? <p className="muted-empty">No subject has a submitted mock yet.</p>
@@ -589,6 +610,195 @@ function FocusColumn({ tone, title, hint, rows, empty }) {
             <a className="btn btn-outline-sm" href={practiceHref(r.subject, r.topic)}>Practice</a>
           </div>
         ))}
+    </section>
+  )
+}
+
+/* ═══════════ Focus mock — a short paper from the weak topics ═══════════ */
+
+const FOCUS_SIZE = 20
+const FOCUS_MINUTES = 20
+
+function FocusMockTab({ data, scope, profile, onNavigate }) {
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState(null)
+  const [note, setNote] = useState(null)
+
+  const stats = useMemo(() => topicStats(data.questions, data.attempts), [data])
+
+  /* eligible = enough attempted questions to trust the number; weak = below 75% */
+  const inScope = r => !scope || r.subject === scope
+  const weak = useMemo(
+    () => stats.filter(s => inScope(s) && s.attempted >= MIN_TOPIC_ATTEMPTS && s.accuracy < 75)
+      .sort((a, b) => a.accuracy - b.accuracy || b.wrong - a.wrong),
+    [stats, scope],
+  )
+  const pending = useMemo(
+    () => stats.filter(s => inScope(s) && s.attempted < MIN_TOPIC_ATTEMPTS)
+      .sort((a, b) => b.attempted - a.attempted),
+    [stats, scope],
+  )
+
+  const subject = weak[0]?.subject || scope || (profile.subjects || [])[0] || ''
+
+  const build = async () => {
+    if (busy || !weak.length) return
+    setBusy(true); setError(null); setNote(null)
+    const topics = weak.filter(w => w.subject === subject).map(w => w.topic)
+    const { questions, error: err, pool } = await loadFocusQuestions(subject, topics, FOCUS_SIZE)
+    if (err) { setBusy(false); setError(err.message || 'Could not load the question bank.'); return }
+    if (!questions.length) {
+      setBusy(false)
+      setNote(`No questions from ${subject} papers are tagged with ${topics.slice(0, 3).join(', ')}${topics.length > 3 ? '…' : ''} yet — take another ${subject} mock to add more.`)
+      return
+    }
+    const paper = {
+      id: 'focus-' + Date.now().toString(36),
+      name: `Focus mock · ${subject}`,
+      year: 'Focus', date: null, shift: null,
+      duration_min: FOCUS_MINUTES, correct_marks: 5, negative_marks: -1, flat: true,
+      subject,
+      questions: questions.map((q, i) => ({
+        num: i + 1,
+        section: q.section || subject,
+        question: q.question,
+        options: q.options || [],
+        answer_index: typeof q.answer_index === 'number' ? q.answer_index : PQ_LETTERS.indexOf(q.answer),
+        ...(q.passage ? { passage: typeof q.passage === 'object' ? [q.passage.title, q.passage.text].filter(Boolean).join('\n') : q.passage } : {}),
+        ...(q.figure ? { figure: q.figure } : {}),
+        ...(q.topic ? { topic: q.topic } : {}),
+        ...(q.difficulty ? { difficulty: q.difficulty } : {}),
+        ...(q.explanation ? { explanation: q.explanation } : {}),
+      })),
+    }
+    setBusy(false)
+    if (pool > FOCUS_SIZE) setNote(`Picked ${FOCUS_SIZE} of ${pool} questions from your weak topics.`)
+    startExam({ paper })
+  }
+
+  if (!weak.length) {
+    return (
+      <section className="an-card">
+        <div className="an-card-head">
+          <div>
+            <h3 className="an-card-title">Focus mock</h3>
+            <p className="an-card-sub">A short paper from the topics you are losing marks on</p>
+          </div>
+        </div>
+        <p className="muted-empty">
+          Nothing is weak enough to drill yet. A topic needs {MIN_TOPIC_ATTEMPTS} attempted questions before it counts.
+        </p>
+        {pending.length > 0 && (
+          <div className="an-stats">
+            {pending.slice(0, 4).map(r => (
+              <div className="an-stat" key={r.key}>
+                <span className="an-stat-k">{r.topic}</span>
+                <b className="mono">{r.attempted}<i>/{MIN_TOPIC_ATTEMPTS}</i></b>
+              </div>
+            ))}
+          </div>
+        )}
+        <button className="btn btn-primary-sm" onClick={() => onNavigate && onNavigate('studykit')}>
+          Take a mock to unlock it
+        </button>
+      </section>
+    )
+  }
+
+  return (
+    <section className="an-card">
+      <div className="an-card-head">
+        <div>
+          <h3 className="an-card-title">Focus mock</h3>
+          <p className="an-card-sub">
+            {FOCUS_SIZE} questions · {FOCUS_MINUTES} min · only from your weak topics in {subject}
+          </p>
+        </div>
+      </div>
+
+      <div className="focus-weak-list">
+        {weak.filter(w => w.subject === subject).slice(0, 6).map(r => (
+          <div className="focus-item" key={r.key}>
+            <span className="status-dot" style={{ background: r.accuracy < 50 ? 'var(--red-500)' : 'var(--warning-500)' }} />
+            <div className="focus-item-main">
+              <b>{r.topic}</b>
+              <span>{r.correct}/{r.attempted} correct · {r.wrong} wrong</span>
+            </div>
+            <b className="focus-acc" style={{ color: r.accuracy < 50 ? 'var(--red-500)' : 'var(--warning-500)' }}>{r.accuracy}%</b>
+          </div>
+        ))}
+      </div>
+
+      {error && <p className="an-trend-note" style={{ color: 'var(--red-500)' }}><AlertTriangle size={13} /> {error}</p>}
+      {note && <p className="an-trend-note"><Info size={13} /> {note}</p>}
+
+      <button className="btn btn-primary-sm" onClick={build} disabled={busy}>
+        <Play size={13} /> {busy ? 'Building your focus mock…' : `Generate focus mock (${FOCUS_SIZE} questions)`}
+      </button>
+    </section>
+  )
+}
+
+/* ═══════════ Boost plan — every eligible topic, ranked ═══════════ */
+
+function BoostTab({ data, scope, profile, onNavigate }) {
+  const stats = useMemo(() => topicStats(data.questions, data.attempts), [data])
+  const mistakes = useMemo(() => mistakeBook(data.questions, data.attempts, data.reviews), [data])
+  const ranked = useMemo(() => {
+    const scoped = scope ? stats.filter(s => s.subject === scope) : stats
+    return rankTopics({ stats: scoped, mistakes, frequency, size: 60 })
+  }, [stats, mistakes, scope])
+
+  if (!ranked.ready) {
+    return (
+      <section className="an-card">
+        <div className="an-card-head">
+          <div>
+            <h3 className="an-card-title">Boost plan</h3>
+            <p className="an-card-sub">Ranked from your own accuracy and past-paper coverage</p>
+          </div>
+        </div>
+        <p className="muted-empty">
+          No topic qualifies yet — each one needs {MIN_TOPIC_ATTEMPTS} attempted questions and at least one past paper in its subject.
+        </p>
+        <div className="an-stats">
+          {ranked.suggestion.rows.map(r => (
+            <div className="an-stat" key={r.subject + r.topic}>
+              <span className="an-stat-k">{r.topic}</span>
+              <b className="mono">{r.attempted}<i>/{MIN_TOPIC_ATTEMPTS}</i></b>
+            </div>
+          ))}
+        </div>
+        <button className="btn btn-primary-sm" onClick={() => onNavigate && onNavigate('studykit')}>
+          Take a mock to fill this in
+        </button>
+      </section>
+    )
+  }
+
+  return (
+    <section className="an-card">
+      <div className="an-card-head">
+        <div>
+          <h3 className="an-card-title">Boost plan</h3>
+          <p className="an-card-sub">
+            {ranked.eligibleCount} eligible {ranked.eligibleCount === 1 ? 'topic' : 'topics'} · ranked by marks at stake per paper
+          </p>
+        </div>
+      </div>
+      <div className="boost-list">
+        {ranked.items.map((it, i) => (
+          <div className="plan-row" key={it.key}>
+            <span className="plan-rank">{i + 1}</span>
+            <div className="plan-main">
+              <b>{it.topic}</b>
+              <span>{it.reason}</span>
+            </div>
+            <span className="plan-acc" style={{ color: accColor(it.accuracy) }}>{it.accuracy}%</span>
+            <a className="btn btn-outline-sm plan-cta" href={practiceHref(it.subject, it.topic)}>Practice</a>
+          </div>
+        ))}
+      </div>
     </section>
   )
 }

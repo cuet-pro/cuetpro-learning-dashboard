@@ -207,6 +207,35 @@ function writeLocal(userId, paperId, num, streak, resolved) {
   } catch { /* storage blocked */ }
 }
 
+/* ── Focus mock ───────────────────────────────────────────────────────────
+   A short paper built only from the student's weak topics. Every question is
+   copied out of mock_tests with its own key — nothing is generated, nothing
+   is re-worded. Ordered weakest-topic-first so the paper leads with what
+   hurts most. */
+export async function loadFocusQuestions(subject, topics, limit = 20) {
+  const rank = new Map(topics.map((t, i) => [String(t).trim().toLowerCase(), i]))
+  if (!subject || rank.size === 0) return { questions: [], error: null, pool: 0 }
+  const { data, error } = await supabase
+    .from('mock_tests')
+    .select('num, name, questions')
+    .eq('subject', subject)
+  if (error) return { questions: [], error, pool: 0 }
+  const seen = new Set()
+  const pool = []
+  for (const row of data || []) {
+    for (const q of row.questions || []) {
+      const key = String(q.topic || '').trim().toLowerCase()
+      if (!rank.has(key)) continue
+      const sig = String(q.question || '').trim().toLowerCase().slice(0, 140)
+      if (!sig || seen.has(sig)) continue
+      seen.add(sig)
+      pool.push({ ...q, __rank: rank.get(key), __mock: row.num, __mockName: row.name })
+    }
+  }
+  pool.sort((a, b) => a.__rank - b.__rank || (a.num || 0) - (b.num || 0))
+  return { questions: pool.slice(0, limit), error: null, pool: pool.length }
+}
+
 export async function recordMistakeReview(userId, paperId, num, correct) {
   if (!userId) return { streak: 0, resolved: false, stored: 'none' }
   const { data, error } = await supabase.rpc('record_mistake_review', {
