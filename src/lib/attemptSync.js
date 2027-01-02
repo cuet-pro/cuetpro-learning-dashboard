@@ -194,6 +194,31 @@ export async function importLocalAttempts(userId) {
   try { synced = JSON.parse(localStorage.getItem(SYNCED_IDS(userId)) || '[]') } catch { synced = [] }
   const syncedSet = new Set(Array.isArray(synced) ? synced : [])
 
+  /* the same paper may already be on the server from the live submit path
+     (uuid client id) — importing it again under local-<paperId>-<ts> would
+     double-count the mock and every question in it, so match on paper + time */
+  let onServer = []
+  try {
+    const { data } = await supabase
+      .from('mock_attempts')
+      .select('paper_id, submitted_at')
+      .eq('user_id', userId)
+    onServer = Array.isArray(data) ? data : []
+  } catch { onServer = [] }
+  const serverTimes = new Map()
+  for (const a of onServer) {
+    const t = Date.parse(a.submitted_at)
+    if (!Number.isFinite(t)) continue
+    const list = serverTimes.get(String(a.paper_id)) || []
+    list.push(t)
+    serverTimes.set(String(a.paper_id), list)
+  }
+  const alreadyOnServer = (paperId, submittedAt) => {
+    const t = Date.parse(new Date(submittedAt).toISOString())
+    const list = serverTimes.get(String(paperId)) || []
+    return list.some(x => Math.abs(x - t) < 5000)
+  }
+
   /* deterministic id so re-running the import cannot duplicate rows */
   const queued = []
   for (const r of rows) {
@@ -213,6 +238,10 @@ export async function importLocalAttempts(userId) {
       auto_submitted: false,
     }
     if (syncedSet.has(payload.client_attempt_id)) continue
+    if (alreadyOnServer(payload.paper_id, r.submittedAt)) {
+      syncedSet.add(payload.client_attempt_id)   // same attempt is already saved
+      continue
+    }
     queued.push(payload)
   }
   if (!queued.length) return { imported: 0, skipped: true }
