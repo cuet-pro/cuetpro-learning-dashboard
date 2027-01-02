@@ -49,7 +49,9 @@ def merge(existing_q, new_q, slug):
     for k in KEEP:
         if k in existing_q:
             out[k] = existing_q[k]
-    out['num'] = existing_q.get('num', new_q.get('num'))
+    # the parsed file carries the paper's own numbering (1..N) — trust it over the
+    # old row's num, which can collide when stems repeat (passage sets)
+    out['num'] = new_q.get('num') or existing_q.get('num')
     for k in ('question', 'options', 'answer_index', 'answer', 'explanation', 'topic', 'difficulty'):
         if new_q.get(k) not in (None, '', []):
             out[k] = new_q[k]
@@ -59,6 +61,9 @@ def merge(existing_q, new_q, slug):
         out['tables'] = new_q['tables']
     if new_q.get('images'):
         out['images'] = [f'/pyq-figs/{slug}/{im}' for im in new_q['images']]
+    if new_q.get('option_images') and any(new_q['option_images']):
+        out['option_images'] = [[f'/pyq-figs/{slug}/{im}' for im in (o or [])]
+                                for o in new_q['option_images']]
     return out
 
 
@@ -77,6 +82,7 @@ def main():
     date = opt('--date')
     shift = int(opt('--shift', 1))
     subject = opt('--subject')
+    year = int(opt('--year', 2022))
     dry = '--dry' in args
 
     data = json.load(open(path))
@@ -116,7 +122,7 @@ def main():
         dt = (date or '').replace("'", "''")
         sb = (subject or '').replace("'", "''")
         q = ("insert into pyq_papers (year, shift, date, subject, name, total_questions, questions) values "
-             f"(2022, {shift}, '{dt}', '{sb}', '{nm}', {len(merged)}, $json${payload}$json$::jsonb) returning id")
+             f"({year}, {shift}, '{dt}', '{sb}', '{nm}', {len(merged)}, $json${payload}$json$::jsonb) returning id")
         if dry:
             print('dry run — would insert', len(merged), 'questions')
             return

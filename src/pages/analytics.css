@@ -294,3 +294,13 @@
   .pqr-root, .pqr-root > * { animation: none !important; }
   .pqr-bar { transition: none; }
 }
+/* review screen: option figures */
+.pqv-opt-figs { display: flex; flex-wrap: wrap; gap: 8px; }
+.pqv-opt-img {
+  max-height: 92px;
+  max-width: 170px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #fff;
+  object-fit: contain;
+}

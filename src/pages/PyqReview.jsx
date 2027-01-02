@@ -234,7 +234,14 @@ export default function PyqReview({
                   return (
                     <div key={oi} className={'pqv-opt' + cls}>
                       <span className="pqv-optk">{letter}</span>
-                      <span className="pqv-optt">{opt}</span>
+                      {opt ? <span className="pqv-optt">{opt}</span> : null}
+                      {cur.option_images?.[oi]?.length ? (
+                        <span className="pqv-opt-figs">
+                          {cur.option_images[oi].map((src, k) => (
+                            <img key={k} src={src} alt="" className="pqv-opt-img" />
+                          ))}
+                        </span>
+                      ) : null}
                       <span className="pqv-optstate">
                         {isCorrect && <><Check size={14} /> correct</>}
                         {isWrongChoice && <><X size={14} /> your answer</>}

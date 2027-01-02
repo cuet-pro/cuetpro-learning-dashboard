@@ -552,3 +552,13 @@
   outline: 2px solid var(--info);
   outline-offset: 2px;
 }
+/* visual-option questions (GAT figures): the option IS the picture */
+.ex-opt-figs { display: flex; flex-wrap: wrap; gap: 8px; }
+.ex-opt-img {
+  max-height: 88px;
+  max-width: 160px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #fff;
+  object-fit: contain;
+}

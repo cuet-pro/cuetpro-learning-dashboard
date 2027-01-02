@@ -662,7 +662,14 @@ function QuestionOptions({ q, sel, select }) {
           <label key={i} className={'ex-opt' + (isSel ? ' sel' : '')}>
             <input type="radio" name={'q' + q.num} className="ex-opt-input" checked={isSel} onChange={() => select(i)} />
             <span className="ex-opt-l">{L}</span>
-            <span>{o}</span>
+            {o ? <span>{o}</span> : null}
+            {q.option_images?.[i]?.length ? (
+              <span className="ex-opt-figs">
+                {q.option_images[i].map((src, k) => (
+                  <img key={k} src={src} alt="" className="ex-opt-img" />
+                ))}
+              </span>
+            ) : null}
           </label>
         )
       })}
