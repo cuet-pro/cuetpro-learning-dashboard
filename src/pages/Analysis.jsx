@@ -1011,7 +1011,7 @@ function MistakesTab({ data, uid, onReload }) {
           {question && !result && (
             <>
               {question.passage?.text && <p className="retry-passage">{question.passage.text}</p>}
-              <QuestionText text={question.question} className="retry-q" />
+              <QuestionText text={question.question} tables={question.tables} images={question.images} className="retry-q" />
               <div className="retry-opts">
                 {(question.options || []).map((opt, i) => (
                   <button

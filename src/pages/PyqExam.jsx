@@ -507,13 +507,13 @@ export default function PyqExam({ paper, onFinish }) {
                 <p>{q.passage}</p>
               </div>
               <div className="ex-qpane">
-                <QuestionText text={q.question} className="ex-stem" />
+                <QuestionText text={q.question} tables={q.tables} images={q.images} className="ex-stem" />
                 <QuestionOptions q={q} sel={sel} select={select} />
               </div>
             </div>
           ) : (
             <div className="ex-stage">
-              <QuestionText text={q.question} className="ex-stem" />
+              <QuestionText text={q.question} tables={q.tables} images={q.images} className="ex-stem" />
               <QuestionOptions q={q} sel={sel} select={select} />
             </div>
           )}

@@ -222,7 +222,7 @@ export default function PyqReview({
             ) : null}
 
             <div className={'pqv-qpane' + (cur.passage ? ' with-passage' : '')}>
-              <QuestionText text={cur.question} className="pqv-qtext" />
+              <QuestionText text={cur.question} tables={cur.tables} images={cur.images} className="pqv-qtext" />
 
               <div className="pqv-opts">
                 {cur.options.map((opt, oi) => {

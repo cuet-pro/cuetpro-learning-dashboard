@@ -8,6 +8,8 @@
      4. dashed rows  — "(a) India's percentage … — (i) 1,869 cubic km"
    Printing any of them verbatim is what Aditi called "raw content me jo table me
    h content vo as a text aa rha h". Everything else stays pre-wrap text. */
+import katex from 'katex'
+import 'katex/dist/katex.min.css'
 import './questionText.css'
 
 const PAIR = /\(([A-E])\)\s*(.*?)\s*\((I{1,3}V?|IV|V)\)\s*(.*?)(?=\s*\([A-E]\)\s|\s*Choose the correct|\s*$)/g
@@ -172,26 +174,87 @@ export function splitMatchTable(text) {
   return null
 }
 
-export default function QuestionText({ text, className = '' }) {
-  const table = splitMatchTable(text)
-  if (!table) return <p className={className}>{text}</p>
+/* ── math: "$\\theta$", "$\\rupee 25000$", "90$\\degree$" ───────────────────
+   Sources ship inline LaTeX inside $…$. katex renders it; a token it cannot
+   parse is left as plain text so nothing disappears. */
+function MathText({ text }) {
+  if (!text || !text.includes('$')) return <>{text}</>
+  const parts = String(text).split(/(\$[^$\n]{1,80}\$)/g)
+  return (
+    <>
+      {parts.map((p, i) => {
+        if (p.length > 2 && p.startsWith('$') && p.endsWith('$')) {
+          const src = p.slice(1, -1)
+          /* currency like "$5 and $10" must stay text — only render when the
+             inside actually looks like maths */
+          const looksMath = /\\[a-zA-Z]+|[\^_{}]|[=<>]|^[0-9.]+°?$/.test(src)
+          if (!looksMath) return <span key={i}>{p}</span>
+          try {
+            const html = katex.renderToString(src, { throwOnError: false, strict: 'ignore', displayMode: false })
+            return <span key={i} className="qtext-math" dangerouslySetInnerHTML={{ __html: html }} />
+          } catch { /* fall through to plain */ }
+        }
+        return <span key={i}>{p}</span>
+      })}
+    </>
+  )
+}
+
+/* ── a real docx table (List-I/List-II, data table) ─────────────────── */
+function StructuredTable({ rows }) {
+  if (!rows || rows.length < 2) return null
+  const [headRow, ...body] = rows
+  return (
+    <table className="qtext-table qtext-table--data">
+      <thead>
+        <tr>{headRow.map((c, i) => <th key={i}>{c}</th>)}</tr>
+      </thead>
+      <tbody>
+        {body.map((r, ri) => (
+          <tr key={ri}>{r.map((c, ci) => <td key={ci}>{c}</td>)}</tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
+
+export default function QuestionText({ text, className = '', tables = [], images = [] }) {
+  const table = (tables && tables.length) ? null : splitMatchTable(text)
   return (
     <div className={'qtext ' + className}>
-      {table.intro && <p className="qtext-line">{table.intro}</p>}
-      <table className="qtext-table">
-        <thead>
-          <tr><th>List-I</th><th>List-II</th></tr>
-        </thead>
-        <tbody>
-          {table.pairs.map(([l1, a, l2, b]) => (
-            <tr key={l1 + l2}>
-              <td><b>({l1})</b> {a}</td>
-              <td><b>({l2})</b> {b}</td>
-            </tr>
+      {table ? (
+        <>
+          {table.intro && <p className="qtext-line"><MathText text={table.intro} /></p>}
+          <table className="qtext-table">
+            <thead>
+              <tr><th>List-I</th><th>List-II</th></tr>
+            </thead>
+            <tbody>
+              {table.pairs.map(([l1, a, l2, b]) => (
+                <tr key={l1 + l2}>
+                  <td><b>({l1})</b> {a}</td>
+                  <td><b>({l2})</b> {b}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {table.tail && <p className="qtext-line"><MathText text={table.tail} /></p>}
+        </>
+      ) : (
+        <p className="qtext-plain"><MathText text={text} /></p>
+      )}
+
+      {Array.isArray(tables) && tables.map((t, i) => (
+        <StructuredTable key={i} rows={t.rows} />
+      ))}
+
+      {Array.isArray(images) && images.length > 0 && (
+        <div className="qtext-figs">
+          {images.map((src, i) => (
+            <img key={i} src={src} alt="" className="qtext-img" />
           ))}
-        </tbody>
-      </table>
-      {table.tail && <p className="qtext-line">{table.tail}</p>}
+        </div>
+      )}
     </div>
   )
 }

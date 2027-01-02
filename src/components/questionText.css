@@ -39,3 +39,12 @@
   margin-right: 4px;
 }
 .qtext-table td:first-child { width: 42%; }
+
+/* math + figures + data tables (PYQ 2022 re-import) */
+.qtext-plain { white-space: pre-wrap; }
+.qtext-math { display: inline-block; vertical-align: middle; }
+.qtext-math .katex { font-size: 1.02em; }
+.qtext-figs { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 4px; }
+.qtext-img { max-width: min(100%, 340px); height: auto; border-radius: 10px; border: 1px solid var(--border); background: #fff; }
+.qtext-table--data { margin-top: 10px; }
+.qtext-table--data td, .qtext-table--data th { text-align: left; vertical-align: top; }
