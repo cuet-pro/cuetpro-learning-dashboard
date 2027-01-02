@@ -125,7 +125,7 @@ export default function Analysis({ onNavigate }) {
           </div>
 
           {SUBVIEWS[tab] && (
-            <button className="an-back" onClick={() => setTab('overview')}>
+            <button className="an-backlink" onClick={() => setTab('overview')}>
               <ArrowLeft size={13} /> Back to Overview
             </button>
           )}
@@ -876,6 +876,9 @@ function PapersTab({ data, scope }) {
 
 function MistakesTab({ data, uid, onReload }) {
   const [rows, setRows] = useState(() => mistakeBook(data.questions, data.attempts, data.reviews))
+  const [query, setQuery] = useState('')
+  const [subjectFilter, setSubjectFilter] = useState('all')
+  const [limit, setLimit] = useState(20)
   const [active, setActive] = useState(null)     // mistake being retried
   const [paper, setPaper] = useState(null)
   const [loading, setLoading] = useState(false)
@@ -917,6 +920,19 @@ function MistakesTab({ data, uid, onReload }) {
     }
   }
 
+  /* client-side filter + paging: a student with 300 open mistakes gets 20 rows
+     rendered, not 300 */
+  const subjects = useMemo(
+    () => [...new Set(rows.map(r => r.subject).filter(Boolean))].sort(),
+    [rows],
+  )
+  const q = query.trim().toLowerCase()
+  const filtered = useMemo(() => rows.filter(r => {
+    if (subjectFilter !== 'all' && r.subject !== subjectFilter) return false
+    if (!q) return true
+    return `q${r.num} ${r.num} ${r.topic || ''} ${r.subject || ''}`.toLowerCase().includes(q)
+  }), [rows, subjectFilter, q])
+
   return (
     <>
       <section className="an-card">
@@ -936,7 +952,32 @@ function MistakesTab({ data, uid, onReload }) {
           </p>
         )}
 
-        {rows.map(r => (
+        {rows.length > 0 && (
+          <div className="mb-tools">
+            <input
+              className="mb-search" type="search" value={query} placeholder="Search topic, subject or Q number…"
+              onChange={e => { setQuery(e.target.value); setLimit(20) }}
+              aria-label="Search the mistake book"
+            />
+            {subjects.length > 1 && (
+              <div className="mb-subj">
+                {['all', ...subjects].map(s => (
+                  <button key={s} className={'mb-chip' + (subjectFilter === s ? ' on' : '')}
+                    onClick={() => { setSubjectFilter(s); setLimit(20) }}>
+                    {s === 'all' ? 'All' : s}
+                  </button>
+                ))}
+              </div>
+            )}
+            <span className="mb-count">{filtered.length} open{filtered.length !== rows.length ? ` of ${rows.length}` : ''}</span>
+          </div>
+        )}
+
+        {rows.length > 0 && filtered.length === 0 && (
+          <p className="muted-empty">Nothing matches “{query}”.</p>
+        )}
+
+        {filtered.slice(0, limit).map(r => (
           <div className="mistake-row" key={r.key}>
             <span className="status-dot" style={{ background: 'var(--red-500)' }} />
             <div className="mistake-info">
@@ -946,6 +987,12 @@ function MistakesTab({ data, uid, onReload }) {
             <button className="btn btn-outline-sm" onClick={() => startRetry(r)}>Retry</button>
           </div>
         ))}
+
+        {filtered.length > limit && (
+          <button className="btn btn-outline-sm mb-more" onClick={() => setLimit(l => l + 20)}>
+            Show {Math.min(20, filtered.length - limit)} more · {filtered.length - limit} left
+          </button>
+        )}
       </section>
 
       {active && (
